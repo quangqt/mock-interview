@@ -1,1 +1,0 @@
-Ask one technical question about the role and the focus areas that has not been covered yet: a core concept, a design or debugging scenario, a trade-off, or "how would you build / fix ...". Rotate between the focus areas. Match the difficulty to the seniority, like a real technical interview round.
