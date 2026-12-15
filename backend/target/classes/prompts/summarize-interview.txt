@@ -1,0 +1,13 @@
+Here are all questions, answers, scores and feedback from the interview:
+"""
+{{turnResults}}
+"""
+
+Write an overall assessment in {{language}}.
+- summary: 3-5 sentences: overall impression and hiring recommendation for a {{seniority}} {{role}}.
+- strengths: 2-4 short bullet points.
+- improvements: 2-4 short, actionable bullet points for the next interview.
+
+Never put double quotes inside a text value; use single quotes to quote words.
+Reply with JSON only:
+{"summary": "", "strengths": [""], "improvements": [""]}

@@ -1,0 +1,475 @@
+{
+  "app": {
+    "name": "Phỏng vấn thử",
+    "tagline": "Luyện phỏng vấn và tiếng Anh giao tiếp với AI, được sửa lỗi ngay sau mỗi câu."
+  },
+  "nav": {
+    "history": "Lịch sử",
+    "notebook": "Sổ tay",
+    "review": "Ôn tập",
+    "reading": "Luyện đọc",
+    "home": "Trang chủ",
+    "practice": "Luyện tập mới",
+    "label": "Điều hướng chính",
+    "dueCount_other": "{{count}} mục cần ôn",
+    "dialogs": "Hội thoại mẫu",
+    "learn": "Học"
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "retry": "Thử lại",
+    "back": "Quay lại",
+    "delete": "Xoá",
+    "confirmDelete": "Xoá buổi luyện tập này?",
+    "optional": "không bắt buộc",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "llm": {
+    "online": "AI sẵn sàng: {{model}}",
+    "offline": "Không kết nối được AI ({{provider}} {{model}}). Hãy chạy Ollama hoặc đặt API key."
+  },
+  "setup": {
+    "title": "Bạn muốn luyện gì hôm nay?",
+    "cv": "CV của bạn",
+    "cvHint": "PDF hoặc DOCX, tối đa {{size}} MB",
+    "cvPick": "Chọn file",
+    "cvSelected": "Đã chọn: {{name}}",
+    "candidateName": "Tên của bạn",
+    "targetRole": "Vị trí ứng tuyển",
+    "targetRolePlaceholder": "VD: Senior Java Developer",
+    "seniority": "Cấp bậc",
+    "language": "Ngôn ngữ phỏng vấn",
+    "showTranslation": "Hiện bản dịch cho từng câu hỏi và câu trả lời mẫu",
+    "totalQuestions": "Số câu hỏi",
+    "experienceNote": "Kinh nghiệm thêm chưa có trong CV",
+    "experiencePlaceholder": "Dự án, công nghệ, thành tích bạn muốn được hỏi tới",
+    "submit": {
+      "CV_INTERVIEW": "Bắt đầu phỏng vấn",
+      "DOMAIN_INTERVIEW": "Bắt đầu luyện phỏng vấn",
+      "DAILY_CONVERSATION": "Bắt đầu hội thoại"
+    },
+    "creating": "Đang chuẩn bị câu đầu tiên...",
+    "modeLabel": "Chế độ luyện tập",
+    "modeDescription": {
+      "CV_INTERVIEW": "Phỏng vấn thử dựa trên CV, bằng tiếng Anh hoặc tiếng Việt, có chấm điểm và câu trả lời mẫu.",
+      "DOMAIN_INTERVIEW": "Phỏng vấn kỹ thuật bằng tiếng Anh theo vị trí và tech stack. Sửa tiếng Anh sau mỗi câu trả lời.",
+      "DAILY_CONVERSATION": "Nói chuyện tiếng Anh theo tình huống hằng ngày. Sửa lỗi, câu tự nhiên hơn, ngữ pháp và từ vựng sau mỗi câu."
+    },
+    "creatingCv": "Đang đọc CV và chuẩn bị câu hỏi đầu tiên...",
+    "totalTurns": "Số lượt trao đổi",
+    "level": "Trình độ tiếng Anh",
+    "levelHint": "AI điều chỉnh câu chữ và mức sửa lỗi theo trình độ này.",
+    "feedbackLanguage": "Giải thích bằng",
+    "focus": "Nội dung muốn luyện",
+    "focusHint": "Công nghệ, chủ đề hoặc kỹ năng mà người phỏng vấn nên hỏi.",
+    "focusPlaceholder": "VD: Java, Spring Boot, Kafka, system design, tối ưu SQL",
+    "topic": "Chủ đề hoặc tình huống",
+    "topicPlaceholder": "Chọn bên dưới hoặc tự nhập",
+    "topics": {
+      "coffee": "Gọi đồ ở quán cà phê",
+      "smallTalk": "Làm quen đồng nghiệp mới",
+      "standup": "Họp daily stand-up",
+      "meeting": "Thảo luận vấn đề trong cuộc họp",
+      "travel": "Nhận phòng khách sạn",
+      "restaurant": "Đặt bàn và gọi món",
+      "doctor": "Đi khám bác sĩ",
+      "shopping": "Mua sắm và đổi trả hàng",
+      "weekend": "Kể về cuối tuần",
+      "techNews": "Tán gẫu về tin công nghệ"
+    },
+    "languageFeedback": "Sửa tiếng Anh của tôi sau mỗi câu trả lời",
+    "languageFeedbackEnglishOnly": "Chỉ sửa tiếng Anh khi phỏng vấn bằng tiếng Anh",
+    "programmingLanguage": "Mảng kỹ thuật",
+    "programmingLanguageHint": "Chủ yếu hỏi lý thuyết về ngôn ngữ, framework hoặc mảng này (bộ câu soạn sẵn kết hợp AI), kèm khoảng 3 câu tình huống thực tế. Câu trả lời được đối chiếu với đáp án chuẩn.",
+    "noProgrammingLanguage": "Không chọn (phỏng vấn chung)"
+  },
+  "validation": {
+    "cvRequired": "Vui lòng chọn CV.",
+    "cvType": "Chỉ nhận file PDF hoặc DOCX.",
+    "cvSize": "File lớn hơn {{size}} MB.",
+    "roleRequired": "Vui lòng nhập vị trí ứng tuyển.",
+    "topicRequired": "Vui lòng chọn hoặc nhập chủ đề."
+  },
+  "interview": {
+    "progress": "Câu {{current}} / {{total}}",
+    "translation": "Bản dịch",
+    "listen": "Nghe",
+    "stopListening": "Dừng",
+    "yourAnswer": "Câu trả lời của bạn",
+    "answerPlaceholder": "Nhập câu trả lời bằng tiếng Anh hoặc tiếng Việt...",
+    "speak": "Nói",
+    "speakIn": "Nói bằng",
+    "recording": "Đang nghe... hãy nói",
+    "speechUnsupported": "Trình duyệt này không hỗ trợ nhập bằng giọng nói (dùng Chrome hoặc Edge).",
+    "send": "Gửi câu trả lời",
+    "thinking": "Người phỏng vấn đang suy nghĩ...",
+    "finish": "Kết thúc và xem kết quả",
+    "finishEarly": "Kết thúc ngay",
+    "confirmFinishEarly": "Kết thúc phỏng vấn ngay? Câu chưa trả lời sẽ không được chấm.",
+    "readyToFinish": "Bạn đã trả lời hết. Xem kết quả nhé.",
+    "history": "Các câu đã hỏi",
+    "speechError": {
+      "not-allowed": "Micro đang bị chặn. Hãy cho phép micro cho trang này (và cho trình duyệt trong macOS System Settings > Privacy > Microphone).",
+      "service-not-allowed": "Dịch vụ nhận giọng nói của trình duyệt đang bị tắt. Hãy dùng Google Chrome hoặc Edge (Brave/Arc có thể chặn).",
+      "audio-capture": "Không tìm thấy micro. Kiểm tra micro đã cắm và được chọn chưa.",
+      "network": "Không kết nối được dịch vụ giọng nói của trình duyệt (Chrome gửi âm thanh lên Google). Kiểm tra mạng hoặc dùng Chrome thay vì Brave/Chromium.",
+      "no-speech": "Không nghe thấy giọng nói. Bấm Nói và thử lại.",
+      "language-not-supported": "Trình duyệt không hỗ trợ nhập giọng nói cho ngôn ngữ đã chọn.",
+      "default": "Nhập giọng nói bị dừng do lỗi ({{code}})."
+    },
+    "call": {
+      "settingsTitle": "Chế độ luyện tập",
+      "hideText": "Ẩn chữ câu hỏi (như gọi thật)",
+      "mode": "Chế độ",
+      "modes": {
+        "NORMAL": "Thường",
+        "LIVE": "Call live"
+      },
+      "submitMode": "Gửi câu trả lời",
+      "submitModes": {
+        "MANUAL": "Khi tôi bấm Xong",
+        "SILENCE": "Khi tôi im lặng"
+      },
+      "silenceSeconds": "Im lặng (giây)",
+      "showText": "Xem chữ",
+      "hideTextAgain": "Ẩn chữ",
+      "hiddenQuestion": "🔊 Câu hỏi đang ẩn. Bấm Nghe để nghe lại.",
+      "speaking": "🔊 Người phỏng vấn đang nói...",
+      "done": "Xong",
+      "spaceHint": "nói xong thì bấm Space hoặc Xong",
+      "autoSendIn": "tự gửi sau {{seconds}} giây nếu bạn im lặng",
+      "voice": {
+        "label": "Giọng người phỏng vấn",
+        "auto": "Tự động (giọng đầu tiên của ngôn ngữ này)",
+        "matching": "Giọng {{language}}",
+        "others": "Giọng khác",
+        "rate": "Tốc độ {{rate}}x",
+        "preview": "Nghe thử",
+        "previewText": "Xin chào, tôi là người phỏng vấn của bạn hôm nay. Bạn có thể giới thiệu đôi chút về bản thân không?",
+        "missing": "Máy chưa có giọng {{language}}, câu hỏi có thể bị đọc sai giọng. Trên Mac: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices, tải một giọng (tiếng Việt: \"Linh\"), rồi tải lại trang.",
+        "stalled": "Trình duyệt đã nhận câu nhưng không đọc (bộ đọc giọng của Chrome bị treo). Thoát hẳn Chrome (Cmd+Q), mở lại rồi thử lại. Kiểm tra luôn tab này có đang bị tắt tiếng không."
+      }
+    }
+  },
+  "report": {
+    "title": "Kết quả",
+    "evaluating": "Đang chấm bài... với model chạy local có thể mất khoảng một phút.",
+    "evaluationFailed": "Chưa chấm xong được.",
+    "retryEvaluation": "Chấm lại",
+    "score": "Điểm",
+    "passed": "ĐẬU",
+    "failed": "RỚT",
+    "threshold": "Điểm đậu: {{value}}%",
+    "summary": "Nhận xét chung",
+    "strengths": "Điểm mạnh",
+    "improvements": "Cần cải thiện lần sau",
+    "yourAnswer": "Bạn đã trả lời",
+    "feedback": "Nhận xét",
+    "suggestedAnswer": "Câu trả lời gợi ý cho lần sau",
+    "translation": "Bản dịch",
+    "noAnswer": "(chưa trả lời)",
+    "practiceAgain": "Luyện tiếp",
+    "turnByTurn": "Từng lượt",
+    "englishScore": "Điểm tiếng Anh",
+    "keyPoints": "Ý chính cần có trong câu trả lời",
+    "technicalCheck": "Kiểm tra kiến thức",
+    "technicalMistakes": "Chỗ bạn nói chưa đúng",
+    "youSaid": "Bạn nói",
+    "correctAnswer": "Đáp án đúng",
+    "sources": "Đọc thêm trong tài liệu chính thức",
+    "curatedNote": "Soạn từ tài liệu chính thức.",
+    "aiNote": "Do AI viết. Hãy đối chiếu chi tiết với tài liệu chính thức."
+  },
+  "history": {
+    "title": "Các buổi đã luyện",
+    "empty": "Chưa có buổi luyện tập nào.",
+    "open": "Mở"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang"
+  },
+  "enum": {
+    "language": {
+      "EN": "Tiếng Anh",
+      "VI": "Tiếng Việt"
+    },
+    "seniority": {
+      "INTERN": "Thực tập",
+      "JUNIOR": "Junior",
+      "MIDDLE": "Middle",
+      "SENIOR": "Senior",
+      "LEAD": "Lead"
+    },
+    "stage": {
+      "OPENING": "Làm quen",
+      "CV_DEEP_DIVE": "Về CV",
+      "FOLLOW_UP": "Hỏi sâu",
+      "DOMAIN_QUESTION": "Kỹ thuật",
+      "CONVERSATION": "Hội thoại",
+      "LANGUAGE_THEORY": "Lý thuyết"
+    },
+    "status": {
+      "CREATED": "Mới tạo",
+      "IN_PROGRESS": "Đang phỏng vấn",
+      "EVALUATING": "Đang chấm",
+      "EVALUATION_FAILED": "Chấm lỗi",
+      "COMPLETED": "Hoàn tất"
+    },
+    "mode": {
+      "CV_INTERVIEW": "Phỏng vấn theo CV",
+      "DOMAIN_INTERVIEW": "Luyện phỏng vấn chuyên ngành (tiếng Anh)",
+      "DAILY_CONVERSATION": "Giao tiếp hằng ngày"
+    },
+    "level": {
+      "A2": "A2 · Sơ cấp",
+      "B1": "B1 · Trung cấp",
+      "B2": "B2 · Trung cao cấp",
+      "C1": "C1 · Nâng cao"
+    },
+    "highlight": {
+      "GRAMMAR": "Ngữ pháp",
+      "VOCABULARY": "Từ vựng",
+      "PHRASE": "Cụm từ"
+    },
+    "notebookType": {
+      "GRAMMAR": "Ngữ pháp",
+      "VOCABULARY": "Từ vựng",
+      "PHRASE": "Cụm từ",
+      "MISTAKE": "Lỗi sai"
+    },
+    "grade": {
+      "AGAIN": "Quên",
+      "HARD": "Khó",
+      "GOOD": "Nhớ",
+      "EASY": "Dễ"
+    },
+    "programmingLanguage": {
+      "JAVA": "Java",
+      "JAVASCRIPT": "JavaScript / TypeScript",
+      "PYTHON": "Python",
+      "REACT_NATIVE": "React Native",
+      "QA": "QC / Kiểm thử"
+    },
+    "dialogTopic": {
+      "ORDINARY_LIFE": "Đời thường",
+      "WORK": "Công việc",
+      "TOURISM": "Du lịch",
+      "RELATIONSHIP": "Quan hệ",
+      "HEALTH": "Sức khoẻ",
+      "FINANCE": "Tiền bạc",
+      "SCHOOL_LIFE": "Trường học",
+      "ATTITUDE_EMOTION": "Cảm xúc",
+      "CULTURE_EDUCATION": "Văn hoá",
+      "POLITICS": "Chính trị"
+    },
+    "technicalVerdict": {
+      "CORRECT": "Đúng",
+      "PARTLY_CORRECT": "Đúng một phần",
+      "INCORRECT": "Sai",
+      "NOT_APPLICABLE": ""
+    }
+  },
+  "uiLanguage": {
+    "en": "EN",
+    "vi": "VI"
+  },
+  "error": {
+    "NETWORK": "Không kết nối được server. Backend đã chạy ở cổng 1 chưa?",
+    "UNKNOWN": "Đã có lỗi xảy ra."
+  },
+  "session": {
+    "progressTurns": "Lượt {{current}} / {{total}}",
+    "earlier": "Các lượt trước",
+    "you": "Bạn",
+    "thinkingWithFeedback": "Đang sửa tiếng Anh và chuẩn bị câu tiếp theo...",
+    "readyToFinish": "Đã xong. Xem kết quả nhé.",
+    "finishEarly": "Kết thúc ngay",
+    "confirmFinishEarly": "Kết thúc ngay? Những câu chưa trả lời sẽ không được chấm."
+  },
+  "feedback": {
+    "title": "Góp ý tiếng Anh",
+    "youSaid": "Bạn nói",
+    "corrected": "Sửa lại",
+    "natural": "Người bản xứ sẽ nói",
+    "listenAndRepeat": "Nghe và nói theo",
+    "mistakes": "Lỗi",
+    "noMistakes": "Không có lỗi. Tốt lắm!",
+    "toLearn": "Nên học",
+    "pronunciation": "Phát âm",
+    "heardAs": "Máy nghe thành \"{{heard}}\", có lẽ bạn muốn nói \"{{meant}}\"",
+    "missing": "Chưa có góp ý cho câu này; sẽ được bổ sung trong báo cáo cuối buổi."
+  },
+  "notebook": {
+    "title": "Sổ tay",
+    "subtitle": "Ngữ pháp, từ vựng, cụm từ và lỗi sai bạn đã lưu từ thẻ góp ý.",
+    "save": "☆ Lưu",
+    "saving": "Đang lưu...",
+    "saved": "★ Đã lưu",
+    "saveFailed": "Lưu lại",
+    "confirmDelete": "Xoá mục này khỏi sổ tay?",
+    "allTypes": "Tất cả loại",
+    "search": "Tìm kiếm...",
+    "empty": "Sổ tay đang trống. Bấm ☆ Lưu trên thẻ góp ý khi luyện tập.",
+    "noMatch": "Không có mục nào khớp bộ lọc.",
+    "startReview": "Ôn tập ({{count}} cần ôn)",
+    "box": "Hộp {{box}} / {{max}}",
+    "mastered": "Đã thuộc",
+    "dueNow": "Cần ôn ngay",
+    "dueAt": "Ôn lại lúc {{date}}",
+    "stats": {
+      "total": "Đã lưu",
+      "due": "Cần ôn hôm nay",
+      "mastered": "Đã thuộc"
+    }
+  },
+  "review": {
+    "title": "Ôn tập",
+    "progress": "Mục {{current}} / {{total}}",
+    "howWell": "Bạn nhớ mục này tới đâu?",
+    "clozeHint": "Điền phần còn thiếu.",
+    "gap": "Phần còn thiếu",
+    "check": "Kiểm tra",
+    "showAnswer": "Xem đáp án",
+    "correct": "Chính xác!",
+    "notQuite": "Chưa đúng lắm",
+    "answerWas": "Đáp án là: {{answer}}",
+    "writeHint": "Viết hoặc nói một câu của bạn có dùng “{{text}}”.",
+    "writePlaceholder": "Câu tiếng Anh của bạn...",
+    "checking": "Đang chấm câu của bạn...",
+    "avoid": "Thay cho:",
+    "dontKnow": "Tôi không nhớ",
+    "finished": "Xong! Bạn đã ôn {{count}} mục.",
+    "nothingDue": "Hiện không có mục nào cần ôn. Lưu thêm mục mới hoặc quay lại sau.",
+    "checkAgain": "Kiểm tra mục cần ôn"
+  },
+  "reading": {
+    "title": "Luyện đọc",
+    "subtitle": "Một đoạn văn ngắn dùng lại từ và cấu trúc trong sổ tay. Đọc, nghe mẫu, rồi đọc to.",
+    "generate": "Tạo bài đọc",
+    "another": "Bài khác",
+    "writing": "Đang viết bài đọc...",
+    "listen": "Nghe mẫu",
+    "showTranslation": "Xem bản dịch",
+    "hideTranslation": "Ẩn bản dịch",
+    "items": "Từ sổ tay của bạn",
+    "readAloud": "Đọc to",
+    "readAloudHint": "Bấm bắt đầu, đọc to cả đoạn rồi bấm dừng. Những từ máy không nghe ra sẽ được đánh dấu.",
+    "startReading": "Bắt đầu đọc",
+    "stopAndCheck": "Dừng và kiểm tra",
+    "accuracy": "Máy nghe được {{value}}% số từ",
+    "missedHint": "Từ gạch chân là từ bị bỏ sót hoặc chưa rõ: nghe mẫu rồi đọc lại.",
+    "micError": "Lỗi micro ({{code}})."
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Chào buổi sáng",
+      "afternoon": "Chào buổi chiều",
+      "evening": "Chào buổi tối"
+    },
+    "noteBusy_other": "Hôm nay: {{count}} mục cần ôn.",
+    "noteIdle": "Không có gì cần ôn. Đọc một bài ngắn để giữ chuỗi ngày nhé.",
+    "reviewNow_other": "Ôn {{count}} mục",
+    "continue": "Tiếp tục: {{title}} ({{done}}/{{total}})",
+    "readSomething": "Đọc một bài ngắn",
+    "streak_other": "ngày liên tiếp",
+    "todayCount_other": "Hôm nay: {{count}} lượt trả lời và ôn",
+    "todayNone": "Hôm nay chưa luyện",
+    "startTitle": "Bắt đầu luyện",
+    "activityTitle": "12 tuần qua",
+    "activeDays": "Đã luyện {{count}} / {{total}} ngày",
+    "activityCell_other": "{{date}}: {{count}} lượt",
+    "openNotebook": "Mở sổ tay",
+    "notebookEmpty": "Bấm ☆ Lưu trên thẻ góp ý để giữ từ vựng hoặc lỗi sai ở đây.",
+    "recentTitle": "Buổi luyện gần đây",
+    "allSessions": "Xem tất cả",
+    "recentEmpty": "Chưa có buổi luyện nào. Chọn một kiểu luyện ở trên.",
+    "nextLesson": "Học tiếp: {{title}}",
+    "xp_other": "Tổng {{count}} XP"
+  },
+  "dialogs": {
+    "title": "Hội thoại mẫu",
+    "subtitle": "Những đoạn hội thoại đời thường để đọc, nghe và đóng vai. Không phải chờ AI.",
+    "speaker": "Người nói {{name}}",
+    "topics": "Chủ đề",
+    "anyTopic": "Bất kỳ",
+    "listenAll": "Nghe cả đoạn",
+    "translate": "Dịch",
+    "translating": "Đang dịch...",
+    "next": "Đoạn khác",
+    "rolePlayPrompt": "Đóng vai:",
+    "playAs": "Vai {{role}}",
+    "rolePlayTitle": "Bạn là người nói {{role}}",
+    "nextLine": "Câu tiếp",
+    "stopRolePlay": "Dừng",
+    "replay": "Nghe lại",
+    "showLine": "Xem câu tiếng Anh",
+    "yourLine": "Lượt của bạn",
+    "yourLineHint": "Bấm bắt đầu, nói câu của bạn rồi bấm dừng. Những từ máy không nghe ra sẽ được đánh dấu.",
+    "rolePlayDone": "Xong! Bạn đã đóng hết đoạn hội thoại.",
+    "rolePlayAgain": "Đóng lại",
+    "backToScript": "Quay lại kịch bản",
+    "importing": "Đang nạp hội thoại vào cơ sở dữ liệu. Lần đầu mất khoảng một phút.",
+    "missing": "Chưa có dữ liệu hội thoại: đặt file data.zip của DailyDialog vào data/dailydialog/ rồi khởi động lại backend.",
+    "checkAgain": "Kiểm tra lại",
+    "credit": "Hội thoại từ DailyDialog (Li và cộng sự, 2017), giấy phép CC BY-NC-SA 4.0, chỉ dùng cá nhân, phi thương mại.",
+    "progress": "Câu {{current}} / {{total}}"
+  },
+  "learn": {
+    "title": "Học",
+    "subtitle": "Bài học ngắn: từ mới, các câu dùng từ đó, rồi một đoạn hội thoại nhỏ.",
+    "unit": "Chương {{number}}",
+    "start": "Bắt đầu ở đây",
+    "best": "Cao nhất {{value}}%",
+    "state": {
+      "LOCKED": "đang khóa, học xong bài trước để mở",
+      "OPEN": "đã mở",
+      "DONE": "đã học"
+    },
+    "courseMeta": "{{done}}/{{total}} bài, trình độ {{level}}",
+    "xp": "XP trong khóa này",
+    "startCourse": "Học bài đầu tiên",
+    "continueCourse": "Học tiếp",
+    "listen": "Nghe",
+    "slow": "Chậm hơn",
+    "stop": "Dừng",
+    "newItem": {
+      "VOCABULARY": "Từ mới",
+      "PHRASE": "Cụm từ mới",
+      "GRAMMAR": "Ngữ pháp mới",
+      "MISTAKE": "Mới"
+    },
+    "prompt": {
+      "MEANING": "Nghĩa của từ này là gì?",
+      "WORD": "Chọn từ tiếng Anh có nghĩa",
+      "LISTEN_PICK": "Bạn nghe thấy gì?",
+      "GAP": "Điền phần còn thiếu",
+      "ARRANGE": "Xếp các từ thành câu",
+      "TYPE_HEARD": "Gõ lại câu bạn nghe",
+      "SPEAK": "Nói câu này",
+      "DIALOGUE": "Nghe đoạn hội thoại, rồi đóng vai người B"
+    },
+    "yourAnswer": "Câu trả lời của bạn",
+    "typeHere": "Gõ bằng tiếng Anh",
+    "micStart": "Bấm rồi nói",
+    "micStop": "Dừng",
+    "micAgain": "Nói lại",
+    "heard": "Đã nghe:",
+    "cantSpeak": "Không nói được lúc này (bỏ qua)",
+    "playB": "Đóng vai người B",
+    "check": "Kiểm tra",
+    "continue": "Tiếp tục",
+    "right": "Đúng rồi!",
+    "wrong": "Đáp án đúng:",
+    "quit": "Thoát bài học",
+    "saving": "Đang lưu kết quả...",
+    "doneTitle": "Xong bài!",
+    "xpEarned": "XP",
+    "accuracy": "Đúng ngay lần đầu",
+    "addedToNotebook": "Mới vào sổ tay",
+    "notebookHint": "Các từ đã vào sổ tay; mục Ôn tập sẽ nhắc lại trước khi bạn quên.",
+    "nextLesson": "Bài tiếp theo",
+    "courseDone": "Bạn đã học hết cả khóa!",
+    "backToPath": "Về lộ trình"
+  }
+}

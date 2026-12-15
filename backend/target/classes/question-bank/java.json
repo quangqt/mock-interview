@@ -1,0 +1,677 @@
+{
+  "language": "JAVA",
+  "docs": "https://docs.oracle.com/en/java/javase/21/",
+  "topics": [
+    "JVM & memory",
+    "Garbage collection",
+    "Object basics",
+    "Strings",
+    "Collections",
+    "Generics",
+    "Exceptions",
+    "OOP",
+    "Concurrency",
+    "Java Memory Model",
+    "Streams & lambdas",
+    "Modern Java",
+    "Class loading"
+  ],
+  "questions": [
+    {
+      "id": "java-001",
+      "topic": "JVM & memory",
+      "difficulty": 1,
+      "en": "What is the difference between the stack and the heap in Java?",
+      "vi": "Stack và heap trong Java khác nhau thế nào?",
+      "keyPoints": [
+        "Each thread has its own stack of frames holding local variables, primitive values and references",
+        "The heap is shared by all threads and holds objects and arrays",
+        "Heap memory is managed by the garbage collector; stack frames are freed when the method returns",
+        "Too deep recursion gives StackOverflowError, a full heap gives OutOfMemoryError"
+      ],
+      "answer": {
+        "en": "Each thread has its own stack. A call pushes a frame with local variables, primitive values and references; the frame is popped when the method returns. Objects and arrays live on the heap, shared by all threads and cleaned by the garbage collector. Example: in `List<String> l = new ArrayList<>();` the reference `l` sits in the stack frame, the ArrayList object is on the heap. Too deep recursion gives StackOverflowError; a full heap gives OutOfMemoryError.",
+        "vi": "Mỗi thread có một stack riêng. Mỗi lần gọi hàm sẽ đẩy một frame chứa biến cục bộ, giá trị primitive và tham chiếu; frame bị bỏ đi khi hàm trả về. Object và mảng nằm trên heap, dùng chung cho mọi thread và do garbage collector dọn. Ví dụ `List<String> l = new ArrayList<>();`: biến `l` nằm trong frame trên stack, còn object ArrayList nằm trên heap. Đệ quy quá sâu gây StackOverflowError, heap đầy gây OutOfMemoryError."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5"
+      ]
+    },
+    {
+      "id": "java-002",
+      "topic": "JVM & memory",
+      "difficulty": 1,
+      "en": "Explain the difference between JDK, JRE and JVM.",
+      "vi": "Giải thích sự khác nhau giữa JDK, JRE và JVM.",
+      "keyPoints": [
+        "The JVM runs bytecode and is platform specific",
+        "The JRE is the JVM plus the core libraries needed to run applications",
+        "The JDK is the JRE plus development tools such as javac, jar and jdb",
+        "Since Java 11 vendors ship the JDK; a separate JRE is rarely used"
+      ],
+      "answer": {
+        "en": "The JVM is the virtual machine that loads and runs bytecode; there is one per platform, which is why compiled .class files are portable. The JRE is the JVM plus the standard class libraries needed to run programs. The JDK is everything in the JRE plus development tools such as javac, jar, jdb and jshell. Since Java 11, vendors ship only the JDK (or a custom runtime made with jlink); a separate JRE download is no longer standard.",
+        "vi": "JVM là máy ảo nạp và chạy bytecode; mỗi hệ điều hành có JVM riêng nên file .class chạy được ở mọi nơi. JRE = JVM + thư viện chuẩn để chạy chương trình. JDK = JRE + công cụ phát triển như javac, jar, jdb, jshell. Từ Java 11 các hãng chỉ phát hành JDK (hoặc runtime tự đóng gói bằng jlink); không còn bản JRE riêng chuẩn nữa."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/install/overview-jdk-installation.html",
+        "https://openjdk.org/jeps/282"
+      ]
+    },
+    {
+      "id": "java-003",
+      "topic": "Garbage collection",
+      "difficulty": 2,
+      "en": "How does garbage collection work in Java, and what are the generations of the heap?",
+      "vi": "Garbage collection trong Java hoạt động thế nào, và heap được chia thành những thế hệ nào?",
+      "keyPoints": [
+        "Objects are collected when they are no longer reachable from GC roots (not reference counting)",
+        "Young generation (Eden + survivor spaces) is cleaned by frequent minor GCs",
+        "Objects that survive several collections are promoted to the old generation",
+        "Generational hypothesis: most objects die young",
+        "Collectors: G1 is the default, ZGC/Shenandoah for low latency, Parallel for throughput; some phases are stop-the-world"
+      ],
+      "answer": {
+        "en": "The GC frees objects that are no longer reachable from GC roots (thread stacks, static fields, JNI references); Java does not use reference counting, so cycles are collected too. The heap is split by the generational hypothesis that most objects die young: new objects go to Eden in the young generation, survivors of minor GCs move through survivor spaces and are promoted to the old generation, which is collected less often. G1 is the default collector; ZGC and Shenandoah aim at very short pauses, Parallel GC at throughput.",
+        "vi": "GC giải phóng object không còn được tham chiếu tới từ GC roots (stack của thread, field static, tham chiếu JNI). Java không đếm tham chiếu nên vòng tham chiếu vẫn được dọn. Heap chia theo giả thuyết thế hệ (đa số object chết sớm): object mới vào Eden của young generation, sống sót qua các lần minor GC thì qua survivor space rồi được đưa lên old generation, vùng này ít được dọn hơn. G1 là collector mặc định; ZGC và Shenandoah ưu tiên pause cực ngắn, Parallel GC ưu tiên throughput."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/gctuning/garbage-collector-implementation.html",
+        "https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html"
+      ]
+    },
+    {
+      "id": "java-004",
+      "topic": "Garbage collection",
+      "difficulty": 3,
+      "en": "How would you investigate and reduce long GC pauses in a production service?",
+      "vi": "Bạn sẽ điều tra và giảm các lần GC pause dài trong một service production như thế nào?",
+      "keyPoints": [
+        "Turn on GC logging (-Xlog:gc*) and measure pause times and frequency",
+        "Use JFR or a heap dump to find allocation hot spots and leaks",
+        "Size the heap correctly and pick a collector: G1 with a pause target, ZGC for very low latency",
+        "Reduce allocation rate and object churn in hot paths; fix memory leaks"
+      ],
+      "answer": {
+        "en": "First measure: enable GC logs with `-Xlog:gc*`, look at pause times, frequency and heap after GC, and correlate them with latency metrics. Typical causes are a heap that is too small, a high allocation rate, humongous objects in G1, or a memory leak that keeps the old generation full. Fixes, in order: reduce allocation (reuse buffers, avoid boxing, stream less data), size the heap correctly, set a pause goal (`-XX:MaxGCPauseMillis`) or switch to a low-latency collector such as ZGC. Tools: GC logs, JFR, GCeasy-style analysers, heap dumps for leaks.",
+        "vi": "Đầu tiên phải đo: bật log GC bằng `-Xlog:gc*`, xem thời gian pause, tần suất, heap còn lại sau GC và đối chiếu với độ trễ của service. Nguyên nhân hay gặp: heap quá nhỏ, tốc độ cấp phát object cao, object khổng lồ (humongous) trong G1, hoặc rò rỉ bộ nhớ khiến old generation luôn đầy. Cách xử lý theo thứ tự: giảm cấp phát (tái sử dụng buffer, tránh boxing, bớt dữ liệu thừa), đặt kích thước heap hợp lý, đặt mục tiêu pause (`-XX:MaxGCPauseMillis`) hoặc chuyển sang collector độ trễ thấp như ZGC. Công cụ: log GC, JFR, heap dump để tìm rò rỉ."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html",
+        "https://docs.oracle.com/en/java/javase/21/jfapi/"
+      ]
+    },
+    {
+      "id": "java-005",
+      "topic": "Object basics",
+      "difficulty": 1,
+      "en": "Why must you override hashCode when you override equals?",
+      "vi": "Tại sao khi override equals thì bắt buộc phải override hashCode?",
+      "keyPoints": [
+        "Contract: objects that are equal must return the same hash code",
+        "HashMap and HashSet use hashCode to find the bucket, then equals inside it",
+        "Breaking the contract makes lookups fail or creates duplicates in sets",
+        "Use the same fields in both methods; records or Objects.hash help"
+      ],
+      "answer": {
+        "en": "The contract of Object says: if two objects are equal by equals(), they must have the same hashCode(). Hash-based collections such as HashMap and HashSet first use hashCode() to pick a bucket and only then call equals(). If you override equals() but not hashCode(), two equal objects usually land in different buckets, so `set.contains(copy)` returns false and duplicates appear. The reverse is not required: equal hash codes do not mean equal objects (collisions are allowed).",
+        "vi": "Hợp đồng của Object quy định: hai object bằng nhau theo equals() thì bắt buộc có cùng hashCode(). Các collection dựa trên hash như HashMap, HashSet dùng hashCode() để chọn bucket trước rồi mới gọi equals(). Nếu chỉ override equals() mà không override hashCode(), hai object bằng nhau thường rơi vào hai bucket khác nhau, nên `set.contains(banSao)` trả về false và xuất hiện phần tử trùng. Chiều ngược lại không bắt buộc: cùng hashCode chưa chắc bằng nhau (cho phép đụng độ)."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()"
+      ]
+    },
+    {
+      "id": "java-006",
+      "topic": "Strings",
+      "difficulty": 1,
+      "en": "Why is String immutable in Java, and what is the string pool?",
+      "vi": "Tại sao String trong Java là immutable, và string pool là gì?",
+      "keyPoints": [
+        "Immutability makes strings safe to share, thread safe and lets them cache their hash code",
+        "It protects security-sensitive values such as class names, paths and URLs",
+        "String literals are interned in the string pool and reused; new String() creates a new object",
+        "Compare with equals, not ==; use StringBuilder for concatenation in loops"
+      ],
+      "answer": {
+        "en": "A String cannot change after it is created; methods like `concat` or `toUpperCase` return a new String. This makes strings safe to share between threads, safe as HashMap keys (the cached hash never changes) and safe for security-sensitive values such as class names or file paths. Because they are immutable, the JVM can keep one copy of each string literal in the string pool: `\"a\" == \"a\"` is true, while `new String(\"a\")` creates a separate object. `intern()` puts a string into the pool.",
+        "vi": "String không thể thay đổi sau khi tạo; các hàm như `concat`, `toUpperCase` đều trả về String mới. Nhờ vậy String an toàn khi dùng chung giữa các thread, an toàn làm key của HashMap (hash được cache không bao giờ đổi) và an toàn cho giá trị nhạy cảm như tên class, đường dẫn file. Vì bất biến nên JVM chỉ cần giữ một bản cho mỗi literal trong string pool: `\"a\" == \"a\"` là true, còn `new String(\"a\")` tạo object riêng. `intern()` đưa một chuỗi vào pool."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.10.5"
+      ]
+    },
+    {
+      "id": "java-007",
+      "topic": "Object basics",
+      "difficulty": 1,
+      "en": "What is the difference between == and equals()?",
+      "vi": "Sự khác nhau giữa == và equals() là gì?",
+      "keyPoints": [
+        "== compares references for objects and values for primitives",
+        "equals compares logical equality; Object.equals defaults to ==",
+        "Integer caching (-128 to 127) makes == look correct for small numbers only",
+        "Always use equals for strings and wrapper types"
+      ],
+      "answer": {
+        "en": "For primitives `==` compares values. For objects `==` compares references: it is true only if both sides point to the same object. `equals()` compares logical content when the class overrides it (String, Integer, records, collections); the default in Object behaves like `==`. Example: `new String(\"hi\") == new String(\"hi\")` is false but `.equals` is true. A common trap is `Integer a = 128, b = 128; a == b` being false because only -128..127 are cached.",
+        "vi": "Với primitive, `==` so sánh giá trị. Với object, `==` so sánh tham chiếu: chỉ true khi hai bên trỏ cùng một object. `equals()` so sánh nội dung khi class có override (String, Integer, record, collection); bản mặc định của Object giống `==`. Ví dụ `new String(\"hi\") == new String(\"hi\")` là false nhưng `.equals` là true. Bẫy hay gặp: `Integer a = 128, b = 128; a == b` là false vì chỉ các giá trị -128..127 được cache."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3"
+      ]
+    },
+    {
+      "id": "java-008",
+      "topic": "Collections",
+      "difficulty": 2,
+      "en": "How does HashMap work internally?",
+      "vi": "HashMap hoạt động bên trong như thế nào?",
+      "keyPoints": [
+        "An array of buckets; the index comes from the spread hash code and (capacity - 1)",
+        "Collisions are stored in a linked list, turned into a red-black tree when a bucket grows past 8 entries (Java 8+)",
+        "When size exceeds capacity x load factor (0.75) the table doubles and entries are rehashed",
+        "Average O(1) get/put; allows one null key; not thread safe"
+      ],
+      "answer": {
+        "en": "HashMap stores entries in an array of buckets. It spreads the key's hashCode() and uses it to find the bucket index; inside a bucket, keys are compared with equals(). Collisions are kept in a linked list, which turns into a balanced red-black tree when a bucket has more than 8 entries (and the table is at least 64), so worst-case lookup is O(log n). When size exceeds capacity × load factor (default 0.75), the table doubles and entries are redistributed. Average get/put is O(1); it allows one null key and is not thread-safe.",
+        "vi": "HashMap lưu entry trong một mảng bucket. Nó lấy hashCode() của key, trộn bit rồi tính ra chỉ số bucket; trong bucket thì so key bằng equals(). Các entry đụng độ được nối thành danh sách liên kết, và khi một bucket có hơn 8 phần tử (bảng có ít nhất 64 ô) thì chuyển thành cây đỏ đen, nên trường hợp xấu nhất là O(log n). Khi số phần tử vượt capacity × load factor (mặc định 0.75) thì bảng nhân đôi và chia lại entry. Trung bình get/put là O(1); cho phép một key null và không an toàn đa luồng."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+      ]
+    },
+    {
+      "id": "java-009",
+      "topic": "Collections",
+      "difficulty": 2,
+      "en": "How is ConcurrentHashMap different from Hashtable and Collections.synchronizedMap?",
+      "vi": "ConcurrentHashMap khác Hashtable và Collections.synchronizedMap ở điểm nào?",
+      "keyPoints": [
+        "Hashtable and synchronizedMap lock the whole map for every operation",
+        "ConcurrentHashMap uses CAS and locks per bucket, so reads are mostly lock free and writes scale",
+        "It does not allow null keys or values",
+        "Iterators are weakly consistent and never throw ConcurrentModificationException",
+        "Atomic compound methods: putIfAbsent, compute, merge"
+      ],
+      "answer": {
+        "en": "Hashtable and Collections.synchronizedMap lock the whole map for every operation, so only one thread works at a time, and iterating still needs manual synchronization. ConcurrentHashMap lets many threads read without locking and writes lock only the affected bin (CAS plus per-bin locks since Java 8), so it scales much better. Its iterators are weakly consistent and never throw ConcurrentModificationException. It offers atomic compound operations such as `putIfAbsent`, `computeIfAbsent` and `merge`, and it does not allow null keys or values.",
+        "vi": "Hashtable và Collections.synchronizedMap khóa cả map cho mọi thao tác, nên mỗi lúc chỉ một thread làm việc, và khi duyệt vẫn phải tự synchronized. ConcurrentHashMap cho nhiều thread đọc không cần khóa, còn ghi chỉ khóa đúng bin bị ảnh hưởng (CAS và khóa theo bin từ Java 8), nên mở rộng tốt hơn nhiều. Iterator của nó là weakly consistent, không bao giờ ném ConcurrentModificationException. Nó có các thao tác gộp nguyên tử như `putIfAbsent`, `computeIfAbsent`, `merge`, và không cho phép key hoặc value null."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html"
+      ]
+    },
+    {
+      "id": "java-010",
+      "topic": "Collections",
+      "difficulty": 1,
+      "en": "When would you use ArrayList and when LinkedList?",
+      "vi": "Khi nào dùng ArrayList và khi nào dùng LinkedList?",
+      "keyPoints": [
+        "ArrayList is a resizable array: O(1) random access, amortized O(1) append, slow inserts in the middle",
+        "LinkedList is doubly linked: O(n) access by index and poor cache locality",
+        "In practice ArrayList (or ArrayDeque for queues) is almost always faster"
+      ],
+      "answer": {
+        "en": "ArrayList is backed by an array: get(i) is O(1), appending is amortised O(1), inserting or removing in the middle is O(n) because elements shift. LinkedList is a doubly linked list: get(i) is O(n), and insert/remove is O(1) only when you already hold an iterator at that position. In practice ArrayList is almost always faster because its memory is contiguous and cache-friendly, while each LinkedList node is a separate object. Use ArrayList by default; for a queue or deque prefer ArrayDeque.",
+        "vi": "ArrayList dựa trên mảng: get(i) là O(1), thêm vào cuối trung bình O(1), chèn hoặc xóa ở giữa là O(n) vì phải dời phần tử. LinkedList là danh sách liên kết đôi: get(i) là O(n), chèn/xóa O(1) chỉ khi đã có iterator đứng tại vị trí đó. Thực tế ArrayList gần như luôn nhanh hơn vì bộ nhớ liền kề, thân thiện với cache, còn mỗi node của LinkedList là một object riêng. Mặc định dùng ArrayList; cần hàng đợi hai đầu thì dùng ArrayDeque."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html"
+      ]
+    },
+    {
+      "id": "java-011",
+      "topic": "Collections",
+      "difficulty": 2,
+      "en": "What is ConcurrentModificationException and how do you avoid it?",
+      "vi": "ConcurrentModificationException là gì và làm sao để tránh?",
+      "keyPoints": [
+        "Fail-fast iterators check a modification counter",
+        "Thrown when a collection is modified while iterating, even in a single thread",
+        "Use Iterator.remove or removeIf, or collect changes and apply them after the loop",
+        "For concurrent access use CopyOnWriteArrayList or ConcurrentHashMap"
+      ],
+      "answer": {
+        "en": "It is thrown by fail-fast iterators when the collection is structurally modified during iteration by anything other than the iterator itself, for example calling `list.remove(x)` inside a for-each loop. It can happen in a single thread. Avoid it by removing through `Iterator.remove()`, using `removeIf`, collecting changes and applying them after the loop, or using concurrent collections such as CopyOnWriteArrayList or ConcurrentHashMap whose iterators do not fail fast.",
+        "vi": "Lỗi này do iterator fail-fast ném ra khi collection bị thay đổi cấu trúc trong lúc duyệt bởi thứ khác ngoài chính iterator, ví dụ gọi `list.remove(x)` trong vòng for-each. Nó xảy ra cả khi chỉ có một thread. Cách tránh: xóa qua `Iterator.remove()`, dùng `removeIf`, gom thay đổi lại rồi áp dụng sau vòng lặp, hoặc dùng collection đồng thời như CopyOnWriteArrayList, ConcurrentHashMap có iterator không fail-fast."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ConcurrentModificationException.html"
+      ]
+    },
+    {
+      "id": "java-012",
+      "topic": "Generics",
+      "difficulty": 2,
+      "en": "What is type erasure, and what limitations does it cause?",
+      "vi": "Type erasure là gì, và nó gây ra những hạn chế nào?",
+      "keyPoints": [
+        "Generic types are checked at compile time and erased to their bounds or Object in bytecode",
+        "You cannot write new T(), create T[] directly or use instanceof List<String>",
+        "Methods cannot be overloaded only by generic parameter types",
+        "Primitives cannot be type arguments (boxing is used)"
+      ],
+      "answer": {
+        "en": "Generics are checked by the compiler and then erased: `List<String>` and `List<Integer>` become the same raw `List` in bytecode, with casts inserted where needed. This kept compatibility with pre-Java 5 code. Consequences: you cannot write `new T()`, `new T[]`, `instanceof List<String>` or overload methods that differ only by type argument, primitives cannot be type arguments, and the type is not available at runtime (you pass a `Class<T>` or a type token instead).",
+        "vi": "Generic được compiler kiểm tra rồi bị xóa đi: `List<String>` và `List<Integer>` trong bytecode đều là `List` thô, compiler tự chèn ép kiểu khi cần. Cách này giữ tương thích với code trước Java 5. Hệ quả: không viết được `new T()`, `new T[]`, `instanceof List<String>`, không overload được hai hàm chỉ khác tham số kiểu, primitive không làm tham số kiểu được, và lúc chạy không biết kiểu thật (phải truyền `Class<T>` hoặc type token)."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/java/generics/erasure.html",
+        "https://docs.oracle.com/javase/tutorial/java/generics/restrictions.html"
+      ]
+    },
+    {
+      "id": "java-013",
+      "topic": "Generics",
+      "difficulty": 2,
+      "en": "Explain ? extends T and ? super T (the PECS rule).",
+      "vi": "Giải thích ? extends T và ? super T (quy tắc PECS).",
+      "keyPoints": [
+        "? extends T: you can read elements as T but cannot add (producer)",
+        "? super T: you can add T but only read as Object (consumer)",
+        "PECS: Producer Extends, Consumer Super",
+        "Example: Collections.copy(List<? super T> dest, List<? extends T> src)"
+      ],
+      "answer": {
+        "en": "PECS means Producer Extends, Consumer Super. Use `? extends T` when the collection only produces values you read: from a `List<? extends Number>` you can read Numbers but you cannot add (except null). Use `? super T` when it only consumes values you write: you can add an Integer to a `List<? super Integer>`, but reading gives only Object. Example: `Collections.copy(List<? super T> dest, List<? extends T> src)`.",
+        "vi": "PECS nghĩa là Producer Extends, Consumer Super. Dùng `? extends T` khi collection chỉ cung cấp dữ liệu để đọc: từ `List<? extends Number>` đọc ra được Number nhưng không thêm được gì (trừ null). Dùng `? super T` khi nó chỉ nhận dữ liệu để ghi: thêm được Integer vào `List<? super Integer>`, nhưng đọc ra chỉ là Object. Ví dụ chuẩn: `Collections.copy(List<? super T> dest, List<? extends T> src)`."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html"
+      ]
+    },
+    {
+      "id": "java-014",
+      "topic": "Exceptions",
+      "difficulty": 1,
+      "en": "What is the difference between checked and unchecked exceptions?",
+      "vi": "Checked exception và unchecked exception khác nhau thế nào?",
+      "keyPoints": [
+        "Checked exceptions (Exception but not RuntimeException) must be caught or declared, e.g. IOException",
+        "Unchecked exceptions (RuntimeException) usually mean programming errors",
+        "Error means serious JVM problems that applications should not catch",
+        "Never swallow exceptions; many modern frameworks prefer unchecked exceptions"
+      ],
+      "answer": {
+        "en": "Checked exceptions extend Exception but not RuntimeException; the compiler forces you to catch them or declare them with `throws`. They model recoverable conditions outside the program's control, such as IOException. Unchecked exceptions extend RuntimeException (or Error) and are not enforced; they usually signal programming bugs such as NullPointerException or IllegalArgumentException. Many modern APIs and frameworks prefer unchecked exceptions and wrap checked ones to avoid noisy signatures.",
+        "vi": "Checked exception kế thừa Exception nhưng không kế thừa RuntimeException; compiler bắt phải catch hoặc khai báo `throws`. Chúng biểu diễn tình huống có thể phục hồi, nằm ngoài kiểm soát của chương trình, như IOException. Unchecked exception kế thừa RuntimeException (hoặc Error), compiler không bắt buộc xử lý; thường báo lỗi lập trình như NullPointerException, IllegalArgumentException. Nhiều API và framework hiện đại ưu tiên unchecked và bọc checked exception lại cho chữ ký hàm gọn hơn."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/essential/exceptions/runtime.html",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html#jls-11.1.1"
+      ]
+    },
+    {
+      "id": "java-015",
+      "topic": "Exceptions",
+      "difficulty": 1,
+      "en": "What does try-with-resources do?",
+      "vi": "try-with-resources dùng để làm gì?",
+      "keyPoints": [
+        "Resources implementing AutoCloseable are closed automatically",
+        "They are closed in reverse order, even when an exception is thrown",
+        "Exceptions from close are attached as suppressed exceptions",
+        "It replaces error-prone finally blocks"
+      ],
+      "answer": {
+        "en": "try-with-resources closes every resource declared in the parentheses automatically when the block ends, normally or with an exception. The resource must implement AutoCloseable; resources are closed in reverse order of declaration. If both the body and close() throw, the body's exception is kept and the close() exception is attached as a suppressed exception (`getSuppressed()`). Example: `try (var in = Files.newBufferedReader(path)) { ... }` replaces a manual finally block.",
+        "vi": "try-with-resources tự động đóng mọi tài nguyên khai báo trong ngoặc khi khối kết thúc, dù bình thường hay có exception. Tài nguyên phải implement AutoCloseable; chúng được đóng theo thứ tự ngược với lúc khai báo. Nếu cả thân khối lẫn close() đều ném lỗi, lỗi của thân khối được giữ lại, lỗi của close() được gắn vào dạng suppressed (`getSuppressed()`). Ví dụ `try (var in = Files.newBufferedReader(path)) { ... }` thay cho khối finally viết tay."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html"
+      ]
+    },
+    {
+      "id": "java-016",
+      "topic": "OOP",
+      "difficulty": 1,
+      "en": "When do you use an interface and when an abstract class?",
+      "vi": "Khi nào dùng interface và khi nào dùng abstract class?",
+      "keyPoints": [
+        "An abstract class can hold state and constructors; a class extends only one",
+        "A class can implement many interfaces; interfaces can have default, static and private methods but no instance state",
+        "Interface for a contract or capability, abstract class for a shared base implementation"
+      ],
+      "answer": {
+        "en": "An interface defines a capability or contract; a class can implement many interfaces, and since Java 8 they can carry default and static methods but no instance state. An abstract class can hold fields, constructors and protected members, but a class can extend only one. Use an interface for a role shared by unrelated types (Comparable, Runnable) and as the default for APIs; use an abstract class to share state and code among closely related classes, such as a template method base class.",
+        "vi": "Interface định nghĩa một khả năng hoặc hợp đồng; một class implement được nhiều interface, và từ Java 8 interface có default method và static method nhưng không có trạng thái instance. Abstract class có field, constructor, member protected, nhưng mỗi class chỉ kế thừa được một abstract class. Dùng interface cho vai trò chung giữa các kiểu không liên quan (Comparable, Runnable) và làm mặc định cho API; dùng abstract class khi cần chia sẻ trạng thái và code giữa các class gần nhau, ví dụ lớp cơ sở theo mẫu template method."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+      ]
+    },
+    {
+      "id": "java-017",
+      "topic": "OOP",
+      "difficulty": 1,
+      "en": "What is the difference between final, finally and finalize?",
+      "vi": "final, finally và finalize khác nhau thế nào?",
+      "keyPoints": [
+        "final: a variable cannot be reassigned, a method cannot be overridden, a class cannot be extended",
+        "finally: a block that always runs after try/catch (except System.exit or a crash)",
+        "finalize: deprecated since Java 9 for removal; use try-with-resources or Cleaner"
+      ],
+      "answer": {
+        "en": "They are unrelated. `final` is a modifier: a final variable is assigned once, a final method cannot be overridden, a final class cannot be extended. `finally` is the block after try/catch that always runs (except when the JVM exits), used for cleanup. `finalize()` was a method the GC might call before reclaiming an object; it is unpredictable, deprecated since Java 9 and marked for removal, so use try-with-resources or Cleaner instead.",
+        "vi": "Ba thứ không liên quan nhau. `final` là modifier: biến final chỉ gán một lần, method final không override được, class final không kế thừa được. `finally` là khối sau try/catch luôn chạy (trừ khi JVM tắt), dùng để dọn dẹp. `finalize()` là hàm GC có thể gọi trước khi thu hồi object; không đoán trước được, bị deprecated từ Java 9 và sẽ bị gỡ bỏ, nên dùng try-with-resources hoặc Cleaner thay thế."
+      },
+      "sources": [
+        "https://openjdk.org/jeps/421",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.2"
+      ]
+    },
+    {
+      "id": "java-018",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "What does the volatile keyword guarantee, and what does it not guarantee?",
+      "vi": "Từ khoá volatile đảm bảo điều gì và không đảm bảo điều gì?",
+      "keyPoints": [
+        "Visibility: a write is seen by other threads reading the variable",
+        "It creates a happens-before edge and prevents reordering around the access",
+        "It does not make compound actions atomic: count++ is still unsafe",
+        "Use AtomicInteger or locks for read-modify-write; double-checked locking needs volatile"
+      ],
+      "answer": {
+        "en": "A volatile field guarantees visibility and ordering: every read sees the latest write by any thread, and a write to it happens-before every later read of it, so writes made before it are also visible. It also prevents the compiler and CPU from reordering accesses across it. It does not make compound actions atomic: `count++` on a volatile int is still a race (read, add, write). Use it for flags and safe publication; use AtomicInteger or locks for read-modify-write.",
+        "vi": "Field volatile đảm bảo tính nhìn thấy và thứ tự: mỗi lần đọc đều thấy giá trị ghi mới nhất từ bất kỳ thread nào, và lần ghi vào nó happens-before mọi lần đọc sau đó, nên các lệnh ghi trước nó cũng được thấy. Nó cũng ngăn compiler và CPU sắp xếp lại lệnh vượt qua nó. Nó không làm thao tác gộp thành nguyên tử: `count++` trên volatile int vẫn bị race (đọc, cộng, ghi). Dùng cho cờ hiệu và publish an toàn; cần đọc-sửa-ghi thì dùng AtomicInteger hoặc lock."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.3.1.4",
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5"
+      ]
+    },
+    {
+      "id": "java-019",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "Compare synchronized and ReentrantLock.",
+      "vi": "So sánh synchronized và ReentrantLock.",
+      "keyPoints": [
+        "synchronized uses the intrinsic monitor, releases automatically and is reentrant",
+        "ReentrantLock adds tryLock, timeouts, interruptible waiting, fairness and multiple Conditions",
+        "A ReentrantLock must be unlocked in a finally block",
+        "Before Java 24, synchronized could pin virtual threads to their carrier"
+      ],
+      "answer": {
+        "en": "Both give mutual exclusion and the same memory visibility guarantees, and both are reentrant. synchronized is built into the language: the lock is released automatically, even on exceptions, and the code is short. ReentrantLock is a library class that adds tryLock with timeout, interruptible lock acquisition, optional fairness and multiple Condition objects, but you must call unlock() in a finally block. Prefer synchronized for simple cases; choose ReentrantLock when you need those extra features.",
+        "vi": "Cả hai đều cho loại trừ lẫn nhau, cùng đảm bảo về tính nhìn thấy bộ nhớ, và đều reentrant. synchronized có sẵn trong ngôn ngữ: lock tự nhả kể cả khi có exception, code ngắn gọn. ReentrantLock là class thư viện, thêm tryLock có timeout, chờ lock có thể bị interrupt, tùy chọn fairness và nhiều Condition, nhưng phải tự gọi unlock() trong finally. Trường hợp đơn giản dùng synchronized; cần các tính năng thêm đó thì chọn ReentrantLock."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+        "https://docs.oracle.com/javase/tutorial/essential/concurrency/locksync.html"
+      ]
+    },
+    {
+      "id": "java-020",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "How do you size and use a thread pool with ExecutorService?",
+      "vi": "Bạn chọn kích thước và dùng thread pool với ExecutorService như thế nào?",
+      "keyPoints": [
+        "Pools reuse threads instead of creating one per task",
+        "CPU-bound work: about the number of cores; IO-bound: more threads or virtual threads",
+        "Use a bounded queue and a rejection policy to avoid unbounded memory growth",
+        "Shut down with shutdown/awaitTermination; avoid unbounded cached pools in production"
+      ],
+      "answer": {
+        "en": "Create pools with ThreadPoolExecutor or the Executors factories, submit Runnable/Callable tasks and get Futures back, and always shut the pool down. Size depends on the work: CPU-bound tasks need about the number of cores; I/O-bound tasks can use more, roughly cores × (1 + wait time / compute time). Use a bounded queue and a rejection policy so overload does not exhaust memory, name the threads, and do not share one pool between unrelated workloads. In Java 21, blocking I/O tasks can use virtual threads instead of a large pool.",
+        "vi": "Tạo pool bằng ThreadPoolExecutor hoặc các factory của Executors, submit task Runnable/Callable để nhận Future, và luôn shutdown pool khi xong. Kích thước tùy loại việc: task nặng CPU cần khoảng bằng số core; task chờ I/O dùng nhiều hơn, xấp xỉ số core × (1 + thời gian chờ / thời gian tính). Dùng hàng đợi có giới hạn và chính sách từ chối để quá tải không làm cạn bộ nhớ, đặt tên thread, và không dùng chung một pool cho các loại việc khác nhau. Từ Java 21, task I/O chặn có thể dùng virtual thread thay vì pool lớn."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+        "https://docs.oracle.com/javase/tutorial/essential/concurrency/pools.html"
+      ]
+    },
+    {
+      "id": "java-021",
+      "topic": "Java Memory Model",
+      "difficulty": 3,
+      "en": "What is the happens-before relationship in the Java Memory Model?",
+      "vi": "Quan hệ happens-before trong Java Memory Model là gì?",
+      "keyPoints": [
+        "The JMM defines when a write by one thread is guaranteed visible to another",
+        "Rules: program order, monitor unlock before later lock, volatile write before later read, Thread.start and join",
+        "Without happens-before there is a data race: stale values or reordered writes",
+        "final fields give safe publication after the constructor finishes"
+      ],
+      "answer": {
+        "en": "Happens-before is the rule of the Java Memory Model that says when one action's effects are guaranteed to be visible to another. If A happens-before B, B sees everything A wrote. Main rules: program order inside a thread, unlocking a monitor before later locking it, a volatile write before later reads of that field, Thread.start() before the thread's actions, and a thread's actions before another thread's join() returns. Without such an edge, another thread may see stale or reordered values: that is a data race.",
+        "vi": "Happens-before là quy tắc của Java Memory Model quy định khi nào kết quả của một hành động chắc chắn được hành động khác nhìn thấy. Nếu A happens-before B thì B thấy mọi thứ A đã ghi. Quy tắc chính: thứ tự lệnh trong cùng thread; unlock monitor trước lần lock sau đó; ghi volatile trước các lần đọc sau của field đó; Thread.start() trước mọi hành động của thread đó; mọi hành động của một thread trước khi join() của thread khác trả về. Không có quan hệ này thì thread khác có thể thấy giá trị cũ hoặc bị đảo thứ tự, đó là data race."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html#MemoryVisibility"
+      ]
+    },
+    {
+      "id": "java-022",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "What is a deadlock and how do you prevent and detect it?",
+      "vi": "Deadlock là gì, làm sao để phòng tránh và phát hiện?",
+      "keyPoints": [
+        "Four conditions: mutual exclusion, hold and wait, no preemption, circular wait",
+        "Prevent with a consistent lock order, tryLock with timeout and smaller lock scopes",
+        "Detect with a thread dump (jstack or JFR), which reports Java-level deadlocks"
+      ],
+      "answer": {
+        "en": "A deadlock happens when threads wait for each other forever, for example thread 1 holds lock A and waits for B while thread 2 holds B and waits for A. It needs four conditions: mutual exclusion, hold and wait, no preemption and circular wait. Prevent it by always taking locks in the same global order, holding locks briefly, using tryLock with a timeout, or using higher-level concurrency utilities. Detect it with a thread dump (jstack or jcmd Thread.print), which reports found deadlocks, or ThreadMXBean.findDeadlockedThreads().",
+        "vi": "Deadlock xảy ra khi các thread chờ nhau mãi mãi, ví dụ thread 1 giữ lock A và chờ B, thread 2 giữ B và chờ A. Cần đủ bốn điều kiện: loại trừ lẫn nhau, giữ và chờ, không bị tước quyền, chờ vòng tròn. Phòng tránh: luôn lấy lock theo cùng một thứ tự, giữ lock thật ngắn, dùng tryLock có timeout, hoặc dùng các tiện ích concurrency cấp cao. Phát hiện: lấy thread dump (jstack hoặc jcmd Thread.print), công cụ sẽ báo deadlock tìm thấy, hoặc gọi ThreadMXBean.findDeadlockedThreads()."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html",
+        "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jstack.html"
+      ]
+    },
+    {
+      "id": "java-023",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "How do you build an asynchronous pipeline with CompletableFuture?",
+      "vi": "Bạn xây dựng một pipeline bất đồng bộ với CompletableFuture như thế nào?",
+      "keyPoints": [
+        "supplyAsync starts work; thenApply maps, thenCompose chains another future, thenCombine joins two",
+        "allOf/anyOf wait for many futures",
+        "Handle errors with exceptionally, handle or whenComplete",
+        "By default it runs on the common ForkJoinPool: pass your own executor for blocking IO"
+      ],
+      "answer": {
+        "en": "Start with supplyAsync (ideally on your own executor), then chain stages: thenApply transforms a result, thenCompose chains another async call (flatMap), thenCombine joins two independent futures, and allOf/anyOf wait for several. Handle errors with exceptionally, handle or whenComplete, and add timeouts with orTimeout or completeOnTimeout. Avoid calling join()/get() in the middle of the chain, and avoid running blocking work on the common ForkJoinPool. Example: `supplyAsync(() -> loadUser(id), pool).thenCompose(u -> loadOrders(u)).thenApply(this::toDto)`.",
+        "vi": "Bắt đầu bằng supplyAsync (nên truyền executor riêng), rồi nối các bước: thenApply biến đổi kết quả, thenCompose nối thêm một lời gọi bất đồng bộ khác (giống flatMap), thenCombine ghép hai future độc lập, allOf/anyOf chờ nhiều future. Xử lý lỗi bằng exceptionally, handle hoặc whenComplete; đặt timeout bằng orTimeout hoặc completeOnTimeout. Tránh gọi join()/get() giữa chuỗi, và tránh chạy việc chặn trên ForkJoinPool chung. Ví dụ: `supplyAsync(() -> loadUser(id), pool).thenCompose(u -> loadOrders(u)).thenApply(this::toDto)`."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html"
+      ]
+    },
+    {
+      "id": "java-024",
+      "topic": "Streams & lambdas",
+      "difficulty": 1,
+      "en": "What is the difference between intermediate and terminal operations in streams?",
+      "vi": "Trong Stream, intermediate operation và terminal operation khác nhau thế nào?",
+      "keyPoints": [
+        "Intermediate operations (map, filter, sorted) are lazy and return a stream",
+        "A terminal operation (collect, forEach, reduce) triggers the processing",
+        "A stream can be consumed only once",
+        "Short-circuit operations such as findFirst or anyMatch stop early; avoid side effects in lambdas"
+      ],
+      "answer": {
+        "en": "Intermediate operations such as filter, map, flatMap, sorted and distinct return a new stream and are lazy: nothing runs until a terminal operation is called. Terminal operations such as collect, forEach, reduce, count, findFirst and anyMatch trigger the pipeline and produce a result or side effect; after that the stream cannot be reused. Laziness lets the pipeline process elements one by one and short-circuit: `stream.filter(...).findFirst()` stops at the first match.",
+        "vi": "Thao tác trung gian như filter, map, flatMap, sorted, distinct trả về stream mới và lười (lazy): chưa chạy gì cho đến khi gọi thao tác kết thúc. Thao tác kết thúc như collect, forEach, reduce, count, findFirst, anyMatch kích hoạt cả pipeline và cho ra kết quả hoặc tác dụng phụ; sau đó stream không dùng lại được. Nhờ lười nên pipeline xử lý từng phần tử một và có thể dừng sớm: `stream.filter(...).findFirst()` dừng ngay ở phần tử khớp đầu tiên."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html#StreamOps"
+      ]
+    },
+    {
+      "id": "java-025",
+      "topic": "Streams & lambdas",
+      "difficulty": 2,
+      "en": "When should you use Optional, and when should you not?",
+      "vi": "Khi nào nên dùng Optional và khi nào không nên?",
+      "keyPoints": [
+        "Use it as a return type for a value that may be absent",
+        "Do not use it for fields, parameters or collections",
+        "Avoid get() without a check: use orElse, orElseGet, orElseThrow, map",
+        "orElse evaluates its argument eagerly; orElseGet is lazy"
+      ],
+      "answer": {
+        "en": "Optional is meant as a return type for methods that may have no result, so the caller is forced to handle absence: `findById(id).map(User::name).orElse(\"guest\")`. Do not use it for fields, method parameters or collections (return an empty list instead), and do not call get() without checking; prefer orElse, orElseGet, orElseThrow, map and ifPresent. It is not serializable and adds an allocation, so it is not a general replacement for null.",
+        "vi": "Optional được thiết kế làm kiểu trả về cho hàm có thể không có kết quả, buộc người gọi xử lý trường hợp rỗng: `findById(id).map(User::name).orElse(\"guest\")`. Không dùng cho field, tham số hàm hay collection (trả list rỗng thay vào đó), và không gọi get() khi chưa kiểm tra; nên dùng orElse, orElseGet, orElseThrow, map, ifPresent. Optional không serializable và tốn thêm một object, nên không phải thứ thay thế null ở mọi nơi."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html"
+      ]
+    },
+    {
+      "id": "java-026",
+      "topic": "Streams & lambdas",
+      "difficulty": 2,
+      "en": "When are parallel streams a good idea, and when are they harmful?",
+      "vi": "Khi nào parallel stream có lợi và khi nào lại gây hại?",
+      "keyPoints": [
+        "They run on the common ForkJoinPool",
+        "Good for large, CPU-bound, stateless work on easily split sources such as arrays and ArrayList",
+        "Bad for IO, small data, LinkedList sources and order-dependent operations",
+        "Shared mutable state causes bugs; always measure"
+      ],
+      "answer": {
+        "en": "Parallel streams split the work across the common ForkJoinPool. They help for large data sets with CPU-heavy, independent, stateless operations on sources that split well (arrays, ArrayList, ranges). They hurt for small collections, I/O or blocking calls (they starve the shared pool), sources that split badly (LinkedList, iterate), operations with shared mutable state or ordering needs, and inside servers where all requests share the same pool. Measure before and after.",
+        "vi": "Parallel stream chia việc ra ForkJoinPool chung. Có lợi khi dữ liệu lớn, thao tác nặng CPU, độc lập, không trạng thái, và nguồn dữ liệu chia nhỏ tốt (mảng, ArrayList, range). Có hại khi collection nhỏ, có I/O hoặc lời gọi chặn (làm nghẽn pool dùng chung), nguồn chia kém (LinkedList, iterate), thao tác dùng chung trạng thái có thể thay đổi hoặc cần giữ thứ tự, và trong server khi mọi request dùng chung một pool. Luôn đo trước và sau."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html"
+      ]
+    },
+    {
+      "id": "java-027",
+      "topic": "Modern Java",
+      "difficulty": 2,
+      "en": "What are records and sealed classes, and when do you use them?",
+      "vi": "Record và sealed class là gì, khi nào bạn dùng chúng?",
+      "keyPoints": [
+        "A record is an immutable data carrier with generated constructor, accessors, equals, hashCode and toString",
+        "Validation can go in a compact constructor; immutability is shallow",
+        "A sealed class or interface lists its permitted subclasses",
+        "Sealed hierarchies allow exhaustive switch with pattern matching; good for DTOs and domain types"
+      ],
+      "answer": {
+        "en": "A record is a concise, immutable data carrier: `record Point(int x, int y) {}` generates private final fields, a canonical constructor, accessors, equals, hashCode and toString. A sealed class or interface lists exactly which classes may extend it: `sealed interface Shape permits Circle, Square {}`. Together they model closed sets of data types, and switch with pattern matching can then check that every case is covered without a default branch. Use records for DTOs and value objects, sealed types for domain alternatives such as results or events.",
+        "vi": "Record là kiểu chứa dữ liệu gọn và bất biến: `record Point(int x, int y) {}` tự sinh field private final, constructor chuẩn, accessor, equals, hashCode, toString. Sealed class hoặc interface liệt kê chính xác những class được phép kế thừa: `sealed interface Shape permits Circle, Square {}`. Kết hợp lại chúng mô hình hóa một tập kiểu dữ liệu đóng, và switch với pattern matching kiểm tra được đã xử lý đủ mọi trường hợp mà không cần nhánh default. Dùng record cho DTO và value object, sealed cho các lựa chọn trong domain như kết quả hoặc sự kiện."
+      },
+      "sources": [
+        "https://openjdk.org/jeps/395",
+        "https://openjdk.org/jeps/409"
+      ]
+    },
+    {
+      "id": "java-028",
+      "topic": "Modern Java",
+      "difficulty": 2,
+      "en": "What are virtual threads (Java 21), and when do they help?",
+      "vi": "Virtual thread (Java 21) là gì và khi nào chúng có ích?",
+      "keyPoints": [
+        "Lightweight threads scheduled by the JVM on a few carrier threads",
+        "Cheap enough to create one per request, even millions",
+        "They help blocking IO workloads in the thread-per-request style, not CPU-bound work",
+        "Do not pool them; watch pinning (synchronized before Java 24, native calls) and heavy ThreadLocal use"
+      ],
+      "answer": {
+        "en": "Virtual threads are lightweight threads managed by the JVM rather than the OS. When a virtual thread blocks on I/O, the JVM unmounts it from its carrier (platform) thread, so millions can exist and simple blocking code scales like async code. They help for high-concurrency, I/O-bound work such as servers that call databases and APIs (`Executors.newVirtualThreadPerTaskExecutor()`). They do not make CPU-bound work faster, should not be pooled, and in Java 21 can pin their carrier inside synchronized blocks (fixed in Java 24).",
+        "vi": "Virtual thread là thread nhẹ do JVM quản lý chứ không phải hệ điều hành. Khi virtual thread chặn vì I/O, JVM gỡ nó khỏi carrier thread (platform thread), nên có thể tạo hàng triệu cái và code chặn đơn giản vẫn mở rộng tốt như code bất đồng bộ. Có ích cho việc nhiều đồng thời, chủ yếu chờ I/O như server gọi database và API (`Executors.newVirtualThreadPerTaskExecutor()`). Không làm việc nặng CPU nhanh hơn, không nên đưa vào pool, và ở Java 21 có thể bị ghim (pin) carrier khi nằm trong khối synchronized (đã sửa ở Java 24)."
+      },
+      "sources": [
+        "https://openjdk.org/jeps/444",
+        "https://openjdk.org/jeps/491"
+      ]
+    },
+    {
+      "id": "java-029",
+      "topic": "Class loading",
+      "difficulty": 3,
+      "en": "How does class loading work in Java?",
+      "vi": "Cơ chế class loading trong Java hoạt động thế nào?",
+      "keyPoints": [
+        "Phases: loading, linking (verify, prepare, resolve) and initialization",
+        "Delegation model: bootstrap, platform and application class loaders, parent first",
+        "A class is identified by its name plus its class loader: the same class from two loaders causes ClassCastException",
+        "Custom loaders enable plugins and hot reload; leaked loaders cause memory leaks"
+      ],
+      "answer": {
+        "en": "Classes are loaded lazily, the first time they are needed. A class loader finds the bytes, then the JVM links the class (verifies the bytecode, prepares static fields with default values, resolves references) and initialises it by running static initialisers. Loaders follow parent delegation: application loader asks the platform loader, which asks the bootstrap loader, so core classes cannot be replaced. A class is identified by its name plus its loader, which is how app servers isolate applications and why the same class loaded twice causes ClassCastException.",
+        "vi": "Class được nạp lười, lần đầu tiên cần dùng. Class loader tìm bytecode, rồi JVM link class (kiểm tra bytecode, chuẩn bị field static với giá trị mặc định, phân giải tham chiếu) và khởi tạo bằng cách chạy khối static. Các loader theo cơ chế ủy quyền cho cha: application loader hỏi platform loader, platform loader hỏi bootstrap loader, nên class lõi không bị thay thế. Một class được xác định bởi tên cộng với loader đã nạp nó; nhờ vậy app server cô lập được các ứng dụng, và cũng vì thế cùng một class nạp hai lần sẽ gây ClassCastException."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+        "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html"
+      ]
+    },
+    {
+      "id": "java-030",
+      "topic": "Garbage collection",
+      "difficulty": 3,
+      "en": "How can a Java application leak memory despite the garbage collector, and how do you find the leak?",
+      "vi": "Ứng dụng Java vẫn có thể bị memory leak dù đã có GC như thế nào, và bạn tìm chỗ leak ra sao?",
+      "keyPoints": [
+        "A leak means objects stay reachable: static collections, caches without eviction, listeners never removed, ThreadLocals in pools, unclosed resources",
+        "Symptoms: old generation keeps growing, frequent full GCs, finally OutOfMemoryError",
+        "Take a heap dump (jmap or -XX:+HeapDumpOnOutOfMemoryError) and inspect the dominator tree in Eclipse MAT",
+        "JFR helps to find allocation sources"
+      ],
+      "answer": {
+        "en": "A leak in Java means objects stay reachable even though they are no longer needed, so the GC cannot free them. Common causes: static collections or caches that only grow, listeners and callbacks never removed, ThreadLocal values in pooled threads, unclosed resources, and inner classes holding a reference to the outer object. Signs: old generation usage after each full GC keeps rising until OutOfMemoryError. Find it with a heap dump (`-XX:+HeapDumpOnOutOfMemoryError` or jcmd GC.heap_dump) analysed in Eclipse MAT or VisualVM, looking at dominators and the path to GC roots.",
+        "vi": "Rò rỉ bộ nhớ trong Java nghĩa là object vẫn còn được tham chiếu dù không còn cần nữa, nên GC không thể giải phóng. Nguyên nhân hay gặp: collection hoặc cache static chỉ tăng không giảm, listener và callback không bao giờ gỡ, ThreadLocal trong thread của pool, tài nguyên không đóng, inner class giữ tham chiếu tới object bên ngoài. Dấu hiệu: bộ nhớ old generation sau mỗi lần full GC cứ tăng dần đến OutOfMemoryError. Tìm bằng heap dump (`-XX:+HeapDumpOnOutOfMemoryError` hoặc jcmd GC.heap_dump), phân tích bằng Eclipse MAT hoặc VisualVM, xem dominator và đường đi tới GC root."
+      },
+      "sources": [
+        "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html"
+      ]
+    },
+    {
+      "id": "java-031",
+      "topic": "OOP",
+      "difficulty": 1,
+      "en": "What does static mean for fields, methods and nested classes?",
+      "vi": "static có ý nghĩa gì với field, method và nested class?",
+      "keyPoints": [
+        "static members belong to the class, not to instances, and are shared",
+        "Static methods cannot use instance members and are hidden, not overridden",
+        "A static nested class has no reference to the outer instance; an inner class keeps one (possible leak)",
+        "Static initializers run when the class is initialized"
+      ],
+      "answer": {
+        "en": "A static field belongs to the class, not to an instance: there is one copy shared by all objects. A static method can be called without an instance and cannot use `this` or instance fields; static methods are hidden, not overridden. A static nested class does not hold a reference to an outer instance, unlike an inner (non-static) class, so prefer it unless you really need the outer object; it also avoids accidental memory leaks. Static fields are initialised when the class is initialised.",
+        "vi": "Field static thuộc về class chứ không thuộc instance: chỉ có một bản dùng chung cho mọi object. Method static gọi được mà không cần instance, không dùng được `this` hay field instance; method static bị che (hide) chứ không override. Nested class static không giữ tham chiếu tới instance bên ngoài, khác với inner class (không static), nên ưu tiên dùng trừ khi thật sự cần object bên ngoài; điều này cũng tránh rò rỉ bộ nhớ ngoài ý muốn. Field static được khởi tạo khi class được khởi tạo."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html",
+        "https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html"
+      ]
+    },
+    {
+      "id": "java-032",
+      "topic": "OOP",
+      "difficulty": 2,
+      "en": "How do you design an immutable class in Java?",
+      "vi": "Bạn thiết kế một class immutable trong Java như thế nào?",
+      "keyPoints": [
+        "Make the class final (or the constructor private) and all fields private final",
+        "Provide no setters",
+        "Make defensive copies of mutable inputs and outputs (for example List.copyOf)",
+        "Benefits: thread safety, safe map keys, easier reasoning; records help but are shallow"
+      ],
+      "answer": {
+        "en": "Make the class final (or give it a private constructor), make every field private and final, provide no setters, and set all state in the constructor. Make defensive copies of mutable inputs and never return internal mutable objects: copy them or return unmodifiable views such as List.copyOf. Methods that \"change\" the object return a new instance (`withPrice(...)`). Records cover most of this automatically, but you still must copy mutable components. Immutable objects are thread-safe and safe as map keys.",
+        "vi": "Khai báo class final (hoặc constructor private), mọi field private và final, không có setter, gán toàn bộ trạng thái trong constructor. Sao chép phòng vệ các đầu vào có thể thay đổi và không bao giờ trả ra object nội bộ có thể thay đổi: trả bản sao hoặc view không sửa được như List.copyOf. Hàm \"thay đổi\" thì trả về instance mới (`withPrice(...)`). Record làm sẵn phần lớn việc này, nhưng vẫn phải tự sao chép thành phần có thể thay đổi. Object bất biến an toàn đa luồng và an toàn làm key của map."
+      },
+      "sources": [
+        "https://docs.oracle.com/javase/tutorial/essential/concurrency/imstrat.html"
+      ]
+    }
+  ]
+}

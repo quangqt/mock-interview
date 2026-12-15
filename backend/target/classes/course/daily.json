@@ -1,0 +1,2163 @@
+{
+  "id": "daily",
+  "title": {
+    "en": "Everyday English",
+    "vi": "Tiếng Anh giao tiếp hằng ngày"
+  },
+  "description": {
+    "en": "Words and sentences for daily life: greetings, food, shopping, getting around, health and plans.",
+    "vi": "Từ vựng và câu nói cho đời sống hằng ngày: chào hỏi, ăn uống, mua sắm, đi lại, sức khỏe, hẹn hò."
+  },
+  "level": "A2-B1",
+  "units": [
+    {
+      "id": "d1",
+      "title": {
+        "en": "Greetings and small talk",
+        "vi": "Chào hỏi và nói chuyện xã giao"
+      },
+      "lessons": [
+        {
+          "id": "d1-1",
+          "title": {
+            "en": "Saying hello",
+            "vi": "Chào hỏi"
+          },
+          "items": [
+            {
+              "id": "d1-1-i1",
+              "text": "How's it going?",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A casual way to ask how someone is.",
+                "vi": "Dạo này thế nào? (hỏi thăm thân mật)"
+              },
+              "example": {
+                "en": "Hey Tom, how's it going?",
+                "vi": "Này Tom, dạo này thế nào?"
+              }
+            },
+            {
+              "id": "d1-1-i2",
+              "text": "Not bad",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A relaxed answer meaning fine or okay.",
+                "vi": "Cũng ổn, không tệ"
+              },
+              "example": {
+                "en": "Not bad, thanks. And you?",
+                "vi": "Cũng ổn, cảm ơn. Còn bạn?"
+              }
+            },
+            {
+              "id": "d1-1-i3",
+              "text": "Nice to meet you",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "What you say when you meet someone for the first time.",
+                "vi": "Rất vui được gặp bạn"
+              },
+              "example": {
+                "en": "Hi, I'm Lan. Nice to meet you.",
+                "vi": "Chào, mình là Lan. Rất vui được gặp bạn."
+              }
+            },
+            {
+              "id": "d1-1-i4",
+              "text": "long time no see",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Said when you meet someone after a long time.",
+                "vi": "lâu rồi không gặp"
+              },
+              "example": {
+                "en": "Wow, long time no see! How have you been?",
+                "vi": "Ồ, lâu rồi không gặp! Dạo này bạn thế nào?"
+              }
+            },
+            {
+              "id": "d1-1-i5",
+              "text": "catch up",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To talk with someone about what has happened since you last met.",
+                "vi": "hàn huyên, cập nhật tin tức của nhau"
+              },
+              "example": {
+                "en": "Let's grab a coffee and catch up.",
+                "vi": "Đi uống cà phê rồi hàn huyên nhé."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "How's it going with your new job?",
+              "vi": "Công việc mới của bạn thế nào rồi?"
+            },
+            {
+              "en": "It was nice to meet you today.",
+              "vi": "Hôm nay rất vui được gặp bạn."
+            },
+            {
+              "en": "We should catch up this weekend.",
+              "vi": "Cuối tuần này mình nên gặp nhau hàn huyên."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hey Minh! Long time no see.",
+              "vi": "Này Minh! Lâu rồi không gặp."
+            },
+            {
+              "speaker": "B",
+              "en": "Hi Sarah! How's it going?",
+              "vi": "Chào Sarah! Dạo này thế nào?"
+            },
+            {
+              "speaker": "A",
+              "en": "Not bad, just busy with work. And you?",
+              "vi": "Cũng ổn, chỉ bận việc thôi. Còn bạn?"
+            },
+            {
+              "speaker": "B",
+              "en": "Pretty good. We should catch up soon.",
+              "vi": "Khá ổn. Mình nên sớm gặp nhau hàn huyên."
+            },
+            {
+              "speaker": "A",
+              "en": "Definitely. Are you free on Saturday?",
+              "vi": "Chắc chắn rồi. Thứ Bảy bạn rảnh không?"
+            }
+          ]
+        },
+        {
+          "id": "d1-2",
+          "title": {
+            "en": "Talking about yourself",
+            "vi": "Nói về bản thân"
+          },
+          "items": [
+            {
+              "id": "d1-2-i1",
+              "text": "I'm from",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to say where you were born or grew up.",
+                "vi": "Tôi đến từ"
+              },
+              "example": {
+                "en": "I'm from Da Nang, in central Vietnam.",
+                "vi": "Tôi đến từ Đà Nẵng, ở miền Trung Việt Nam."
+              }
+            },
+            {
+              "id": "d1-2-i2",
+              "text": "work as",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To have a particular job.",
+                "vi": "làm nghề, làm công việc"
+              },
+              "example": {
+                "en": "I work as a software developer.",
+                "vi": "Tôi làm lập trình viên."
+              }
+            },
+            {
+              "id": "d1-2-i3",
+              "text": "hometown",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "The town or city where you were born or grew up.",
+                "vi": "quê nhà, quê hương"
+              },
+              "example": {
+                "en": "My hometown is famous for its beaches.",
+                "vi": "Quê tôi nổi tiếng với những bãi biển."
+              }
+            },
+            {
+              "id": "d1-2-i4",
+              "text": "in my free time",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "When you are not working or studying.",
+                "vi": "lúc rảnh rỗi"
+              },
+              "example": {
+                "en": "In my free time, I play badminton.",
+                "vi": "Lúc rảnh, tôi chơi cầu lông."
+              }
+            },
+            {
+              "id": "d1-2-i5",
+              "text": "I'm into",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "I like something very much.",
+                "vi": "Tôi thích, tôi mê (cái gì đó)"
+              },
+              "example": {
+                "en": "I'm into cooking these days.",
+                "vi": "Dạo này tôi mê nấu ăn."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I work as a tester at a small company.",
+              "vi": "Tôi làm tester ở một công ty nhỏ."
+            },
+            {
+              "en": "In my free time, I watch movies.",
+              "vi": "Lúc rảnh, tôi xem phim."
+            },
+            {
+              "en": "My hometown is a quiet place.",
+              "vi": "Quê tôi là một nơi yên tĩnh."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "So, where are you from?",
+              "vi": "Vậy bạn đến từ đâu?"
+            },
+            {
+              "speaker": "B",
+              "en": "I'm from Hue. It's my hometown.",
+              "vi": "Mình đến từ Huế. Đó là quê mình."
+            },
+            {
+              "speaker": "A",
+              "en": "Nice! What do you do?",
+              "vi": "Hay quá! Bạn làm nghề gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "I work as a developer. What about you?",
+              "vi": "Mình làm lập trình viên. Còn bạn?"
+            },
+            {
+              "speaker": "A",
+              "en": "I'm a teacher. I'm really into music too.",
+              "vi": "Mình là giáo viên. Mình cũng rất mê âm nhạc."
+            }
+          ]
+        },
+        {
+          "id": "d1-3",
+          "title": {
+            "en": "Small talk",
+            "vi": "Nói chuyện phiếm"
+          },
+          "items": [
+            {
+              "id": "d1-3-i1",
+              "text": "weather",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "How hot, cold, rainy or sunny it is.",
+                "vi": "thời tiết"
+              },
+              "example": {
+                "en": "The weather is lovely today.",
+                "vi": "Hôm nay thời tiết đẹp quá."
+              }
+            },
+            {
+              "id": "d1-3-i2",
+              "text": "by the way",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to add a new topic to the conversation.",
+                "vi": "nhân tiện, à mà"
+              },
+              "example": {
+                "en": "By the way, did you watch the game last night?",
+                "vi": "À mà, tối qua bạn có xem trận đấu không?"
+              }
+            },
+            {
+              "id": "d1-3-i3",
+              "text": "what about you",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to ask the other person the same question.",
+                "vi": "còn bạn thì sao"
+              },
+              "example": {
+                "en": "I love summer. What about you?",
+                "vi": "Tôi thích mùa hè. Còn bạn thì sao?"
+              }
+            },
+            {
+              "id": "d1-3-i4",
+              "text": "busy",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Having a lot of things to do.",
+                "vi": "bận rộn"
+              },
+              "example": {
+                "en": "This week has been really busy.",
+                "vi": "Tuần này bận thật sự."
+              }
+            },
+            {
+              "id": "d1-3-i5",
+              "text": "weekend",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Saturday and Sunday.",
+                "vi": "cuối tuần"
+              },
+              "example": {
+                "en": "Any plans for the weekend?",
+                "vi": "Cuối tuần có kế hoạch gì không?"
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "The weather has been crazy this week.",
+              "vi": "Tuần này thời tiết thất thường quá."
+            },
+            {
+              "en": "By the way, how was your weekend?",
+              "vi": "À mà, cuối tuần của bạn thế nào?"
+            },
+            {
+              "en": "I've been so busy lately.",
+              "vi": "Dạo này tôi bận quá."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "It's so hot today!",
+              "vi": "Hôm nay nóng quá!"
+            },
+            {
+              "speaker": "B",
+              "en": "Yeah, the weather is crazy this week.",
+              "vi": "Ừ, tuần này thời tiết thất thường thật."
+            },
+            {
+              "speaker": "A",
+              "en": "By the way, how was your weekend?",
+              "vi": "À mà, cuối tuần của bạn thế nào?"
+            },
+            {
+              "speaker": "B",
+              "en": "Quiet. I stayed home and rested. What about you?",
+              "vi": "Yên tĩnh. Mình ở nhà nghỉ ngơi. Còn bạn?"
+            },
+            {
+              "speaker": "A",
+              "en": "I was busy. I helped my parents move.",
+              "vi": "Mình bận lắm. Mình giúp bố mẹ chuyển nhà."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": {
+        "en": "Food and ordering",
+        "vi": "Ăn uống và gọi món"
+      },
+      "lessons": [
+        {
+          "id": "d2-1",
+          "title": {
+            "en": "At a café",
+            "vi": "Ở quán cà phê"
+          },
+          "items": [
+            {
+              "id": "d2-1-i1",
+              "text": "I'd like",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A polite way to say what you want.",
+                "vi": "Tôi muốn (lịch sự)"
+              },
+              "example": {
+                "en": "I'd like a cappuccino, please.",
+                "vi": "Cho tôi một ly cappuccino."
+              }
+            },
+            {
+              "id": "d2-1-i2",
+              "text": "to go",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Food or drink you take away, not eat there.",
+                "vi": "mang đi"
+              },
+              "example": {
+                "en": "Can I get a latte to go?",
+                "vi": "Cho tôi một ly latte mang đi được không?"
+              }
+            },
+            {
+              "id": "d2-1-i3",
+              "text": "for here",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Food or drink you eat or drink in the shop.",
+                "vi": "dùng tại chỗ"
+              },
+              "example": {
+                "en": "Is that for here or to go?",
+                "vi": "Dùng tại chỗ hay mang đi ạ?"
+              }
+            },
+            {
+              "id": "d2-1-i4",
+              "text": "large",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Big in size.",
+                "vi": "cỡ lớn"
+              },
+              "example": {
+                "en": "Can I have a large iced tea?",
+                "vi": "Cho tôi một ly trà đá cỡ lớn."
+              }
+            },
+            {
+              "id": "d2-1-i5",
+              "text": "anything else",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Asked to know if you want more.",
+                "vi": "còn gì nữa không"
+              },
+              "example": {
+                "en": "Anything else for you today?",
+                "vi": "Hôm nay quý khách cần gì thêm không?"
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I'd like a large coffee, please.",
+              "vi": "Cho tôi một ly cà phê lớn."
+            },
+            {
+              "en": "Is this for here or to go?",
+              "vi": "Dùng tại chỗ hay mang đi?"
+            },
+            {
+              "en": "No, that's all. Thank you.",
+              "vi": "Không, vậy thôi. Cảm ơn."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hi, what can I get for you?",
+              "vi": "Chào anh, anh dùng gì ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "I'd like a large latte, please.",
+              "vi": "Cho tôi một ly latte lớn."
+            },
+            {
+              "speaker": "A",
+              "en": "For here or to go?",
+              "vi": "Dùng tại chỗ hay mang đi ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "To go, please.",
+              "vi": "Mang đi nhé."
+            },
+            {
+              "speaker": "A",
+              "en": "Anything else?",
+              "vi": "Anh cần gì thêm không ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "No, that's all. Thanks.",
+              "vi": "Không, vậy thôi. Cảm ơn."
+            }
+          ]
+        },
+        {
+          "id": "d2-2",
+          "title": {
+            "en": "At a restaurant",
+            "vi": "Ở nhà hàng"
+          },
+          "items": [
+            {
+              "id": "d2-2-i1",
+              "text": "a table for two",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "What you say to ask for a table for two people.",
+                "vi": "một bàn cho hai người"
+              },
+              "example": {
+                "en": "Hi, a table for two, please.",
+                "vi": "Chào, cho một bàn hai người."
+              }
+            },
+            {
+              "id": "d2-2-i2",
+              "text": "menu",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "The list of food and drinks in a restaurant.",
+                "vi": "thực đơn"
+              },
+              "example": {
+                "en": "Could we see the menu, please?",
+                "vi": "Cho chúng tôi xem thực đơn được không?"
+              }
+            },
+            {
+              "id": "d2-2-i3",
+              "text": "recommend",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To say that something is good and someone should try it.",
+                "vi": "gợi ý, giới thiệu"
+              },
+              "example": {
+                "en": "What do you recommend?",
+                "vi": "Anh/chị gợi ý món gì?"
+              }
+            },
+            {
+              "id": "d2-2-i4",
+              "text": "spicy",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Having a hot, burning taste.",
+                "vi": "cay"
+              },
+              "example": {
+                "en": "Is this soup spicy?",
+                "vi": "Món súp này có cay không?"
+              }
+            },
+            {
+              "id": "d2-2-i5",
+              "text": "I'll have",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to order food.",
+                "vi": "Tôi sẽ dùng, cho tôi (khi gọi món)"
+              },
+              "example": {
+                "en": "I'll have the grilled chicken.",
+                "vi": "Cho tôi món gà nướng."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "Could we have a table for two?",
+              "vi": "Cho chúng tôi một bàn hai người được không?"
+            },
+            {
+              "en": "What do you recommend from the menu?",
+              "vi": "Trong thực đơn, anh/chị gợi ý món nào?"
+            },
+            {
+              "en": "I'll have the beef noodles, not too spicy.",
+              "vi": "Cho tôi phở bò, đừng cay quá."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Good evening. How many people?",
+              "vi": "Chào buổi tối. Mấy người ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "A table for two, please.",
+              "vi": "Cho một bàn hai người."
+            },
+            {
+              "speaker": "A",
+              "en": "Here's the menu. Are you ready to order?",
+              "vi": "Thực đơn đây ạ. Anh chị gọi món chưa?"
+            },
+            {
+              "speaker": "B",
+              "en": "What do you recommend?",
+              "vi": "Anh gợi ý món gì?"
+            },
+            {
+              "speaker": "A",
+              "en": "The fish curry is very popular, but it's spicy.",
+              "vi": "Cà ri cá rất được ưa chuộng, nhưng hơi cay."
+            },
+            {
+              "speaker": "B",
+              "en": "Great, I'll have that.",
+              "vi": "Tuyệt, cho tôi món đó."
+            }
+          ]
+        },
+        {
+          "id": "d2-3",
+          "title": {
+            "en": "Paying the bill",
+            "vi": "Thanh toán"
+          },
+          "items": [
+            {
+              "id": "d2-3-i1",
+              "text": "the bill",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "The paper that shows how much you must pay in a restaurant.",
+                "vi": "hóa đơn (tính tiền)"
+              },
+              "example": {
+                "en": "Could we have the bill, please?",
+                "vi": "Cho chúng tôi tính tiền."
+              }
+            },
+            {
+              "id": "d2-3-i2",
+              "text": "split the bill",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To share the cost equally.",
+                "vi": "chia đều tiền"
+              },
+              "example": {
+                "en": "Let's split the bill.",
+                "vi": "Mình chia đều tiền nhé."
+              }
+            },
+            {
+              "id": "d2-3-i3",
+              "text": "it's on me",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "I will pay for it.",
+                "vi": "để tôi trả, tôi mời"
+              },
+              "example": {
+                "en": "Put your wallet away, it's on me.",
+                "vi": "Cất ví đi, để tôi trả."
+              }
+            },
+            {
+              "id": "d2-3-i4",
+              "text": "tip",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Extra money you give for good service.",
+                "vi": "tiền boa"
+              },
+              "example": {
+                "en": "Should we leave a tip?",
+                "vi": "Mình có nên để lại tiền boa không?"
+              }
+            },
+            {
+              "id": "d2-3-i5",
+              "text": "by card",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Using a bank card to pay.",
+                "vi": "bằng thẻ"
+              },
+              "example": {
+                "en": "Can I pay by card?",
+                "vi": "Tôi trả bằng thẻ được không?"
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "Excuse me, could we have the bill?",
+              "vi": "Xin lỗi, cho chúng tôi tính tiền."
+            },
+            {
+              "en": "Don't worry, it's on me tonight.",
+              "vi": "Đừng lo, tối nay tôi mời."
+            },
+            {
+              "en": "Can we split the bill and pay by card?",
+              "vi": "Chúng tôi chia tiền và trả bằng thẻ được không?"
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "That was delicious. Excuse me, the bill please.",
+              "vi": "Ngon quá. Xin lỗi, tính tiền giúp."
+            },
+            {
+              "speaker": "B",
+              "en": "Let's split the bill.",
+              "vi": "Mình chia đôi nhé."
+            },
+            {
+              "speaker": "A",
+              "en": "No, it's on me. You paid last time.",
+              "vi": "Không, để mình trả. Lần trước bạn trả rồi."
+            },
+            {
+              "speaker": "B",
+              "en": "Okay, thanks! I'll leave the tip then.",
+              "vi": "Được, cảm ơn! Vậy mình để tiền boa."
+            },
+            {
+              "speaker": "A",
+              "en": "Can I pay by card?",
+              "vi": "Tôi trả bằng thẻ được không?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": {
+        "en": "Shopping and money",
+        "vi": "Mua sắm và tiền bạc"
+      },
+      "lessons": [
+        {
+          "id": "d3-1",
+          "title": {
+            "en": "In a shop",
+            "vi": "Trong cửa hàng"
+          },
+          "items": [
+            {
+              "id": "d3-1-i1",
+              "text": "just looking",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Said when you do not need help in a shop yet.",
+                "vi": "chỉ xem thôi"
+              },
+              "example": {
+                "en": "No thanks, I'm just looking.",
+                "vi": "Không, cảm ơn, tôi chỉ xem thôi."
+              }
+            },
+            {
+              "id": "d3-1-i2",
+              "text": "try on",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To put on clothes to see if they fit.",
+                "vi": "mặc thử"
+              },
+              "example": {
+                "en": "Can I try on this jacket?",
+                "vi": "Tôi mặc thử áo khoác này được không?"
+              }
+            },
+            {
+              "id": "d3-1-i3",
+              "text": "size",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "How big clothes or shoes are.",
+                "vi": "kích cỡ, size"
+              },
+              "example": {
+                "en": "Do you have this in a smaller size?",
+                "vi": "Cái này có size nhỏ hơn không?"
+              }
+            },
+            {
+              "id": "d3-1-i4",
+              "text": "fitting room",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A small room in a shop where you try on clothes.",
+                "vi": "phòng thử đồ"
+              },
+              "example": {
+                "en": "The fitting room is over there.",
+                "vi": "Phòng thử đồ ở đằng kia."
+              }
+            },
+            {
+              "id": "d3-1-i5",
+              "text": "fit",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To be the right size for someone.",
+                "vi": "vừa (kích cỡ)"
+              },
+              "example": {
+                "en": "These shoes don't fit me.",
+                "vi": "Đôi giày này không vừa với tôi."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I'm just looking, thank you.",
+              "vi": "Tôi chỉ xem thôi, cảm ơn."
+            },
+            {
+              "en": "Can I try on a medium size?",
+              "vi": "Tôi mặc thử size M được không?"
+            },
+            {
+              "en": "This shirt doesn't fit very well.",
+              "vi": "Cái áo này không vừa lắm."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hi, can I help you?",
+              "vi": "Chào chị, tôi giúp gì được ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "I'm just looking, thanks.",
+              "vi": "Tôi chỉ xem thôi, cảm ơn."
+            },
+            {
+              "speaker": "B",
+              "en": "Actually, can I try on this dress?",
+              "vi": "À, tôi mặc thử cái váy này được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Sure. What size are you?",
+              "vi": "Được ạ. Chị mặc size gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "Small. Where is the fitting room?",
+              "vi": "Size S. Phòng thử đồ ở đâu?"
+            },
+            {
+              "speaker": "A",
+              "en": "Just over there, on the left.",
+              "vi": "Ngay đằng kia, bên trái ạ."
+            }
+          ]
+        },
+        {
+          "id": "d3-2",
+          "title": {
+            "en": "Prices and discounts",
+            "vi": "Giá cả và giảm giá"
+          },
+          "items": [
+            {
+              "id": "d3-2-i1",
+              "text": "How much is",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to ask the price of one thing.",
+                "vi": "Bao nhiêu tiền (hỏi giá)"
+              },
+              "example": {
+                "en": "How much is this bag?",
+                "vi": "Cái túi này bao nhiêu tiền?"
+              }
+            },
+            {
+              "id": "d3-2-i2",
+              "text": "on sale",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Sold at a lower price than usual.",
+                "vi": "đang giảm giá"
+              },
+              "example": {
+                "en": "These shoes are on sale this week.",
+                "vi": "Tuần này đôi giày này đang giảm giá."
+              }
+            },
+            {
+              "id": "d3-2-i3",
+              "text": "discount",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "An amount taken off the normal price.",
+                "vi": "sự giảm giá, chiết khấu"
+              },
+              "example": {
+                "en": "Can I get a discount if I buy two?",
+                "vi": "Mua hai cái thì có được giảm giá không?"
+              }
+            },
+            {
+              "id": "d3-2-i4",
+              "text": "expensive",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Costing a lot of money.",
+                "vi": "đắt"
+              },
+              "example": {
+                "en": "It's nice, but too expensive for me.",
+                "vi": "Đẹp, nhưng đắt quá với tôi."
+              }
+            },
+            {
+              "id": "d3-2-i5",
+              "text": "cheap",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Not costing much money.",
+                "vi": "rẻ"
+              },
+              "example": {
+                "en": "This market is cheap and fun.",
+                "vi": "Chợ này rẻ và vui."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "How much is this T-shirt?",
+              "vi": "Cái áo thun này bao nhiêu tiền?"
+            },
+            {
+              "en": "Is there a discount for students?",
+              "vi": "Có giảm giá cho sinh viên không?"
+            },
+            {
+              "en": "Everything here is on sale today.",
+              "vi": "Hôm nay mọi thứ ở đây đều giảm giá."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Excuse me, how much is this watch?",
+              "vi": "Xin lỗi, cái đồng hồ này bao nhiêu?"
+            },
+            {
+              "speaker": "B",
+              "en": "It's ninety dollars.",
+              "vi": "Chín mươi đô ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "That's a bit expensive. Is it on sale?",
+              "vi": "Hơi đắt. Nó có đang giảm giá không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Not this one, but I can give you a ten percent discount.",
+              "vi": "Cái này thì không, nhưng tôi có thể giảm cho chị mười phần trăm."
+            },
+            {
+              "speaker": "A",
+              "en": "Great, I'll take it.",
+              "vi": "Tuyệt, tôi lấy cái này."
+            }
+          ]
+        },
+        {
+          "id": "d3-3",
+          "title": {
+            "en": "Returns and problems",
+            "vi": "Đổi trả và sự cố"
+          },
+          "items": [
+            {
+              "id": "d3-3-i1",
+              "text": "return",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To take something back to the shop.",
+                "vi": "trả lại (hàng)"
+              },
+              "example": {
+                "en": "I'd like to return this phone case.",
+                "vi": "Tôi muốn trả lại cái ốp điện thoại này."
+              }
+            },
+            {
+              "id": "d3-3-i2",
+              "text": "receipt",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "A paper that shows what you paid.",
+                "vi": "hóa đơn, biên lai"
+              },
+              "example": {
+                "en": "Do you have the receipt?",
+                "vi": "Anh có giữ hóa đơn không?"
+              }
+            },
+            {
+              "id": "d3-3-i3",
+              "text": "refund",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Money given back to you.",
+                "vi": "hoàn tiền"
+              },
+              "example": {
+                "en": "Can I get a refund?",
+                "vi": "Tôi được hoàn tiền không?"
+              }
+            },
+            {
+              "id": "d3-3-i4",
+              "text": "exchange",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To give something back and get a different one.",
+                "vi": "đổi (hàng)"
+              },
+              "example": {
+                "en": "Can I exchange it for a bigger size?",
+                "vi": "Tôi đổi sang size lớn hơn được không?"
+              }
+            },
+            {
+              "id": "d3-3-i5",
+              "text": "broken",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Damaged and not working.",
+                "vi": "bị hỏng, bị vỡ"
+              },
+              "example": {
+                "en": "The zip on this bag is broken.",
+                "vi": "Khóa kéo của cái túi này bị hỏng."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I bought this yesterday, but it's broken.",
+              "vi": "Tôi mua cái này hôm qua, nhưng nó bị hỏng."
+            },
+            {
+              "en": "Here is my receipt.",
+              "vi": "Đây là hóa đơn của tôi."
+            },
+            {
+              "en": "I'd prefer a refund, please.",
+              "vi": "Tôi muốn được hoàn tiền."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hi, I'd like to return these headphones.",
+              "vi": "Chào, tôi muốn trả lại tai nghe này."
+            },
+            {
+              "speaker": "B",
+              "en": "What's wrong with them?",
+              "vi": "Chúng bị sao vậy ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "The left side is broken.",
+              "vi": "Bên trái bị hỏng."
+            },
+            {
+              "speaker": "B",
+              "en": "Do you have the receipt?",
+              "vi": "Anh có hóa đơn không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes, here it is. Can I get a refund?",
+              "vi": "Có, đây. Tôi được hoàn tiền không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Of course. Or you can exchange them.",
+              "vi": "Tất nhiên. Hoặc anh có thể đổi cái khác."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": {
+        "en": "Directions and transport",
+        "vi": "Hỏi đường và đi lại"
+      },
+      "lessons": [
+        {
+          "id": "d4-1",
+          "title": {
+            "en": "Asking the way",
+            "vi": "Hỏi đường"
+          },
+          "items": [
+            {
+              "id": "d4-1-i1",
+              "text": "Excuse me",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A polite way to get someone's attention.",
+                "vi": "Xin lỗi (để bắt chuyện)"
+              },
+              "example": {
+                "en": "Excuse me, where is the station?",
+                "vi": "Xin lỗi, nhà ga ở đâu ạ?"
+              }
+            },
+            {
+              "id": "d4-1-i2",
+              "text": "turn left",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To go to the left at a corner.",
+                "vi": "rẽ trái"
+              },
+              "example": {
+                "en": "Turn left at the traffic lights.",
+                "vi": "Rẽ trái ở chỗ đèn giao thông."
+              }
+            },
+            {
+              "id": "d4-1-i3",
+              "text": "go straight",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To continue in the same direction.",
+                "vi": "đi thẳng"
+              },
+              "example": {
+                "en": "Go straight for two blocks.",
+                "vi": "Đi thẳng qua hai dãy nhà."
+              }
+            },
+            {
+              "id": "d4-1-i4",
+              "text": "next to",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Right beside something.",
+                "vi": "bên cạnh"
+              },
+              "example": {
+                "en": "The bank is next to the post office.",
+                "vi": "Ngân hàng ở cạnh bưu điện."
+              }
+            },
+            {
+              "id": "d4-1-i5",
+              "text": "far from here",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A long distance from where you are.",
+                "vi": "xa đây"
+              },
+              "example": {
+                "en": "Is the museum far from here?",
+                "vi": "Bảo tàng có xa đây không?"
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "Excuse me, is there a pharmacy near here?",
+              "vi": "Xin lỗi, gần đây có nhà thuốc không?"
+            },
+            {
+              "en": "Go straight and turn left at the bank.",
+              "vi": "Đi thẳng rồi rẽ trái ở ngân hàng."
+            },
+            {
+              "en": "It's not far from here.",
+              "vi": "Chỗ đó không xa đây."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Excuse me, how do I get to the night market?",
+              "vi": "Xin lỗi, đi chợ đêm thế nào ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "Go straight down this street.",
+              "vi": "Đi thẳng con đường này."
+            },
+            {
+              "speaker": "B",
+              "en": "Then turn left at the big hotel.",
+              "vi": "Rồi rẽ trái ở khách sạn lớn."
+            },
+            {
+              "speaker": "A",
+              "en": "Is it far from here?",
+              "vi": "Có xa đây không ạ?"
+            },
+            {
+              "speaker": "B",
+              "en": "No, about ten minutes on foot. It's next to the river.",
+              "vi": "Không, đi bộ khoảng mười phút. Nó ở cạnh sông."
+            }
+          ]
+        },
+        {
+          "id": "d4-2",
+          "title": {
+            "en": "Taxi and ride apps",
+            "vi": "Taxi và ứng dụng gọi xe"
+          },
+          "items": [
+            {
+              "id": "d4-2-i1",
+              "text": "pick up",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To collect someone in a car.",
+                "vi": "đón (ai đó)"
+              },
+              "example": {
+                "en": "I'll pick up my friend at the airport.",
+                "vi": "Tôi sẽ đón bạn tôi ở sân bay."
+              }
+            },
+            {
+              "id": "d4-2-i2",
+              "text": "drop off",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To take someone to a place and leave them there.",
+                "vi": "thả xuống, đưa tới"
+              },
+              "example": {
+                "en": "Can you drop off my sister at school?",
+                "vi": "Anh đưa em gái tôi tới trường được không?"
+              }
+            },
+            {
+              "id": "d4-2-i3",
+              "text": "traffic",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "The cars and bikes on the road.",
+                "vi": "giao thông, xe cộ"
+              },
+              "example": {
+                "en": "The traffic is terrible at six.",
+                "vi": "Sáu giờ giao thông kinh khủng lắm."
+              }
+            },
+            {
+              "id": "d4-2-i4",
+              "text": "How long does it take",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to ask about the time needed.",
+                "vi": "Mất bao lâu"
+              },
+              "example": {
+                "en": "How long does it take to get to the airport?",
+                "vi": "Ra sân bay mất bao lâu?"
+              }
+            },
+            {
+              "id": "d4-2-i5",
+              "text": "keep the change",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Tell the driver they can keep the extra money.",
+                "vi": "khỏi thối lại"
+              },
+              "example": {
+                "en": "Here's fifty. Keep the change.",
+                "vi": "Đây là năm mươi. Khỏi thối lại."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "Can you pick me up at my hotel?",
+              "vi": "Anh đón tôi ở khách sạn được không?"
+            },
+            {
+              "en": "Please drop me off at the main gate.",
+              "vi": "Làm ơn thả tôi ở cổng chính."
+            },
+            {
+              "en": "How long does it take with this traffic?",
+              "vi": "Kẹt xe thế này thì mất bao lâu?"
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hi, are you Linh? I'm here to pick you up.",
+              "vi": "Chào, chị là Linh phải không? Tôi đến đón chị."
+            },
+            {
+              "speaker": "B",
+              "en": "Yes, thanks. To the airport, please.",
+              "vi": "Vâng, cảm ơn. Ra sân bay nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "How long does it take?",
+              "vi": "Mất bao lâu vậy anh?"
+            },
+            {
+              "speaker": "A",
+              "en": "About forty minutes. The traffic is heavy today.",
+              "vi": "Khoảng bốn mươi phút. Hôm nay đường đông."
+            },
+            {
+              "speaker": "B",
+              "en": "Okay. Please drop me off at Terminal 2.",
+              "vi": "Được. Cho tôi xuống ở Nhà ga số 2 nhé."
+            }
+          ]
+        },
+        {
+          "id": "d4-3",
+          "title": {
+            "en": "Public transport",
+            "vi": "Phương tiện công cộng"
+          },
+          "items": [
+            {
+              "id": "d4-3-i1",
+              "text": "ticket",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "A paper or code that lets you travel.",
+                "vi": "vé"
+              },
+              "example": {
+                "en": "Where can I buy a ticket?",
+                "vi": "Tôi mua vé ở đâu?"
+              }
+            },
+            {
+              "id": "d4-3-i2",
+              "text": "platform",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "The place where you get on a train.",
+                "vi": "sân ga"
+              },
+              "example": {
+                "en": "The train leaves from platform 3.",
+                "vi": "Tàu khởi hành từ sân ga số 3."
+              }
+            },
+            {
+              "id": "d4-3-i3",
+              "text": "get off",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To leave a bus or train.",
+                "vi": "xuống (xe, tàu)"
+              },
+              "example": {
+                "en": "Get off at the next stop.",
+                "vi": "Xuống ở trạm kế tiếp."
+              }
+            },
+            {
+              "id": "d4-3-i4",
+              "text": "miss",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To be too late for a bus or train.",
+                "vi": "lỡ, trễ (chuyến)"
+              },
+              "example": {
+                "en": "Hurry, or we'll miss the bus.",
+                "vi": "Nhanh lên, không thì lỡ xe buýt."
+              }
+            },
+            {
+              "id": "d4-3-i5",
+              "text": "delayed",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Later than planned.",
+                "vi": "bị trễ, bị hoãn"
+              },
+              "example": {
+                "en": "Our train is delayed by twenty minutes.",
+                "vi": "Tàu của chúng ta bị trễ hai mươi phút."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "A one-way ticket to Hanoi, please.",
+              "vi": "Cho tôi một vé một chiều đi Hà Nội."
+            },
+            {
+              "en": "Which platform does the train leave from?",
+              "vi": "Tàu khởi hành ở sân ga nào?"
+            },
+            {
+              "en": "I missed my stop and got off late.",
+              "vi": "Tôi lỡ trạm và xuống muộn."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Excuse me, does this bus go to the city center?",
+              "vi": "Xin lỗi, xe buýt này có vào trung tâm không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes. Get off at the fourth stop.",
+              "vi": "Có. Xuống ở trạm thứ tư."
+            },
+            {
+              "speaker": "A",
+              "en": "Where do I buy a ticket?",
+              "vi": "Tôi mua vé ở đâu?"
+            },
+            {
+              "speaker": "B",
+              "en": "You can pay the driver.",
+              "vi": "Bạn trả tiền cho tài xế là được."
+            },
+            {
+              "speaker": "A",
+              "en": "Great. I almost missed it!",
+              "vi": "Tuyệt. Suýt nữa thì tôi lỡ chuyến!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": {
+        "en": "Health and feelings",
+        "vi": "Sức khỏe và cảm xúc"
+      },
+      "lessons": [
+        {
+          "id": "d5-1",
+          "title": {
+            "en": "Feeling sick",
+            "vi": "Bị ốm"
+          },
+          "items": [
+            {
+              "id": "d5-1-i1",
+              "text": "feel sick",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To feel ill.",
+                "vi": "thấy mệt, thấy ốm"
+              },
+              "example": {
+                "en": "I feel sick this morning.",
+                "vi": "Sáng nay tôi thấy mệt."
+              }
+            },
+            {
+              "id": "d5-1-i2",
+              "text": "headache",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "A pain in your head.",
+                "vi": "đau đầu"
+              },
+              "example": {
+                "en": "I have a terrible headache.",
+                "vi": "Tôi bị đau đầu kinh khủng."
+              }
+            },
+            {
+              "id": "d5-1-i3",
+              "text": "sore throat",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Pain in your throat.",
+                "vi": "đau họng"
+              },
+              "example": {
+                "en": "I've got a sore throat and a cough.",
+                "vi": "Tôi bị đau họng và ho."
+              }
+            },
+            {
+              "id": "d5-1-i4",
+              "text": "fever",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "A body temperature that is too high.",
+                "vi": "sốt"
+              },
+              "example": {
+                "en": "She has a high fever.",
+                "vi": "Cô ấy sốt cao."
+              }
+            },
+            {
+              "id": "d5-1-i5",
+              "text": "take a day off",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To not go to work for one day.",
+                "vi": "nghỉ một ngày"
+              },
+              "example": {
+                "en": "I need to take a day off tomorrow.",
+                "vi": "Mai tôi cần nghỉ một ngày."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I don't feel well today.",
+              "vi": "Hôm nay tôi không khỏe."
+            },
+            {
+              "en": "I have a fever and a sore throat.",
+              "vi": "Tôi bị sốt và đau họng."
+            },
+            {
+              "en": "You should take a day off and rest.",
+              "vi": "Bạn nên nghỉ một ngày và nghỉ ngơi."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "You look pale. Are you okay?",
+              "vi": "Trông bạn xanh xao quá. Bạn ổn không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Not really. I feel sick.",
+              "vi": "Không ổn lắm. Mình thấy mệt."
+            },
+            {
+              "speaker": "A",
+              "en": "Do you have a fever?",
+              "vi": "Bạn có sốt không?"
+            },
+            {
+              "speaker": "B",
+              "en": "A little, and a bad headache.",
+              "vi": "Hơi sốt, và đau đầu lắm."
+            },
+            {
+              "speaker": "A",
+              "en": "You should take a day off.",
+              "vi": "Bạn nên nghỉ một hôm đi."
+            }
+          ]
+        },
+        {
+          "id": "d5-2",
+          "title": {
+            "en": "At the doctor's",
+            "vi": "Đi khám bệnh"
+          },
+          "items": [
+            {
+              "id": "d5-2-i1",
+              "text": "appointment",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "A fixed time to meet a doctor or someone else.",
+                "vi": "cuộc hẹn"
+              },
+              "example": {
+                "en": "I'd like to make an appointment.",
+                "vi": "Tôi muốn đặt lịch hẹn."
+              }
+            },
+            {
+              "id": "d5-2-i2",
+              "text": "symptoms",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Signs of an illness.",
+                "vi": "triệu chứng"
+              },
+              "example": {
+                "en": "What are your symptoms?",
+                "vi": "Anh có những triệu chứng gì?"
+              }
+            },
+            {
+              "id": "d5-2-i3",
+              "text": "medicine",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Something you take to get better.",
+                "vi": "thuốc"
+              },
+              "example": {
+                "en": "Take this medicine twice a day.",
+                "vi": "Uống thuốc này hai lần một ngày."
+              }
+            },
+            {
+              "id": "d5-2-i4",
+              "text": "allergic to",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Having a bad reaction to something.",
+                "vi": "bị dị ứng với"
+              },
+              "example": {
+                "en": "I'm allergic to seafood.",
+                "vi": "Tôi bị dị ứng hải sản."
+              }
+            },
+            {
+              "id": "d5-2-i5",
+              "text": "get better",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To become healthy again.",
+                "vi": "khỏe lại, khỏi bệnh"
+              },
+              "example": {
+                "en": "I hope you get better soon.",
+                "vi": "Mong bạn sớm khỏe lại."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I have an appointment at ten.",
+              "vi": "Tôi có lịch hẹn lúc mười giờ."
+            },
+            {
+              "en": "Are you allergic to any medicine?",
+              "vi": "Anh có dị ứng với thuốc nào không?"
+            },
+            {
+              "en": "Rest a lot and you'll get better.",
+              "vi": "Nghỉ ngơi nhiều là sẽ khỏe lại."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hello. What seems to be the problem?",
+              "vi": "Chào anh. Anh bị sao vậy?"
+            },
+            {
+              "speaker": "B",
+              "en": "I've had a cough for a week.",
+              "vi": "Tôi bị ho một tuần nay rồi."
+            },
+            {
+              "speaker": "A",
+              "en": "Any other symptoms?",
+              "vi": "Có triệu chứng nào khác không?"
+            },
+            {
+              "speaker": "B",
+              "en": "A sore throat. I'm allergic to penicillin.",
+              "vi": "Đau họng. Tôi dị ứng với penicillin."
+            },
+            {
+              "speaker": "A",
+              "en": "Okay. Take this medicine after meals.",
+              "vi": "Được. Anh uống thuốc này sau bữa ăn."
+            },
+            {
+              "speaker": "B",
+              "en": "Thank you, doctor.",
+              "vi": "Cảm ơn bác sĩ."
+            }
+          ]
+        },
+        {
+          "id": "d5-3",
+          "title": {
+            "en": "How you feel",
+            "vi": "Cảm xúc"
+          },
+          "items": [
+            {
+              "id": "d5-3-i1",
+              "text": "stressed",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Worried and tense because of problems.",
+                "vi": "căng thẳng"
+              },
+              "example": {
+                "en": "I'm stressed about my exam.",
+                "vi": "Tôi căng thẳng vì kỳ thi."
+              }
+            },
+            {
+              "id": "d5-3-i2",
+              "text": "exhausted",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Extremely tired.",
+                "vi": "kiệt sức"
+              },
+              "example": {
+                "en": "After the trip, I was exhausted.",
+                "vi": "Sau chuyến đi, tôi kiệt sức."
+              }
+            },
+            {
+              "id": "d5-3-i3",
+              "text": "excited",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "Very happy about something that will happen.",
+                "vi": "háo hức, phấn khích"
+              },
+              "example": {
+                "en": "I'm so excited about the concert.",
+                "vi": "Tôi rất háo hức với buổi hòa nhạc."
+              }
+            },
+            {
+              "id": "d5-3-i4",
+              "text": "worried about",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Thinking a lot about a possible problem.",
+                "vi": "lo lắng về"
+              },
+              "example": {
+                "en": "She's worried about her mother.",
+                "vi": "Cô ấy lo lắng cho mẹ."
+              }
+            },
+            {
+              "id": "d5-3-i5",
+              "text": "cheer up",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To become happier, or to make someone happier.",
+                "vi": "vui lên"
+              },
+              "example": {
+                "en": "Cheer up! It's not the end of the world.",
+                "vi": "Vui lên nào! Đâu phải tận thế."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I'm exhausted after a long week.",
+              "vi": "Tôi kiệt sức sau một tuần dài."
+            },
+            {
+              "en": "Don't be worried about the interview.",
+              "vi": "Đừng lo lắng về buổi phỏng vấn."
+            },
+            {
+              "en": "We're excited about the trip.",
+              "vi": "Chúng tôi háo hức về chuyến đi."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "You look stressed. What's up?",
+              "vi": "Trông bạn căng thẳng. Có chuyện gì vậy?"
+            },
+            {
+              "speaker": "B",
+              "en": "I'm worried about my presentation tomorrow.",
+              "vi": "Mình lo về bài thuyết trình ngày mai."
+            },
+            {
+              "speaker": "A",
+              "en": "You've practiced a lot. You'll be fine.",
+              "vi": "Bạn luyện nhiều rồi. Sẽ ổn thôi."
+            },
+            {
+              "speaker": "B",
+              "en": "Thanks. I'm just exhausted.",
+              "vi": "Cảm ơn. Mình chỉ mệt thôi."
+            },
+            {
+              "speaker": "A",
+              "en": "Cheer up! Let's get some ice cream.",
+              "vi": "Vui lên nào! Đi ăn kem đi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": {
+        "en": "Plans and invitations",
+        "vi": "Kế hoạch và lời mời"
+      },
+      "lessons": [
+        {
+          "id": "d6-1",
+          "title": {
+            "en": "Making plans",
+            "vi": "Lên kế hoạch"
+          },
+          "items": [
+            {
+              "id": "d6-1-i1",
+              "text": "Are you free",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to ask if someone has time.",
+                "vi": "Bạn có rảnh không"
+              },
+              "example": {
+                "en": "Are you free on Friday night?",
+                "vi": "Tối thứ Sáu bạn rảnh không?"
+              }
+            },
+            {
+              "id": "d6-1-i2",
+              "text": "How about",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to make a suggestion.",
+                "vi": "Thế còn... thì sao, hay là"
+              },
+              "example": {
+                "en": "How about dinner at seven?",
+                "vi": "Hay ăn tối lúc bảy giờ nhé?"
+              }
+            },
+            {
+              "id": "d6-1-i3",
+              "text": "sounds good",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Used to agree with a plan.",
+                "vi": "nghe được đấy"
+              },
+              "example": {
+                "en": "Pizza tonight? Sounds good!",
+                "vi": "Tối nay ăn pizza à? Được đấy!"
+              }
+            },
+            {
+              "id": "d6-1-i4",
+              "text": "meet up",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To meet someone by arrangement.",
+                "vi": "gặp nhau"
+              },
+              "example": {
+                "en": "Let's meet up after work.",
+                "vi": "Tan làm mình gặp nhau nhé."
+              }
+            },
+            {
+              "id": "d6-1-i5",
+              "text": "make it",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "To be able to come.",
+                "vi": "đến được, tham gia được"
+              },
+              "example": {
+                "en": "Sorry, I can't make it tomorrow.",
+                "vi": "Xin lỗi, mai mình không đến được."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "Are you free this Sunday?",
+              "vi": "Chủ Nhật này bạn rảnh không?"
+            },
+            {
+              "en": "How about meeting up at the mall?",
+              "vi": "Hay mình gặp nhau ở trung tâm thương mại?"
+            },
+            {
+              "en": "Seven o'clock sounds good to me.",
+              "vi": "Bảy giờ được đấy."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Are you free this weekend?",
+              "vi": "Cuối tuần này bạn rảnh không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Saturday, yes. Why?",
+              "vi": "Thứ Bảy thì rảnh. Sao vậy?"
+            },
+            {
+              "speaker": "A",
+              "en": "How about going hiking?",
+              "vi": "Hay mình đi leo núi nhé?"
+            },
+            {
+              "speaker": "B",
+              "en": "Sounds good! What time?",
+              "vi": "Được đấy! Mấy giờ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Let's meet up at six at my place.",
+              "vi": "Gặp nhau lúc sáu giờ ở nhà mình nhé."
+            }
+          ]
+        },
+        {
+          "id": "d6-2",
+          "title": {
+            "en": "Inviting and replying",
+            "vi": "Mời và trả lời"
+          },
+          "items": [
+            {
+              "id": "d6-2-i1",
+              "text": "Would you like to",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A polite way to invite someone.",
+                "vi": "Bạn có muốn... không"
+              },
+              "example": {
+                "en": "Would you like to come to my party?",
+                "vi": "Bạn có muốn đến bữa tiệc của mình không?"
+              }
+            },
+            {
+              "id": "d6-2-i2",
+              "text": "I'd love to",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A warm way to say yes.",
+                "vi": "Mình rất muốn, rất sẵn lòng"
+              },
+              "example": {
+                "en": "I'd love to, thanks for asking!",
+                "vi": "Mình rất muốn, cảm ơn đã mời!"
+              }
+            },
+            {
+              "id": "d6-2-i3",
+              "text": "I'm afraid",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "A polite way to say bad news.",
+                "vi": "Tôi e là"
+              },
+              "example": {
+                "en": "I'm afraid I'm busy that day.",
+                "vi": "Tôi e là hôm đó tôi bận."
+              }
+            },
+            {
+              "id": "d6-2-i4",
+              "text": "another time",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "On a different day in the future.",
+                "vi": "dịp khác"
+              },
+              "example": {
+                "en": "Maybe another time?",
+                "vi": "Để dịp khác nhé?"
+              }
+            },
+            {
+              "id": "d6-2-i5",
+              "text": "invite",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To ask someone to come to an event.",
+                "vi": "mời"
+              },
+              "example": {
+                "en": "I want to invite you to my wedding.",
+                "vi": "Mình muốn mời bạn đến đám cưới của mình."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "Would you like to join us for lunch?",
+              "vi": "Bạn có muốn ăn trưa cùng bọn mình không?"
+            },
+            {
+              "en": "I'm afraid I can't come tonight.",
+              "vi": "Tôi e là tối nay tôi không đến được."
+            },
+            {
+              "en": "Let's do it another time.",
+              "vi": "Để dịp khác mình làm nhé."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Would you like to come to my birthday dinner?",
+              "vi": "Bạn có muốn đến bữa tối sinh nhật mình không?"
+            },
+            {
+              "speaker": "B",
+              "en": "I'd love to! When is it?",
+              "vi": "Mình rất muốn! Khi nào vậy?"
+            },
+            {
+              "speaker": "A",
+              "en": "Next Saturday at seven.",
+              "vi": "Thứ Bảy tới lúc bảy giờ."
+            },
+            {
+              "speaker": "B",
+              "en": "Oh, I'm afraid I'm away that weekend.",
+              "vi": "Ôi, mình e là cuối tuần đó mình đi vắng."
+            },
+            {
+              "speaker": "A",
+              "en": "No problem. Another time, then.",
+              "vi": "Không sao. Vậy dịp khác nhé."
+            }
+          ]
+        },
+        {
+          "id": "d6-3",
+          "title": {
+            "en": "Changing plans",
+            "vi": "Thay đổi kế hoạch"
+          },
+          "items": [
+            {
+              "id": "d6-3-i1",
+              "text": "running late",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Going to arrive later than planned.",
+                "vi": "đến muộn, bị trễ"
+              },
+              "example": {
+                "en": "Sorry, I'm running late.",
+                "vi": "Xin lỗi, mình đến muộn chút."
+              }
+            },
+            {
+              "id": "d6-3-i2",
+              "text": "cancel",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To decide that a planned event will not happen.",
+                "vi": "hủy"
+              },
+              "example": {
+                "en": "We have to cancel the trip.",
+                "vi": "Chúng ta phải hủy chuyến đi."
+              }
+            },
+            {
+              "id": "d6-3-i3",
+              "text": "postpone",
+              "type": "VOCABULARY",
+              "meaning": {
+                "en": "To move an event to a later time.",
+                "vi": "hoãn lại"
+              },
+              "example": {
+                "en": "Can we postpone the meeting until Monday?",
+                "vi": "Mình hoãn buổi gặp đến thứ Hai được không?"
+              }
+            },
+            {
+              "id": "d6-3-i4",
+              "text": "something came up",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "Something unexpected happened.",
+                "vi": "có việc đột xuất"
+              },
+              "example": {
+                "en": "Sorry, something came up at work.",
+                "vi": "Xin lỗi, có việc đột xuất ở công ty."
+              }
+            },
+            {
+              "id": "d6-3-i5",
+              "text": "no worries",
+              "type": "PHRASE",
+              "meaning": {
+                "en": "It's okay, don't worry.",
+                "vi": "không sao đâu"
+              },
+              "example": {
+                "en": "No worries, we can meet later.",
+                "vi": "Không sao, mình gặp sau cũng được."
+              }
+            }
+          ],
+          "sentences": [
+            {
+              "en": "I'm running late, sorry.",
+              "vi": "Mình đến trễ, xin lỗi nhé."
+            },
+            {
+              "en": "Something came up, so I have to cancel.",
+              "vi": "Có việc đột xuất nên mình phải hủy."
+            },
+            {
+              "en": "Can we postpone it until next week?",
+              "vi": "Mình hoãn sang tuần sau được không?"
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "A",
+              "en": "Hi, I'm so sorry. Something came up.",
+              "vi": "Chào, xin lỗi nhé. Mình có việc đột xuất."
+            },
+            {
+              "speaker": "B",
+              "en": "Oh, is everything okay?",
+              "vi": "Ồ, mọi chuyện ổn chứ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes, but can we postpone dinner?",
+              "vi": "Ổn, nhưng mình hoãn bữa tối được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "No worries. How about Thursday?",
+              "vi": "Không sao. Thứ Năm thì sao?"
+            },
+            {
+              "speaker": "A",
+              "en": "Perfect. Thanks for understanding.",
+              "vi": "Tuyệt. Cảm ơn bạn đã thông cảm."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

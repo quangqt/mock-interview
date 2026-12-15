@@ -1,0 +1,15 @@
+Technical track: {{languageFocus}}
+
+Theory question asked in the interview:
+"""
+{{question}}
+"""
+
+Write the reference answer a careful senior engineer would accept as correct. Do not judge any candidate; just answer the question.
+- answer: in {{language}}, 3-5 sentences: the definition, how it works, and one short concrete example. Be precise and only state facts you are sure about; leave out details you are unsure of.
+- answerTranslation: the answer translated into {{explanationLanguage}}.
+- keyPoints: 3-4 short phrases in English, the points a correct answer must cover.
+
+Never put double quotes inside a text value; use single quotes to quote words.
+Reply with JSON only:
+{"answer": "", "answerTranslation": "", "keyPoints": []}

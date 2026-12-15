@@ -1,0 +1,637 @@
+{
+  "language": "JAVASCRIPT",
+  "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+  "topics": [
+    "Scope & hoisting",
+    "Types & equality",
+    "Functions",
+    "Async",
+    "Objects & prototypes",
+    "Modules",
+    "Memory",
+    "Node.js",
+    "Arrays & immutability",
+    "Browser",
+    "Iteration",
+    "TypeScript",
+    "Runtime"
+  ],
+  "questions": [
+    {
+      "id": "js-001",
+      "topic": "Scope & hoisting",
+      "difficulty": 1,
+      "en": "What is the difference between var, let and const?",
+      "vi": "var, let và const khác nhau thế nào?",
+      "keyPoints": [
+        "var is function scoped, hoisted and initialized to undefined, and can be redeclared",
+        "let and const are block scoped and live in the temporal dead zone before their declaration",
+        "const prevents rebinding, not mutation of the object",
+        "Prefer const, then let; avoid var"
+      ],
+      "answer": {
+        "en": "`var` is function-scoped, is hoisted and initialised to undefined, and can be redeclared. `let` and `const` are block-scoped and stay in the temporal dead zone until their declaration runs, so using them earlier throws ReferenceError. `const` cannot be reassigned, but the object it points to can still be mutated (`const a = []; a.push(1)` works). Default to const, use let when you reassign, avoid var. Classic bug: `for (var i...) setTimeout(() => log(i))` logs the final value every time; let creates a new binding per iteration.",
+        "vi": "`var` có phạm vi hàm, được hoist và khởi tạo bằng undefined, khai báo lại được. `let` và `const` có phạm vi khối và nằm trong vùng chết tạm thời (TDZ) cho đến khi dòng khai báo chạy, dùng trước đó sẽ ném ReferenceError. `const` không gán lại được, nhưng object nó trỏ tới vẫn sửa được (`const a = []; a.push(1)` chạy bình thường). Mặc định dùng const, cần gán lại thì dùng let, tránh var. Lỗi kinh điển: `for (var i...) setTimeout(() => log(i))` in ra cùng giá trị cuối; let tạo biến mới cho mỗi vòng lặp."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const"
+      ]
+    },
+    {
+      "id": "js-002",
+      "topic": "Types & equality",
+      "difficulty": 1,
+      "en": "What is the difference between == and ===?",
+      "vi": "== và === khác nhau thế nào?",
+      "keyPoints": [
+        "=== compares without type coercion",
+        "== coerces types with surprising results ('0' == 0, [] == false)",
+        "null == undefined is true, which is the only common use of ==",
+        "Object.is handles NaN and -0"
+      ],
+      "answer": {
+        "en": "`===` (strict equality) compares type and value without conversion. `==` (loose equality) converts operands to a common type first, with surprising results: `0 == \"\"`, `\"1\" == 1` and `null == undefined` are all true. Use `===` by default; the one common accepted use of `==` is `x == null` to check null or undefined together. Note that `NaN === NaN` is false (use Number.isNaN or Object.is).",
+        "vi": "`===` (so sánh nghiêm ngặt) so cả kiểu và giá trị, không chuyển đổi. `==` (so sánh lỏng) chuyển hai vế về cùng kiểu trước, cho ra kết quả bất ngờ: `0 == \"\"`, `\"1\" == 1` và `null == undefined` đều là true. Mặc định dùng `===`; trường hợp hay được chấp nhận của `==` là `x == null` để kiểm tra cùng lúc null hoặc undefined. Lưu ý `NaN === NaN` là false (dùng Number.isNaN hoặc Object.is)."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness"
+      ]
+    },
+    {
+      "id": "js-003",
+      "topic": "Scope & hoisting",
+      "difficulty": 1,
+      "en": "What is hoisting?",
+      "vi": "Hoisting là gì?",
+      "keyPoints": [
+        "Declarations are processed before code runs, as if moved to the top of their scope",
+        "Function declarations are fully hoisted and can be called early",
+        "var is hoisted as undefined; let, const and class throw a ReferenceError before declaration (TDZ)",
+        "Function expressions and arrow functions are not hoisted as functions"
+      ],
+      "answer": {
+        "en": "Hoisting means declarations are processed before the code in their scope runs. Function declarations are hoisted completely, so you can call them before they appear. `var` declarations are hoisted and initialised to undefined, so reading early gives undefined. `let`, `const` and `class` are hoisted too but not initialised (temporal dead zone), so reading early throws ReferenceError. Function expressions and arrow functions assigned to variables follow the rules of the variable, not of function declarations.",
+        "vi": "Hoisting nghĩa là các khai báo được xử lý trước khi code trong phạm vi đó chạy. Function declaration được hoist trọn vẹn nên gọi được trước dòng định nghĩa. Khai báo `var` được hoist và khởi tạo bằng undefined, đọc sớm sẽ ra undefined. `let`, `const` và `class` cũng được hoist nhưng chưa khởi tạo (vùng chết tạm thời), đọc sớm sẽ ném ReferenceError. Function expression và arrow function gán vào biến thì theo quy tắc của biến, không theo function declaration."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Glossary/Hoisting"
+      ]
+    },
+    {
+      "id": "js-004",
+      "topic": "Functions",
+      "difficulty": 2,
+      "en": "What is a closure? Give a practical use.",
+      "vi": "Closure là gì? Cho một ví dụ dùng trong thực tế.",
+      "keyPoints": [
+        "A function remembers the variables of the scope where it was defined, even after that scope returns",
+        "Uses: private state, factories, memoization, event handlers",
+        "The classic loop bug with var is fixed by let",
+        "Closures keep referenced objects alive, which can retain memory"
+      ],
+      "answer": {
+        "en": "A closure is a function together with the variables of the scope where it was created; it can still read and update them after the outer function has returned. Practical uses: private state (`function counter() { let n = 0; return () => ++n; }`), function factories and partial application, callbacks and event handlers that remember data, memoization caches, and the module pattern. A drawback is that closures keep captured variables alive, which can cause memory leaks if they hold large objects.",
+        "vi": "Closure là một hàm cùng với các biến của phạm vi nơi nó được tạo; nó vẫn đọc và sửa được các biến đó sau khi hàm bên ngoài đã return. Ứng dụng thực tế: trạng thái riêng tư (`function counter() { let n = 0; return () => ++n; }`), hàm sinh hàm và partial application, callback và event handler cần nhớ dữ liệu, cache memoization, module pattern. Nhược điểm là closure giữ các biến đã bắt còn sống, có thể gây rò rỉ bộ nhớ nếu chúng giữ object lớn."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures"
+      ]
+    },
+    {
+      "id": "js-005",
+      "topic": "Functions",
+      "difficulty": 2,
+      "en": "How is the value of this determined in JavaScript?",
+      "vi": "Giá trị của this trong JavaScript được xác định thế nào?",
+      "keyPoints": [
+        "It depends on how the function is called, not where it is defined",
+        "obj.method() sets this to obj; a plain call gives undefined in strict mode",
+        "new binds this to the new object; call, apply and bind set it explicitly",
+        "Arrow functions take this from the enclosing scope",
+        "Passing a method as a callback loses this unless bound"
+      ],
+      "answer": {
+        "en": "`this` is decided by how a function is called, not where it is defined. Called as a method (`obj.f()`), this is obj. Called plainly (`f()`), it is undefined in strict mode (the global object otherwise). With `new`, it is the new object. `call`, `apply` and `bind` set it explicitly. Arrow functions have no own this: they use this from the surrounding scope. Classic bug: passing `obj.method` as a callback loses this; fix with bind or an arrow function.",
+        "vi": "`this` được quyết định bởi cách hàm được gọi, không phải nơi hàm được định nghĩa. Gọi như method (`obj.f()`) thì this là obj. Gọi trơn (`f()`) thì this là undefined trong strict mode (ngoài strict mode là global object). Gọi với `new` thì this là object mới tạo. `call`, `apply`, `bind` gán this một cách tường minh. Arrow function không có this riêng: nó dùng this của phạm vi bao quanh. Lỗi kinh điển: truyền `obj.method` làm callback sẽ mất this; sửa bằng bind hoặc arrow function."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      ]
+    },
+    {
+      "id": "js-006",
+      "topic": "Async",
+      "difficulty": 2,
+      "en": "Explain the event loop and the difference between microtasks and macrotasks.",
+      "vi": "Giải thích event loop và sự khác nhau giữa microtask và macrotask.",
+      "keyPoints": [
+        "JavaScript runs on one call stack; async work is handled by the browser or libuv and queued as callbacks",
+        "After each macrotask (timer, IO, UI event) all queued microtasks run (promise callbacks, queueMicrotask)",
+        "So a resolved promise callback runs before setTimeout(fn, 0)",
+        "Long synchronous code blocks rendering or all requests; in Node process.nextTick runs before promise callbacks"
+      ],
+      "answer": {
+        "en": "JavaScript runs your code on one thread with a call stack. Async work (timers, I/O, events) is handled by the browser or Node, and its callbacks are queued. When the stack is empty, the event loop first runs all microtasks (promise callbacks, queueMicrotask, MutationObserver) until that queue is empty, then takes one macrotask (setTimeout, setInterval, I/O, UI events), then microtasks again, and so on; the browser may render between tasks. So `setTimeout(a, 0); Promise.resolve().then(b)` runs b before a. Long synchronous code blocks everything.",
+        "vi": "JavaScript chạy code trên một thread với call stack. Việc bất đồng bộ (timer, I/O, sự kiện) do trình duyệt hoặc Node xử lý, rồi callback được xếp vào hàng đợi. Khi stack rỗng, event loop chạy hết toàn bộ microtask trước (callback của promise, queueMicrotask, MutationObserver) cho đến khi hàng đợi này trống, rồi lấy một macrotask (setTimeout, setInterval, I/O, sự kiện UI), rồi lại chạy microtask, cứ thế lặp lại; trình duyệt có thể vẽ lại giữa các task. Vì vậy `setTimeout(a, 0); Promise.resolve().then(b)` chạy b trước a. Code đồng bộ chạy lâu sẽ chặn mọi thứ."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+        "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide"
+      ]
+    },
+    {
+      "id": "js-007",
+      "topic": "Async",
+      "difficulty": 1,
+      "en": "How do promises and async/await improve on callbacks?",
+      "vi": "Promise và async/await cải thiện gì so với callback?",
+      "keyPoints": [
+        "A promise is pending, fulfilled or rejected and can be chained, avoiding callback nesting",
+        "An async function always returns a promise; await pauses only that function",
+        "Handle errors with try/catch or .catch",
+        "await inside a loop runs sequentially; Promise.all runs in parallel"
+      ],
+      "answer": {
+        "en": "Nested callbacks lead to deep nesting, error handling repeated at every level and no standard way to combine results. A promise is an object for a future value with three states (pending, fulfilled, rejected); `.then` chains steps flatly, one `.catch` handles errors from the whole chain, and helpers like Promise.all combine work. async/await is syntax on top of promises: code reads top to bottom, and errors use normal try/catch. Remember that `await` in a loop runs requests one after another; use Promise.all to run them in parallel.",
+        "vi": "Callback lồng nhau dẫn tới code thụt sâu, phải xử lý lỗi lặp lại ở mọi tầng và không có cách chuẩn để kết hợp kết quả. Promise là object đại diện cho giá trị tương lai, có ba trạng thái (pending, fulfilled, rejected); `.then` nối các bước theo hàng phẳng, một `.catch` bắt lỗi của cả chuỗi, và các hàm như Promise.all kết hợp nhiều việc. async/await là cú pháp xây trên promise: code đọc từ trên xuống, lỗi xử lý bằng try/catch thông thường. Nhớ rằng `await` trong vòng lặp chạy tuần tự từng request; muốn chạy song song thì dùng Promise.all."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function"
+      ]
+    },
+    {
+      "id": "js-008",
+      "topic": "Async",
+      "difficulty": 2,
+      "en": "Compare Promise.all, Promise.allSettled, Promise.race and Promise.any.",
+      "vi": "So sánh Promise.all, Promise.allSettled, Promise.race và Promise.any.",
+      "keyPoints": [
+        "all rejects as soon as one promise rejects",
+        "allSettled waits for all and reports each status",
+        "race settles with the first promise to settle",
+        "any fulfills with the first success and rejects with AggregateError if all fail"
+      ],
+      "answer": {
+        "en": "Promise.all resolves with an array of all results when every promise fulfils, and rejects as soon as one rejects. Promise.allSettled always waits for all and returns an array of {status, value | reason}, useful when you want every outcome. Promise.race settles with the first promise to settle, fulfilled or rejected, often used for timeouts. Promise.any fulfils with the first fulfilled promise and rejects with an AggregateError only if all reject, useful for trying several mirrors.",
+        "vi": "Promise.all trả về mảng mọi kết quả khi tất cả promise thành công, và reject ngay khi có một cái reject. Promise.allSettled luôn chờ hết và trả về mảng {status, value | reason}, dùng khi cần biết kết quả của từng cái. Promise.race kết thúc theo promise đầu tiên kết thúc, dù thành công hay lỗi, hay dùng để làm timeout. Promise.any trả về promise thành công đầu tiên và chỉ reject với AggregateError khi tất cả đều lỗi, dùng khi thử nhiều nguồn dự phòng."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency"
+      ]
+    },
+    {
+      "id": "js-009",
+      "topic": "Objects & prototypes",
+      "difficulty": 2,
+      "en": "How does prototypal inheritance work, and how do ES6 classes relate to it?",
+      "vi": "Kế thừa prototype hoạt động thế nào, và class của ES6 liên quan gì đến nó?",
+      "keyPoints": [
+        "Each object links to a prototype; property lookup walks the prototype chain",
+        "Constructor functions share methods through their prototype property",
+        "class is syntax over prototypes; extends links the chains",
+        "Methods defined in a class live on the prototype and are shared"
+      ],
+      "answer": {
+        "en": "Every object has an internal link to a prototype object. When a property is not found on the object, JavaScript looks it up along the prototype chain until it reaches null. Methods are shared by putting them on a prototype, for example `Object.create(proto)` or a constructor's `prototype`. ES6 class syntax is mostly sugar over this: methods go on `Class.prototype`, `extends` links the prototypes, and `super` calls the parent. Classes add real differences too: they must be called with new, are strict mode, and support private `#fields`.",
+        "vi": "Mọi object có một liên kết nội bộ tới một object prototype. Khi không tìm thấy thuộc tính trên object, JavaScript tìm dọc theo chuỗi prototype cho đến khi gặp null. Method được chia sẻ bằng cách đặt trên prototype, ví dụ `Object.create(proto)` hoặc `prototype` của constructor. Cú pháp class của ES6 chủ yếu là cú pháp đẹp hơn cho cơ chế này: method nằm trên `Class.prototype`, `extends` nối các prototype, `super` gọi lớp cha. Class cũng có khác biệt thật: phải gọi bằng new, luôn ở strict mode, và hỗ trợ field riêng `#field`."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Inheritance_and_the_prototype_chain"
+      ]
+    },
+    {
+      "id": "js-010",
+      "topic": "Types & equality",
+      "difficulty": 1,
+      "en": "What is the difference between null and undefined?",
+      "vi": "null và undefined khác nhau thế nào?",
+      "keyPoints": [
+        "undefined: a variable not assigned, a missing property or no return value",
+        "null: an intentional empty value",
+        "typeof null is 'object' (a historical bug)",
+        "?. and ?? handle both; ?? differs from || because it keeps 0 and ''"
+      ],
+      "answer": {
+        "en": "undefined means a value was never assigned: an uninitialised variable, a missing property or argument, or a function without return. null is an explicit \"no value\" that a programmer assigns. `typeof undefined` is \"undefined\" but `typeof null` is \"object\" (a historical bug). They are loosely equal (`null == undefined`) but not strictly equal. Default parameters apply only for undefined, not null, while `??` and `?.` treat both as missing. JSON has null but no undefined.",
+        "vi": "undefined nghĩa là chưa từng được gán giá trị: biến chưa khởi tạo, thuộc tính hoặc tham số không có, hàm không return. null là \"không có giá trị\" do lập trình viên chủ động gán. `typeof undefined` là \"undefined\" nhưng `typeof null` lại là \"object\" (lỗi lịch sử). Hai giá trị bằng nhau khi so lỏng (`null == undefined`) nhưng khác nhau khi so nghiêm ngặt. Tham số mặc định chỉ áp dụng khi là undefined, không áp dụng cho null, còn `??` và `?.` coi cả hai là thiếu. JSON có null nhưng không có undefined."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined"
+      ]
+    },
+    {
+      "id": "js-011",
+      "topic": "Types & equality",
+      "difficulty": 1,
+      "en": "How are primitives and objects copied in JavaScript?",
+      "vi": "Primitive và object được sao chép thế nào trong JavaScript?",
+      "keyPoints": [
+        "Primitives (string, number, bigint, boolean, symbol, null, undefined) are copied by value and immutable",
+        "Objects are copied by reference",
+        "Spread and Object.assign make shallow copies; structuredClone makes deep copies",
+        "A const object can still be mutated"
+      ],
+      "answer": {
+        "en": "Primitives (string, number, boolean, null, undefined, bigint, symbol) are copied by value: changing the copy never affects the original. Objects, arrays and functions are reference values: assigning or passing them copies the reference, so both names point to the same object. Spread (`{...obj}`, `[...arr]`) and Object.assign make shallow copies; nested objects are still shared. For a deep copy use `structuredClone(obj)`; JSON.parse(JSON.stringify(...)) loses dates, undefined, Maps and functions.",
+        "vi": "Primitive (string, number, boolean, null, undefined, bigint, symbol) được sao chép theo giá trị: sửa bản sao không ảnh hưởng bản gốc. Object, mảng và hàm là giá trị tham chiếu: gán hoặc truyền vào hàm chỉ sao chép tham chiếu, nên hai tên cùng trỏ một object. Spread (`{...obj}`, `[...arr]`) và Object.assign tạo bản sao nông; object lồng bên trong vẫn dùng chung. Muốn sao chép sâu dùng `structuredClone(obj)`; JSON.parse(JSON.stringify(...)) làm mất Date, undefined, Map và hàm."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Glossary/Primitive",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+      ]
+    },
+    {
+      "id": "js-012",
+      "topic": "Functions",
+      "difficulty": 2,
+      "en": "What are debounce and throttle, and when do you use each?",
+      "vi": "Debounce và throttle là gì, khi nào dùng cái nào?",
+      "keyPoints": [
+        "Debounce runs the function only after calls stop for a delay, e.g. search input",
+        "Throttle runs it at most once per interval, e.g. scroll or resize",
+        "Both are built with setTimeout and a closure",
+        "Options for leading or trailing calls"
+      ],
+      "answer": {
+        "en": "Debounce waits until calls stop for a given delay and then runs once with the last call: good for search-as-you-type, auto-save or window resize end. Throttle runs at most once per interval while calls keep coming: good for scroll, mousemove or rate-limiting button clicks, where you want regular updates during the activity. Both are implemented with timers and closures; remember to cancel pending timers when a component unmounts.",
+        "vi": "Debounce chờ đến khi các lời gọi ngừng trong một khoảng thời gian rồi mới chạy một lần với lời gọi cuối: hợp cho tìm kiếm khi đang gõ, tự lưu, hoặc khi kết thúc thay đổi kích thước cửa sổ. Throttle chạy nhiều nhất một lần mỗi khoảng thời gian trong lúc lời gọi vẫn liên tục tới: hợp cho cuộn trang, di chuột, hoặc giới hạn số lần bấm nút, khi bạn muốn cập nhật đều đặn trong suốt hoạt động. Cả hai được viết bằng timer và closure; nhớ hủy timer đang chờ khi component bị gỡ."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+        "https://developer.mozilla.org/en-US/docs/Glossary/Throttle"
+      ]
+    },
+    {
+      "id": "js-013",
+      "topic": "Modules",
+      "difficulty": 2,
+      "en": "What are the differences between ES modules and CommonJS?",
+      "vi": "ES module và CommonJS khác nhau thế nào?",
+      "keyPoints": [
+        "ESM import/export is static, which allows tree shaking and async loading; exports are live bindings",
+        "CommonJS require is dynamic and synchronous; module.exports is a plain object",
+        "Node chooses by \"type\": \"module\" or the .mjs/.cjs extension",
+        "ESM supports top-level await"
+      ],
+      "answer": {
+        "en": "ES modules use `import`/`export`, are the language standard, are parsed statically (so bundlers can tree-shake unused exports), load asynchronously, support top-level await, run in strict mode and export live bindings. CommonJS uses `require`/`module.exports`, is Node's original system, loads synchronously at runtime and exports a copy of the value at the time of require. In Node, files are treated as ESM with `.mjs` or `\"type\": \"module\"`; mixing the two has interop rules, and new code should prefer ESM.",
+        "vi": "ES module dùng `import`/`export`, là chuẩn của ngôn ngữ, được phân tích tĩnh (nên bundler loại bỏ được export không dùng, gọi là tree-shaking), nạp bất đồng bộ, hỗ trợ await ở cấp cao nhất, luôn ở strict mode và export dạng liên kết sống. CommonJS dùng `require`/`module.exports`, là hệ thống gốc của Node, nạp đồng bộ lúc chạy và export bản sao giá trị tại thời điểm require. Trong Node, file được coi là ESM khi đuôi `.mjs` hoặc có `\"type\": \"module\"`; trộn hai loại có quy tắc tương thích riêng, và code mới nên ưu tiên ESM."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+        "https://nodejs.org/api/esm.html"
+      ]
+    },
+    {
+      "id": "js-014",
+      "topic": "Memory",
+      "difficulty": 2,
+      "en": "What causes memory leaks in JavaScript applications, and how do you find them?",
+      "vi": "Nguyên nhân gây memory leak trong ứng dụng JavaScript là gì, và bạn tìm chúng thế nào?",
+      "keyPoints": [
+        "The garbage collector frees unreachable objects (mark and sweep)",
+        "Leaks: timers and intervals never cleared, event listeners not removed, closures holding large data, globals, detached DOM nodes, unbounded caches",
+        "WeakMap and WeakRef avoid keeping keys alive",
+        "Find leaks with heap snapshots in Chrome DevTools or Node --inspect"
+      ],
+      "answer": {
+        "en": "A leak happens when memory that is no longer needed stays reachable, so the garbage collector cannot free it. Common causes: event listeners, intervals and subscriptions not removed (for example in a React useEffect without cleanup), global variables or ever-growing caches, closures holding large objects, and detached DOM nodes still referenced from JavaScript. Find them in Chrome DevTools Memory panel: take heap snapshots before and after an action and compare retained objects, or use the allocation timeline; in Node use --inspect or heap snapshots.",
+        "vi": "Rò rỉ xảy ra khi bộ nhớ không còn cần nữa nhưng vẫn còn được tham chiếu, nên garbage collector không giải phóng được. Nguyên nhân hay gặp: event listener, interval và subscription không gỡ (ví dụ useEffect trong React không có hàm dọn dẹp), biến toàn cục hoặc cache tăng mãi, closure giữ object lớn, và node DOM đã gỡ khỏi trang nhưng JavaScript vẫn tham chiếu. Tìm bằng tab Memory của Chrome DevTools: chụp heap snapshot trước và sau một thao tác rồi so object còn giữ lại, hoặc dùng allocation timeline; trong Node dùng --inspect hoặc heap snapshot."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management",
+        "https://developer.chrome.com/docs/devtools/memory-problems"
+      ]
+    },
+    {
+      "id": "js-015",
+      "topic": "Node.js",
+      "difficulty": 2,
+      "en": "Why should you not run CPU-heavy work on the Node.js main thread, and what are the alternatives?",
+      "vi": "Tại sao không nên chạy việc nặng CPU trên main thread của Node.js, và có những cách thay thế nào?",
+      "keyPoints": [
+        "JavaScript runs on a single thread, so heavy work blocks every request",
+        "libuv's thread pool handles some IO and crypto, not your JavaScript",
+        "Use worker_threads, child processes or a separate service with a job queue",
+        "Or split the work into chunks with setImmediate"
+      ],
+      "answer": {
+        "en": "Node runs JavaScript on a single main thread with an event loop. A CPU-heavy task such as image processing, large JSON parsing or crypto in a loop blocks that thread, so no other request, timer or I/O callback can run until it finishes, and latency spikes for every user. Alternatives: worker_threads for parallel CPU work, child processes or the cluster module, splitting work into chunks with setImmediate, moving it to a job queue handled by separate workers, or using a native module or another service.",
+        "vi": "Node chạy JavaScript trên một main thread duy nhất với event loop. Việc nặng CPU như xử lý ảnh, parse JSON rất lớn hay mã hóa trong vòng lặp sẽ chặn thread đó, nên không request, timer hay callback I/O nào khác được chạy cho tới khi nó xong, và độ trễ tăng vọt với mọi người dùng. Giải pháp: worker_threads cho việc CPU song song, child process hoặc module cluster, chia việc thành nhiều phần nhỏ với setImmediate, đẩy sang hàng đợi job do worker riêng xử lý, hoặc dùng module native hay một service khác."
+      },
+      "sources": [
+        "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop",
+        "https://nodejs.org/api/worker_threads.html"
+      ]
+    },
+    {
+      "id": "js-016",
+      "topic": "Functions",
+      "difficulty": 1,
+      "en": "How do arrow functions differ from regular functions?",
+      "vi": "Arrow function khác function thường ở điểm nào?",
+      "keyPoints": [
+        "They take this and arguments from the enclosing scope",
+        "They cannot be used with new and have no prototype",
+        "Shorter syntax, good for callbacks",
+        "Not suitable as object methods that need their own this"
+      ],
+      "answer": {
+        "en": "Arrow functions are shorter and have no own `this`, `arguments`, `super` or `new.target`: they use the ones from the surrounding scope, which makes them ideal for callbacks inside methods. They cannot be used as constructors (no `new`, no prototype), and `call`/`bind` cannot change their this. Regular functions get this from how they are called, have `arguments`, are hoisted when declared, and are needed for object methods that use this and for constructors.",
+        "vi": "Arrow function ngắn gọn hơn và không có `this`, `arguments`, `super`, `new.target` riêng: nó dùng của phạm vi bao quanh, nên rất hợp làm callback bên trong method. Không dùng được làm constructor (không `new`, không có prototype), và `call`/`bind` không đổi được this của nó. Hàm thường lấy this theo cách được gọi, có `arguments`, được hoist khi khai báo, và cần dùng cho method của object có dùng this cũng như cho constructor."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+      ]
+    },
+    {
+      "id": "js-017",
+      "topic": "Arrays & immutability",
+      "difficulty": 2,
+      "en": "Which array methods mutate the array and which return a new one? Why does it matter in React?",
+      "vi": "Những method nào của array làm thay đổi array gốc, những method nào trả về array mới? Tại sao điều này quan trọng trong React?",
+      "keyPoints": [
+        "Mutating: push, pop, shift, splice, sort, reverse",
+        "Non-mutating: map, filter, slice, concat, toSorted, toReversed (ES2023)",
+        "React compares state by reference, so mutating in place may skip re-renders",
+        "Copy with spread before changing"
+      ],
+      "answer": {
+        "en": "Mutating methods change the original array: push, pop, shift, unshift, splice, sort, reverse and fill. Non-mutating ones return a new array or value: map, filter, slice, concat, flat, reduce and spread, plus the newer toSorted, toReversed, toSpliced and with. It matters in React because React detects changes by reference: if you sort or push into state in place, the reference stays the same, so React may skip the re-render and memoized components show stale data. Always create a new array: `setItems([...items, item])`.",
+        "vi": "Hàm làm thay đổi mảng gốc: push, pop, shift, unshift, splice, sort, reverse, fill. Hàm không thay đổi mà trả về mảng hoặc giá trị mới: map, filter, slice, concat, flat, reduce và spread, cùng các hàm mới toSorted, toReversed, toSpliced, with. Điều này quan trọng trong React vì React nhận biết thay đổi qua tham chiếu: nếu sort hoặc push trực tiếp vào state, tham chiếu không đổi nên React có thể bỏ qua việc render lại và component đã memo hiện dữ liệu cũ. Luôn tạo mảng mới: `setItems([...items, item])`."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#copying_methods_and_mutating_methods",
+        "https://react.dev/learn/updating-arrays-in-state"
+      ]
+    },
+    {
+      "id": "js-018",
+      "topic": "Browser",
+      "difficulty": 2,
+      "en": "Explain event bubbling and event delegation.",
+      "vi": "Giải thích event bubbling và event delegation.",
+      "keyPoints": [
+        "Events go through a capture phase, then bubble up from the target",
+        "Delegation: one listener on a parent checks event.target",
+        "It works for elements added later and uses fewer listeners",
+        "stopPropagation stops bubbling; preventDefault stops the default action"
+      ],
+      "answer": {
+        "en": "When an event fires on an element, it first travels down from the window (capture phase), reaches the target, then bubbles back up through each ancestor, so a click on a button also triggers click handlers on its parents. `event.stopPropagation()` stops it. Event delegation uses bubbling: attach one listener to a common parent and check `event.target` (or `closest()`) to see which child was hit. This needs fewer listeners and works for elements added later. Some events, such as focus, do not bubble.",
+        "vi": "Khi một sự kiện xảy ra trên phần tử, nó đi từ window xuống (pha capture), tới phần tử đích, rồi nổi bọt ngược lên qua từng phần tử cha, nên click vào nút cũng kích hoạt handler click của các phần tử cha. `event.stopPropagation()` dừng việc này. Event delegation tận dụng việc nổi bọt: gắn một listener lên phần tử cha chung rồi kiểm tra `event.target` (hoặc `closest()`) để biết phần tử con nào được bấm. Cách này cần ít listener hơn và hoạt động với cả phần tử thêm vào sau. Một số sự kiện như focus không nổi bọt."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling"
+      ]
+    },
+    {
+      "id": "js-019",
+      "topic": "Iteration",
+      "difficulty": 3,
+      "en": "How do iterators, generators and async iteration work in JavaScript?",
+      "vi": "Iterator, generator và async iteration hoạt động thế nào trong JavaScript?",
+      "keyPoints": [
+        "An iterator has next() returning {value, done}; Symbol.iterator makes an object iterable for for...of and spread",
+        "function* with yield produces lazy sequences",
+        "Async generators with for await...of consume streams or paginated APIs"
+      ],
+      "answer": {
+        "en": "An iterable has a `[Symbol.iterator]()` method that returns an iterator, an object whose `next()` returns `{ value, done }`; for...of, spread and destructuring use this protocol. A generator function (`function*`) creates such an iterator for you: each `yield` hands out a value and pauses until the next call, which allows lazy or infinite sequences. Async iteration does the same with promises: `[Symbol.asyncIterator]`, `async function*` and `for await...of`, for example reading a stream or paginated API page by page.",
+        "vi": "Iterable có method `[Symbol.iterator]()` trả về một iterator, tức object có `next()` trả về `{ value, done }`; for...of, spread và destructuring đều dùng giao thức này. Generator function (`function*`) tạo sẵn iterator như vậy: mỗi `yield` trả ra một giá trị rồi tạm dừng cho tới lần gọi sau, cho phép tạo dãy lười hoặc vô hạn. Duyệt bất đồng bộ làm điều tương tự với promise: `[Symbol.asyncIterator]`, `async function*` và `for await...of`, ví dụ đọc stream hoặc API phân trang từng trang một."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of"
+      ]
+    },
+    {
+      "id": "js-020",
+      "topic": "TypeScript",
+      "difficulty": 1,
+      "en": "In TypeScript, what is the difference between any, unknown and never?",
+      "vi": "Trong TypeScript, any, unknown và never khác nhau thế nào?",
+      "keyPoints": [
+        "any turns type checking off",
+        "unknown accepts anything but must be narrowed before use, so it is the safe choice",
+        "never is the type with no values: functions that always throw, impossible branches",
+        "never is used for exhaustive checks"
+      ],
+      "answer": {
+        "en": "`any` turns type checking off: you can do anything with the value and errors spread silently. `unknown` is the safe top type: any value can be assigned to it, but you must narrow it (typeof, instanceof, a type guard or validation) before using it, so it is the right type for JSON or catch errors. `never` is the bottom type with no values: the return type of functions that always throw or never end, and the type left after all cases are handled, used for exhaustive checks (`const x: never = value`).",
+        "vi": "`any` tắt kiểm tra kiểu: làm gì với giá trị cũng được và lỗi lan đi âm thầm. `unknown` là kiểu trên cùng an toàn: gán giá trị nào vào cũng được, nhưng phải thu hẹp kiểu (typeof, instanceof, type guard hoặc kiểm tra dữ liệu) trước khi dùng, nên là kiểu đúng cho dữ liệu JSON hay lỗi trong catch. `never` là kiểu dưới cùng, không có giá trị nào: kiểu trả về của hàm luôn ném lỗi hoặc không bao giờ kết thúc, và là kiểu còn lại sau khi đã xử lý hết mọi trường hợp, dùng để kiểm tra đủ trường hợp (`const x: never = value`)."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown",
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#the-never-type"
+      ]
+    },
+    {
+      "id": "js-021",
+      "topic": "TypeScript",
+      "difficulty": 1,
+      "en": "When do you use an interface and when a type alias in TypeScript?",
+      "vi": "Trong TypeScript, khi nào dùng interface và khi nào dùng type alias?",
+      "keyPoints": [
+        "Both can describe object shapes",
+        "Interfaces can be extended and merged by declaration, good for public contracts and classes",
+        "Type aliases support unions, intersections, mapped and conditional types, and primitives",
+        "Pick one convention per codebase"
+      ],
+      "answer": {
+        "en": "Both can describe object shapes and are mostly interchangeable. An interface can be extended with `extends` and reopened: declaring it twice merges the declarations, which is useful for augmenting library types. A type alias can name any type, including unions, tuples, primitives, mapped and conditional types, but cannot be reopened. A common rule: use interface for public object shapes and class contracts, and type for unions, compositions and utility types; above all be consistent.",
+        "vi": "Cả hai đều mô tả được hình dạng object và phần lớn dùng thay nhau được. Interface mở rộng được bằng `extends` và mở lại được: khai báo hai lần thì tự gộp lại, có ích khi bổ sung kiểu cho thư viện. Type alias đặt tên được cho mọi kiểu, gồm union, tuple, primitive, mapped type và conditional type, nhưng không mở lại được. Quy tắc phổ biến: dùng interface cho hình dạng object public và hợp đồng của class, dùng type cho union, kết hợp kiểu và utility type; quan trọng nhất là nhất quán."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces"
+      ]
+    },
+    {
+      "id": "js-022",
+      "topic": "TypeScript",
+      "difficulty": 2,
+      "en": "What is type narrowing, and what are type guards?",
+      "vi": "Type narrowing là gì, và type guard là gì?",
+      "keyPoints": [
+        "TypeScript refines a union type through control flow: typeof, instanceof, in, equality, truthiness",
+        "Discriminated unions use a literal field such as kind with a switch",
+        "User-defined guards return x is T; assertion functions also exist",
+        "Assigning to never in the default branch checks exhaustiveness"
+      ],
+      "answer": {
+        "en": "Narrowing is how TypeScript refines a broad type to a more specific one inside a branch, based on runtime checks it understands: typeof, instanceof, `in`, equality and truthiness checks, and a discriminant property in a union (`if (shape.kind === \"circle\")`). A user-defined type guard is a function returning a type predicate, such as `function isUser(x: unknown): x is User`, and assertion functions (`asserts x is User`) narrow after the call. Narrowing lets you use unions safely without casts.",
+        "vi": "Narrowing là cách TypeScript thu hẹp một kiểu rộng thành kiểu cụ thể hơn trong một nhánh, dựa trên các phép kiểm tra lúc chạy mà nó hiểu: typeof, instanceof, `in`, so sánh bằng và kiểm tra truthy, và thuộc tính phân biệt trong union (`if (shape.kind === \"circle\")`). Type guard tự viết là hàm trả về type predicate, như `function isUser(x: unknown): x is User`, còn assertion function (`asserts x is User`) thu hẹp kiểu sau khi gọi. Narrowing giúp dùng union an toàn mà không cần ép kiểu."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+      ]
+    },
+    {
+      "id": "js-023",
+      "topic": "TypeScript",
+      "difficulty": 2,
+      "en": "How do generics work in TypeScript?",
+      "vi": "Generic trong TypeScript hoạt động thế nào?",
+      "keyPoints": [
+        "Type parameters make functions and classes reusable while keeping types",
+        "Constraints with extends, e.g. T extends { id: string }",
+        "Type arguments are usually inferred at the call site",
+        "keyof T and T[K] build related types; parameters can have defaults"
+      ],
+      "answer": {
+        "en": "Generics are type parameters that let one function, class or type work with many types while keeping the relationship between them: `function first<T>(items: T[]): T | undefined` returns the same type it receives. TypeScript usually infers T from the arguments. Constraints limit what T can be (`<T extends { id: string }>`), `keyof` links types (`<T, K extends keyof T>(obj: T, key: K): T[K]`), and type parameters can have defaults. They avoid both duplication and the loss of type information that any would cause.",
+        "vi": "Generic là tham số kiểu, cho phép một hàm, class hay kiểu làm việc với nhiều kiểu mà vẫn giữ quan hệ giữa chúng: `function first<T>(items: T[]): T | undefined` trả về đúng kiểu nó nhận vào. TypeScript thường tự suy ra T từ đối số. Ràng buộc giới hạn T (`<T extends { id: string }>`), `keyof` liên kết các kiểu (`<T, K extends keyof T>(obj: T, key: K): T[K]`), và tham số kiểu có thể có giá trị mặc định. Generic tránh được cả việc lặp code lẫn việc mất thông tin kiểu như khi dùng any."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+      ]
+    },
+    {
+      "id": "js-024",
+      "topic": "TypeScript",
+      "difficulty": 2,
+      "en": "Which TypeScript utility types do you use most, and what do they do?",
+      "vi": "Bạn hay dùng những utility type nào của TypeScript, và chúng làm gì?",
+      "keyPoints": [
+        "Partial, Required and Readonly change property modifiers",
+        "Pick, Omit and Record build object types",
+        "ReturnType, Parameters, Awaited and NonNullable extract types",
+        "They are built from mapped and conditional types, e.g. an update DTO as Partial<Pick<User, ...>>"
+      ],
+      "answer": {
+        "en": "Common ones: `Partial<T>` makes all properties optional (update payloads), `Required<T>` makes them required, `Readonly<T>` makes them read-only, `Pick<T, K>` and `Omit<T, K>` select or remove properties, `Record<K, V>` builds an object type from keys and a value type, `ReturnType<F>` and `Parameters<F>` extract from function types, `Awaited<T>` unwraps a promise, and `NonNullable<T>`, `Exclude` and `Extract` filter unions. They are built from mapped and conditional types.",
+        "vi": "Hay dùng nhất: `Partial<T>` biến mọi thuộc tính thành tùy chọn (dữ liệu cập nhật), `Required<T>` biến thành bắt buộc, `Readonly<T>` thành chỉ đọc, `Pick<T, K>` và `Omit<T, K>` chọn hoặc bỏ thuộc tính, `Record<K, V>` tạo kiểu object từ tập key và kiểu giá trị, `ReturnType<F>` và `Parameters<F>` lấy ra từ kiểu hàm, `Awaited<T>` bóc lớp promise, còn `NonNullable<T>`, `Exclude`, `Extract` lọc union. Chúng được xây từ mapped type và conditional type."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+      ]
+    },
+    {
+      "id": "js-025",
+      "topic": "TypeScript",
+      "difficulty": 3,
+      "en": "Explain mapped types and conditional types in TypeScript.",
+      "vi": "Giải thích mapped type và conditional type trong TypeScript.",
+      "keyPoints": [
+        "Mapped types: { [K in keyof T]: ... } with +/- readonly and ? modifiers",
+        "Conditional types: T extends U ? X : Y, distributive over unions",
+        "infer extracts a type inside a conditional (as ReturnType does)",
+        "Template literal types build string types"
+      ],
+      "answer": {
+        "en": "A mapped type creates a new type by iterating over keys: `{ [K in keyof T]?: T[K] }` is how Partial works; modifiers can add or remove readonly and ?, and `as` can rename keys. A conditional type chooses a type based on a condition: `T extends string ? \"text\" : \"other\"`. Conditional types distribute over unions and can extract parts with `infer`, as in `type ElementOf<T> = T extends (infer U)[] ? U : never`. Together they power utility types and type-safe library APIs.",
+        "vi": "Mapped type tạo kiểu mới bằng cách duyệt qua các key: `{ [K in keyof T]?: T[K] }` chính là cách Partial hoạt động; có thể thêm hoặc bỏ readonly và ?, và dùng `as` để đổi tên key. Conditional type chọn kiểu dựa trên điều kiện: `T extends string ? \"text\" : \"other\"`. Conditional type tự phân phối trên union và trích được một phần kiểu bằng `infer`, như `type ElementOf<T> = T extends (infer U)[] ? U : never`. Kết hợp lại, chúng tạo nên utility type và API thư viện an toàn kiểu."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/mapped-types.html",
+        "https://www.typescriptlang.org/docs/handbook/2/conditional-types.html"
+      ]
+    },
+    {
+      "id": "js-026",
+      "topic": "TypeScript",
+      "difficulty": 2,
+      "en": "What does structural typing mean in TypeScript?",
+      "vi": "Structural typing trong TypeScript nghĩa là gì?",
+      "keyPoints": [
+        "Types are compatible when their shapes match, not their names",
+        "Excess property checks apply only to object literals",
+        "Two unrelated types with the same shape are interchangeable, which can hide bugs",
+        "Branded types simulate nominal types, e.g. a UserId string"
+      ],
+      "answer": {
+        "en": "TypeScript compares types by their shape, not by their name or declaration: if an object has all the properties a type requires, with compatible types, it is assignable to that type even if it was never declared as such. Two interfaces with the same members are interchangeable, and a class instance fits an interface without `implements`. This matches how JavaScript is used (duck typing). Fresh object literals get an extra check for unknown properties. If you need nominal-like types, such as UserId vs OrderId, use branded types.",
+        "vi": "TypeScript so sánh kiểu theo hình dạng chứ không theo tên hay nơi khai báo: nếu một object có đủ mọi thuộc tính mà kiểu yêu cầu, với kiểu tương thích, thì gán được cho kiểu đó dù chưa từng khai báo như vậy. Hai interface có cùng thành viên thì thay thế nhau được, và instance của class khớp một interface mà không cần `implements`. Điều này đúng với cách JavaScript vẫn dùng (duck typing). Object literal mới tạo bị kiểm tra thêm thuộc tính thừa. Nếu cần kiểu phân biệt theo tên, như UserId khác OrderId, hãy dùng branded type."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+      ]
+    },
+    {
+      "id": "js-027",
+      "topic": "TypeScript",
+      "difficulty": 2,
+      "en": "Does TypeScript check types at runtime? How do you validate API data?",
+      "vi": "TypeScript có kiểm tra kiểu lúc runtime không? Bạn validate dữ liệu từ API thế nào?",
+      "keyPoints": [
+        "Types are erased at compile time; there are no runtime checks",
+        "External data (API responses, JSON, user input) must be validated",
+        "Use a schema library such as zod and infer the type from the schema",
+        "as casts are unchecked; enable strict options such as strictNullChecks and noImplicitAny"
+      ],
+      "answer": {
+        "en": "No. Types are erased when TypeScript compiles to JavaScript, so at runtime nothing checks them; `res.json() as User` is only a promise to the compiler. Data from outside (API responses, forms, localStorage, environment variables) must be validated at runtime, typically with a schema library such as Zod, Valibot or io-ts, and the static type can then be inferred from the schema (`z.infer<typeof UserSchema>`) so the two never drift apart.",
+        "vi": "Không. Kiểu bị xóa khi TypeScript biên dịch sang JavaScript, nên lúc chạy không có gì kiểm tra cả; `res.json() as User` chỉ là lời hứa với compiler. Dữ liệu từ bên ngoài (response của API, form, localStorage, biến môi trường) phải được kiểm tra lúc chạy, thường bằng thư viện schema như Zod, Valibot hoặc io-ts, rồi suy ra kiểu tĩnh từ schema (`z.infer<typeof UserSchema>`) để hai thứ không bao giờ lệch nhau."
+      },
+      "sources": [
+        "https://www.typescriptlang.org/docs/handbook/2/basic-types.html#erased-types",
+        "https://zod.dev/"
+      ]
+    },
+    {
+      "id": "js-028",
+      "topic": "Objects & prototypes",
+      "difficulty": 2,
+      "en": "When do you use a Map instead of a plain object?",
+      "vi": "Khi nào dùng Map thay vì object thường?",
+      "keyPoints": [
+        "Map accepts keys of any type, keeps insertion order and has size",
+        "Map is better for frequent additions and deletions",
+        "Plain objects have string or symbol keys and inherit prototype keys (Object.create(null) avoids that)",
+        "WeakMap keys are objects that can still be garbage collected; plain objects serialize to JSON directly"
+      ],
+      "answer": {
+        "en": "Use a Map when keys are not plain strings (objects, numbers kept as numbers), when keys are added and removed often, when you need the size (`map.size`) and reliable insertion-order iteration, or when keys come from users (no risk of clashing with `__proto__` or prototype properties). Map is also optimised for frequent additions and removals. Use a plain object for fixed, known keys such as records and configuration, and when you need JSON serialisation, which Map does not support directly.",
+        "vi": "Dùng Map khi key không phải chuỗi đơn thuần (object, số giữ nguyên là số), khi key được thêm và xóa thường xuyên, khi cần kích thước (`map.size`) và duyệt theo đúng thứ tự chèn, hoặc khi key đến từ người dùng (không sợ đụng `__proto__` hay thuộc tính của prototype). Map cũng được tối ưu cho việc thêm xóa liên tục. Dùng object thường cho key cố định đã biết như bản ghi, cấu hình, và khi cần xuất JSON, điều mà Map không hỗ trợ trực tiếp."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map#objects_vs._maps"
+      ]
+    },
+    {
+      "id": "js-029",
+      "topic": "Runtime",
+      "difficulty": 3,
+      "en": "How does V8 optimize JavaScript code?",
+      "vi": "V8 tối ưu code JavaScript như thế nào?",
+      "keyPoints": [
+        "Code is parsed to bytecode run by the Ignition interpreter",
+        "Hot functions are compiled to optimized machine code by TurboFan",
+        "Objects with the same property order share hidden classes (shapes); inline caches speed up property access",
+        "Changing types or shapes causes deoptimization: keep shapes stable and avoid delete"
+      ],
+      "answer": {
+        "en": "V8 first parses code and runs it in the Ignition interpreter as bytecode while collecting type feedback. Hot functions are compiled by optimising compilers (Sparkplug and Maglev as faster tiers, TurboFan for peak performance) into machine code that assumes the types seen so far. Objects get hidden classes (shapes) and property access uses inline caches, so objects created with the same properties in the same order are fast. If an assumption breaks, V8 deoptimises back to bytecode. Keep shapes and types consistent and avoid adding or deleting properties on hot objects.",
+        "vi": "V8 trước tiên phân tích code và chạy nó trong interpreter Ignition dưới dạng bytecode, đồng thời thu thập thông tin về kiểu dữ liệu. Hàm chạy nhiều (hot) được các compiler tối ưu (Sparkplug và Maglev là các tầng nhanh, TurboFan cho hiệu năng cao nhất) dịch ra mã máy, dựa trên giả định về kiểu đã thấy. Object có hidden class (shape) và truy cập thuộc tính dùng inline cache, nên các object tạo với cùng thuộc tính theo cùng thứ tự sẽ nhanh. Nếu giả định bị sai, V8 hủy tối ưu (deoptimize) quay về bytecode. Hãy giữ shape và kiểu nhất quán, tránh thêm hoặc xóa thuộc tính trên object dùng nhiều."
+      },
+      "sources": [
+        "https://v8.dev/docs/ignition",
+        "https://v8.dev/blog/maglev"
+      ]
+    },
+    {
+      "id": "js-030",
+      "topic": "Functions",
+      "difficulty": 1,
+      "en": "Explain spread, rest and destructuring.",
+      "vi": "Giải thích spread, rest và destructuring.",
+      "keyPoints": [
+        "Rest collects remaining arguments or properties",
+        "Spread expands iterables or object properties",
+        "Destructuring supports defaults and renaming",
+        "Spread copies are shallow"
+      ],
+      "answer": {
+        "en": "Spread `...` expands an iterable or object into individual items: `[...a, ...b]`, `{...defaults, ...options}` (later properties win), `f(...args)`. Rest `...` does the opposite and collects the remaining items: `function f(first, ...others)` or `const { id, ...rest } = user`. Destructuring unpacks values from arrays by position (`const [x, y] = point`) or from objects by name (`const { name: n = \"guest\" } = user`), with renaming, defaults and nesting. Object spread copies only own enumerable properties, and only shallowly.",
+        "vi": "Spread `...` bung một iterable hoặc object thành từng phần tử: `[...a, ...b]`, `{...defaults, ...options}` (thuộc tính sau ghi đè thuộc tính trước), `f(...args)`. Rest `...` làm ngược lại, gom các phần tử còn lại: `function f(first, ...others)` hoặc `const { id, ...rest } = user`. Destructuring lấy giá trị ra từ mảng theo vị trí (`const [x, y] = point`) hoặc từ object theo tên (`const { name: n = \"guest\" } = user`), có đổi tên, giá trị mặc định và lồng nhau. Spread object chỉ sao chép thuộc tính riêng liệt kê được, và chỉ sao chép nông."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+      ]
+    }
+  ]
+}

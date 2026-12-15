@@ -1,0 +1,482 @@
+{
+  "app": {
+    "name": "Mock Interview",
+    "tagline": "Practise interviews and everyday English with an AI that corrects you as you go."
+  },
+  "nav": {
+    "history": "History",
+    "notebook": "Notebook",
+    "review": "Review",
+    "reading": "Reading",
+    "home": "Home",
+    "practice": "New practice",
+    "label": "Main",
+    "dueCount_one": "{{count}} item due",
+    "dueCount_other": "{{count}} items due",
+    "dialogs": "Sample dialogues",
+    "learn": "Learn"
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Try again",
+    "back": "Back",
+    "delete": "Delete",
+    "confirmDelete": "Delete this session?",
+    "optional": "optional",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "llm": {
+    "online": "AI ready: {{model}}",
+    "offline": "AI not reachable ({{provider}} {{model}}). Start Ollama or set an API key."
+  },
+  "setup": {
+    "title": "What do you want to practise?",
+    "cv": "Your CV",
+    "cvHint": "PDF or DOCX, up to {{size}} MB",
+    "cvPick": "Choose file",
+    "cvSelected": "Selected: {{name}}",
+    "candidateName": "Your name",
+    "targetRole": "Target role",
+    "targetRolePlaceholder": "e.g. Senior Java Developer",
+    "seniority": "Level",
+    "language": "Interview language",
+    "showTranslation": "Show a translation of each question and model answer",
+    "totalQuestions": "Number of questions",
+    "experienceNote": "Extra experience not in your CV",
+    "experiencePlaceholder": "Projects, technologies, achievements you want to be asked about",
+    "submit": {
+      "CV_INTERVIEW": "Start interview",
+      "DOMAIN_INTERVIEW": "Start interview practice",
+      "DAILY_CONVERSATION": "Start conversation"
+    },
+    "creating": "Preparing the first message...",
+    "modeLabel": "Practice mode",
+    "modeDescription": {
+      "CV_INTERVIEW": "A mock interview built from your CV, in English or Vietnamese, with a score and model answers.",
+      "DOMAIN_INTERVIEW": "Technical interview in English on your role and tech stack. Your English is corrected after every answer.",
+      "DAILY_CONVERSATION": "Chat in English about everyday situations. Mistakes, natural phrasing, grammar and vocabulary after every reply."
+    },
+    "creatingCv": "Reading your CV and preparing the first question...",
+    "totalTurns": "Number of exchanges",
+    "level": "Your English level",
+    "levelHint": "The AI adapts its language and corrections to this level.",
+    "feedbackLanguage": "Explanations in",
+    "focus": "Focus areas",
+    "focusHint": "Technologies, topics or skills the interviewer should ask about.",
+    "focusPlaceholder": "e.g. Java, Spring Boot, Kafka, system design, SQL tuning",
+    "topic": "Topic or situation",
+    "topicPlaceholder": "Pick one below or type your own",
+    "topics": {
+      "coffee": "Ordering at a coffee shop",
+      "smallTalk": "Small talk with a new colleague",
+      "standup": "Daily stand-up meeting",
+      "meeting": "Discussing a problem in a team meeting",
+      "travel": "Checking in at a hotel",
+      "restaurant": "Booking a table and ordering food",
+      "doctor": "Seeing a doctor",
+      "shopping": "Shopping and returning an item",
+      "weekend": "Talking about your weekend",
+      "techNews": "Chatting about tech news"
+    },
+    "languageFeedback": "Correct my English after each answer",
+    "languageFeedbackEnglishOnly": "English corrections are only available for interviews in English",
+    "programmingLanguage": "Technical track",
+    "programmingLanguageHint": "Mostly theory questions on this language, framework or skill (a ready question bank plus AI), with about 3 real-world questions. Answers are checked against a reference answer.",
+    "noProgrammingLanguage": "None (general interview)"
+  },
+  "validation": {
+    "cvRequired": "Please choose your CV.",
+    "cvType": "Only PDF or DOCX files are accepted.",
+    "cvSize": "The file is larger than {{size}} MB.",
+    "roleRequired": "Please enter the target role.",
+    "topicRequired": "Please choose or type a topic."
+  },
+  "interview": {
+    "progress": "Question {{current}} of {{total}}",
+    "translation": "Translation",
+    "listen": "Listen",
+    "stopListening": "Stop",
+    "yourAnswer": "Your answer",
+    "answerPlaceholder": "Type your answer in English or Vietnamese...",
+    "speak": "Speak",
+    "speakIn": "Speak in",
+    "recording": "Listening... speak now",
+    "speechUnsupported": "Voice input is not supported in this browser (use Chrome or Edge).",
+    "send": "Send answer",
+    "thinking": "The interviewer is thinking...",
+    "finish": "Finish and see result",
+    "finishEarly": "End interview now",
+    "confirmFinishEarly": "End the interview now? Unanswered questions will not be scored.",
+    "readyToFinish": "All questions answered. Get your result.",
+    "history": "Previous questions",
+    "speechError": {
+      "not-allowed": "Microphone access is blocked. Allow the mic for this site (and for the browser in macOS System Settings > Privacy > Microphone).",
+      "service-not-allowed": "The browser's speech service is disabled. Use Google Chrome or Edge (Brave/Arc may block it).",
+      "audio-capture": "No microphone found. Check that a mic is connected and selected.",
+      "network": "Could not reach the browser's speech service (Chrome sends audio to Google). Check your internet or use Chrome instead of Brave/Chromium.",
+      "no-speech": "No speech detected. Click Speak and try again.",
+      "language-not-supported": "This browser does not support voice input in the selected language.",
+      "default": "Voice input stopped because of an error ({{code}})."
+    },
+    "call": {
+      "settingsTitle": "Practice mode",
+      "hideText": "Hide question text (like a real call)",
+      "mode": "Mode",
+      "modes": {
+        "NORMAL": "Normal",
+        "LIVE": "Live call"
+      },
+      "submitMode": "Send answer",
+      "submitModes": {
+        "MANUAL": "When I press Done",
+        "SILENCE": "After I stay silent"
+      },
+      "silenceSeconds": "Silence (seconds)",
+      "showText": "Show text",
+      "hideTextAgain": "Hide text",
+      "hiddenQuestion": "🔊 Question hidden. Press Listen to hear it again.",
+      "speaking": "🔊 The interviewer is speaking...",
+      "done": "Done",
+      "spaceHint": "press Space or Done when you finish",
+      "autoSendIn": "sending in {{seconds}}s if you stay silent",
+      "voice": {
+        "label": "Interviewer voice",
+        "auto": "Automatic (first voice for this language)",
+        "matching": "{{language}} voices",
+        "others": "Other voices",
+        "rate": "Speed {{rate}}x",
+        "preview": "Preview voice",
+        "previewText": "Hello, I'm your interviewer today. Could you tell me a little about yourself?",
+        "missing": "No {{language}} voice is installed, so questions may be read with the wrong accent. On a Mac: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices, download a voice (Vietnamese: \"Linh\"), then reload this page.",
+        "stalled": "The browser accepted the text but did not start reading (Chrome's speech engine is stuck). Quit Chrome completely (Cmd+Q), reopen it and try again. Also check that this tab is not muted."
+      }
+    }
+  },
+  "report": {
+    "title": "Result",
+    "evaluating": "Evaluating your answers... this can take a minute with a local model.",
+    "evaluationFailed": "The evaluation could not finish.",
+    "retryEvaluation": "Evaluate again",
+    "score": "Score",
+    "passed": "PASS",
+    "failed": "FAIL",
+    "threshold": "Pass mark: {{value}}%",
+    "summary": "Summary",
+    "strengths": "Strengths",
+    "improvements": "To improve next time",
+    "yourAnswer": "Your answer",
+    "feedback": "Feedback",
+    "suggestedAnswer": "Suggested answer for next time",
+    "translation": "Translation",
+    "noAnswer": "(no answer)",
+    "practiceAgain": "Practise again",
+    "turnByTurn": "Turn by turn",
+    "englishScore": "English score",
+    "keyPoints": "Key points of a good answer",
+    "technicalCheck": "Technical check",
+    "technicalMistakes": "What was wrong",
+    "youSaid": "You said",
+    "correctAnswer": "Correct answer",
+    "sources": "Read more in the official docs",
+    "curatedNote": "Written from the official documentation.",
+    "aiNote": "Written by the AI. Check the details against the official docs."
+  },
+  "history": {
+    "title": "Past sessions",
+    "empty": "No sessions yet.",
+    "open": "Open"
+  },
+  "notFound": {
+    "title": "Page not found"
+  },
+  "enum": {
+    "language": {
+      "EN": "English",
+      "VI": "Vietnamese"
+    },
+    "seniority": {
+      "INTERN": "Intern",
+      "JUNIOR": "Junior",
+      "MIDDLE": "Middle",
+      "SENIOR": "Senior",
+      "LEAD": "Lead"
+    },
+    "stage": {
+      "OPENING": "Warm-up",
+      "CV_DEEP_DIVE": "About your CV",
+      "FOLLOW_UP": "Follow-up",
+      "DOMAIN_QUESTION": "Technical",
+      "CONVERSATION": "Conversation",
+      "LANGUAGE_THEORY": "Theory"
+    },
+    "status": {
+      "CREATED": "Created",
+      "IN_PROGRESS": "In progress",
+      "EVALUATING": "Evaluating",
+      "EVALUATION_FAILED": "Evaluation failed",
+      "COMPLETED": "Completed"
+    },
+    "mode": {
+      "CV_INTERVIEW": "CV mock interview",
+      "DOMAIN_INTERVIEW": "Domain interview (English)",
+      "DAILY_CONVERSATION": "Daily conversation"
+    },
+    "level": {
+      "A2": "A2 · Elementary",
+      "B1": "B1 · Intermediate",
+      "B2": "B2 · Upper intermediate",
+      "C1": "C1 · Advanced"
+    },
+    "highlight": {
+      "GRAMMAR": "Grammar",
+      "VOCABULARY": "Vocabulary",
+      "PHRASE": "Phrase"
+    },
+    "notebookType": {
+      "GRAMMAR": "Grammar",
+      "VOCABULARY": "Vocabulary",
+      "PHRASE": "Phrase",
+      "MISTAKE": "Mistake"
+    },
+    "grade": {
+      "AGAIN": "Forgot",
+      "HARD": "Hard",
+      "GOOD": "Good",
+      "EASY": "Easy"
+    },
+    "programmingLanguage": {
+      "JAVA": "Java",
+      "JAVASCRIPT": "JavaScript / TypeScript",
+      "PYTHON": "Python",
+      "REACT_NATIVE": "React Native",
+      "QA": "QA / Testing"
+    },
+    "dialogTopic": {
+      "ORDINARY_LIFE": "Everyday life",
+      "WORK": "Work",
+      "TOURISM": "Travel",
+      "RELATIONSHIP": "Relationships",
+      "HEALTH": "Health",
+      "FINANCE": "Money",
+      "SCHOOL_LIFE": "School",
+      "ATTITUDE_EMOTION": "Feelings",
+      "CULTURE_EDUCATION": "Culture",
+      "POLITICS": "Politics"
+    },
+    "technicalVerdict": {
+      "CORRECT": "Correct",
+      "PARTLY_CORRECT": "Partly correct",
+      "INCORRECT": "Incorrect",
+      "NOT_APPLICABLE": ""
+    }
+  },
+  "uiLanguage": {
+    "en": "EN",
+    "vi": "VI"
+  },
+  "error": {
+    "NETWORK": "Cannot reach the server. Is the backend running on port 8081?",
+    "UNKNOWN": "Something went wrong."
+  },
+  "session": {
+    "progressTurns": "Exchange {{current}} of {{total}}",
+    "earlier": "Earlier in this session",
+    "you": "You",
+    "thinkingWithFeedback": "Checking your English and preparing the next message...",
+    "readyToFinish": "All done. Get your result.",
+    "finishEarly": "End session now",
+    "confirmFinishEarly": "End now? Unanswered messages will not be scored."
+  },
+  "feedback": {
+    "title": "Feedback on your English",
+    "youSaid": "You said",
+    "corrected": "Corrected",
+    "natural": "A native speaker would say",
+    "listenAndRepeat": "Listen & repeat",
+    "mistakes": "Mistakes",
+    "noMistakes": "No mistakes. Well done!",
+    "toLearn": "Worth learning",
+    "pronunciation": "Pronunciation",
+    "heardAs": "Heard \"{{heard}}\", you probably meant \"{{meant}}\"",
+    "missing": "Feedback for this answer is not ready; it will be added to the final report."
+  },
+  "notebook": {
+    "title": "Notebook",
+    "subtitle": "Grammar, words, phrases and mistakes you saved from feedback cards.",
+    "save": "☆ Save",
+    "saving": "Saving...",
+    "saved": "★ Saved",
+    "saveFailed": "Retry save",
+    "confirmDelete": "Delete this item from your notebook?",
+    "allTypes": "All types",
+    "search": "Search...",
+    "empty": "Your notebook is empty. Press ☆ Save on a feedback card during practice.",
+    "noMatch": "Nothing matches this filter.",
+    "startReview": "Review ({{count}} due)",
+    "box": "Box {{box}} of {{max}}",
+    "mastered": "Mastered",
+    "dueNow": "Due now",
+    "dueAt": "Next review {{date}}",
+    "stats": {
+      "total": "Saved",
+      "due": "Due today",
+      "mastered": "Mastered"
+    }
+  },
+  "review": {
+    "title": "Review",
+    "progress": "Item {{current}} of {{total}}",
+    "howWell": "How well did you remember it?",
+    "clozeHint": "Fill in the missing words.",
+    "gap": "Missing words",
+    "check": "Check",
+    "showAnswer": "Show answer",
+    "correct": "Correct!",
+    "notQuite": "Not quite",
+    "answerWas": "The answer was: {{answer}}",
+    "writeHint": "Write or say your own sentence using “{{text}}”.",
+    "writePlaceholder": "Your sentence in English...",
+    "checking": "Checking your sentence...",
+    "avoid": "Instead of:",
+    "dontKnow": "I don't remember",
+    "finished": "Done! You reviewed {{count}} items.",
+    "nothingDue": "Nothing to review right now. Save more items or come back later.",
+    "checkAgain": "Check for due items"
+  },
+  "reading": {
+    "title": "Reading",
+    "subtitle": "A short text that reuses words and structures from your notebook. Read it, listen, then read it aloud.",
+    "generate": "Write me a text",
+    "another": "Another text",
+    "writing": "Writing a text for you...",
+    "listen": "Listen",
+    "showTranslation": "Show translation",
+    "hideTranslation": "Hide translation",
+    "items": "From your notebook",
+    "readAloud": "Read it aloud",
+    "readAloudHint": "Press start, read the whole text aloud, then press stop. Words the browser did not hear are marked.",
+    "startReading": "Start reading",
+    "stopAndCheck": "Stop and check",
+    "accuracy": "{{value}}% of words heard",
+    "missedHint": "Underlined words were missed or unclear: listen to them and try again.",
+    "micError": "Microphone error ({{code}})."
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "noteBusy_one": "Today: {{count}} item to review.",
+    "noteBusy_other": "Today: {{count}} items to review.",
+    "noteIdle": "Nothing to review. A short reading keeps the streak going.",
+    "reviewNow_one": "Review {{count}} item",
+    "reviewNow_other": "Review {{count}} items",
+    "continue": "Continue: {{title}} ({{done}}/{{total}})",
+    "readSomething": "Read a short text",
+    "streak_one": "day in a row",
+    "streak_other": "days in a row",
+    "todayCount_one": "{{count}} answer or review today",
+    "todayCount_other": "{{count}} answers and reviews today",
+    "todayNone": "Nothing yet today",
+    "startTitle": "Start practising",
+    "activityTitle": "Last 12 weeks",
+    "activeDays": "Practised on {{count}} of {{total}} days",
+    "activityCell_one": "{{date}}: {{count}} activity",
+    "activityCell_other": "{{date}}: {{count}} activities",
+    "openNotebook": "Open notebook",
+    "notebookEmpty": "Press ☆ Save on a feedback card to keep a word or a mistake here.",
+    "recentTitle": "Recent sessions",
+    "allSessions": "All sessions",
+    "recentEmpty": "No sessions yet. Pick a practice above.",
+    "nextLesson": "Continue lesson: {{title}}",
+    "xp_one": "{{count}} XP in total",
+    "xp_other": "{{count}} XP in total"
+  },
+  "dialogs": {
+    "title": "Sample dialogues",
+    "subtitle": "Everyday conversations to read, listen to and act out. No waiting for the AI.",
+    "speaker": "Speaker {{name}}",
+    "topics": "Topics",
+    "anyTopic": "Any topic",
+    "listenAll": "Listen to all",
+    "translate": "Translate",
+    "translating": "Translating...",
+    "next": "Another dialogue",
+    "rolePlayPrompt": "Act it out:",
+    "playAs": "Play {{role}}",
+    "rolePlayTitle": "You are speaker {{role}}",
+    "nextLine": "Next line",
+    "stopRolePlay": "Stop",
+    "replay": "Listen again",
+    "showLine": "Show the English line",
+    "yourLine": "Your line",
+    "yourLineHint": "Press start, say the line, then stop. Words the browser did not hear are marked.",
+    "rolePlayDone": "Done! You played the whole dialogue.",
+    "rolePlayAgain": "Play again",
+    "backToScript": "Back to the script",
+    "importing": "The dialogues are being loaded into the database. This takes about a minute the first time.",
+    "missing": "The dialogue data is not here yet: put DailyDialog data.zip in data/dailydialog/ and restart the backend.",
+    "checkAgain": "Check again",
+    "credit": "Dialogues from DailyDialog (Li et al., 2017), CC BY-NC-SA 4.0, for personal non-commercial use.",
+    "progress": "Line {{current}} of {{total}}"
+  },
+  "learn": {
+    "title": "Learn",
+    "subtitle": "Short lessons: new words, the sentences that use them, then a little dialogue.",
+    "unit": "Unit {{number}}",
+    "start": "Start here",
+    "best": "Best {{value}}%",
+    "state": {
+      "LOCKED": "locked, finish the lesson before it first",
+      "OPEN": "open",
+      "DONE": "done"
+    },
+    "courseMeta": "{{done}}/{{total}} lessons, level {{level}}",
+    "xp": "XP in this course",
+    "startCourse": "Start the first lesson",
+    "continueCourse": "Continue",
+    "listen": "Listen",
+    "slow": "Slower",
+    "stop": "Stop",
+    "newItem": {
+      "VOCABULARY": "New word",
+      "PHRASE": "New phrase",
+      "GRAMMAR": "New grammar",
+      "MISTAKE": "New"
+    },
+    "prompt": {
+      "MEANING": "What does this mean?",
+      "WORD": "Pick the English for",
+      "LISTEN_PICK": "What did you hear?",
+      "GAP": "Fill in the missing words",
+      "ARRANGE": "Put the words in order",
+      "TYPE_HEARD": "Type what you hear",
+      "SPEAK": "Say this sentence",
+      "DIALOGUE": "Listen to the dialogue, then play speaker B"
+    },
+    "yourAnswer": "Your answer",
+    "typeHere": "Type in English",
+    "micStart": "Tap and speak",
+    "micStop": "Stop",
+    "micAgain": "Try again",
+    "heard": "Heard:",
+    "cantSpeak": "Can't speak now (skip)",
+    "playB": "Play speaker B",
+    "check": "Check",
+    "continue": "Continue",
+    "right": "Correct!",
+    "wrong": "Correct answer:",
+    "quit": "Leave the lesson",
+    "saving": "Saving your result...",
+    "doneTitle": "Lesson done!",
+    "xpEarned": "XP",
+    "accuracy": "Right first time",
+    "addedToNotebook": "New in your notebook",
+    "notebookHint": "The words are in your notebook now; Review brings them back before you forget them.",
+    "nextLesson": "Next lesson",
+    "courseDone": "You finished the whole course!",
+    "backToPath": "Back to the path"
+  }
+}

@@ -1,0 +1,12 @@
+Translate this everyday English dialogue into natural, spoken {{explanationLanguage}}, line by line.
+Keep the meaning and the tone (friendly, polite, casual) of each line; do not add explanations.
+
+Dialogue ({{lineCount}} lines):
+"""
+{{lines}}
+"""
+
+Return exactly {{lineCount}} translations, in the same order, without the number or the speaker letter.
+Never put double quotes inside a text value; use single quotes to quote words.
+Reply with JSON only:
+{"translations": ["", ""]}

@@ -1,0 +1,663 @@
+{
+  "language": "PYTHON",
+  "docs": "https://docs.python.org/3/",
+  "topics": [
+    "Data types",
+    "Functions",
+    "Iteration",
+    "Concurrency",
+    "Resources & errors",
+    "OOP",
+    "Memory",
+    "Data modeling",
+    "Typing",
+    "Advanced",
+    "Tooling",
+    "Performance"
+  ],
+  "questions": [
+    {
+      "id": "py-001",
+      "topic": "Data types",
+      "difficulty": 1,
+      "en": "What is the difference between a list and a tuple?",
+      "vi": "List và tuple khác nhau thế nào?",
+      "keyPoints": [
+        "A list is mutable, a tuple is immutable",
+        "A tuple is hashable when its items are, so it can be a dict key or set item",
+        "Tuples are a little smaller and faster",
+        "By convention a tuple is a fixed record, a list a collection of similar items; namedtuple adds field names"
+      ],
+      "answer": {
+        "en": "A list is mutable: you can append, remove and change items. A tuple is immutable: once created, its items cannot be replaced. Because of that, a tuple of hashable values can be a dict key or set member, uses a little less memory, and signals a fixed record such as `(lat, lon)`, while a list is for a sequence that grows or changes. Note that a tuple can still contain mutable objects: `t = ([1], 2); t[0].append(3)` works.",
+        "vi": "List có thể thay đổi: thêm, xóa, sửa phần tử được. Tuple bất biến: tạo xong thì không thay phần tử được. Vì vậy tuple chứa toàn giá trị hashable có thể làm key của dict hoặc phần tử của set, tốn ít bộ nhớ hơn một chút, và thể hiện một bản ghi cố định như `(lat, lon)`; còn list dành cho dãy sẽ tăng hoặc thay đổi. Lưu ý tuple vẫn có thể chứa object thay đổi được: `t = ([1], 2); t[0].append(3)` vẫn chạy."
+      },
+      "sources": [
+        "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+      ]
+    },
+    {
+      "id": "py-002",
+      "topic": "Data types",
+      "difficulty": 1,
+      "en": "How does Python pass arguments to functions? What happens if you change a list inside a function?",
+      "vi": "Python truyền tham số vào hàm như thế nào? Điều gì xảy ra nếu bạn sửa một list bên trong hàm?",
+      "keyPoints": [
+        "Arguments are passed by object reference (call by sharing)",
+        "Rebinding the parameter name inside the function does not affect the caller",
+        "Mutating a mutable object (list.append) is visible to the caller",
+        "Immutable objects such as int, str and tuple cannot be changed in place"
+      ],
+      "answer": {
+        "en": "Python passes object references by value (often called call by sharing or call by object reference). The parameter name is bound to the same object the caller passed. If the function mutates that object, for example `items.append(1)`, the caller sees the change. If it rebinds the name, for example `items = [1]`, only the local name changes and the caller's list is untouched. Immutable objects such as int, str and tuple cannot be mutated, so they behave as if passed by value.",
+        "vi": "Python truyền tham chiếu tới object theo giá trị (thường gọi là call by sharing). Tên tham số được gắn vào đúng object mà người gọi truyền vào. Nếu hàm thay đổi object đó, ví dụ `items.append(1)`, người gọi sẽ thấy thay đổi. Nếu hàm gán lại tên, ví dụ `items = [1]`, thì chỉ tên cục bộ đổi, list của người gọi giữ nguyên. Object bất biến như int, str, tuple không thay đổi được nên trông giống truyền theo giá trị."
+      },
+      "sources": [
+        "https://docs.python.org/3/faq/programming.html#how-do-i-write-a-function-with-output-parameters-call-by-reference"
+      ]
+    },
+    {
+      "id": "py-003",
+      "topic": "Functions",
+      "difficulty": 1,
+      "en": "Why is a mutable default argument such as def f(items=[]) a bug?",
+      "vi": "Tại sao tham số mặc định kiểu mutable như def f(items=[]) lại là bug?",
+      "keyPoints": [
+        "Default values are evaluated once, when the function is defined",
+        "The same list is shared by every call, so values pile up",
+        "Use None as the default and create the list inside the function",
+        "The same applies to dict and set defaults"
+      ],
+      "answer": {
+        "en": "Default values are evaluated once, when the def statement runs, not on every call. So `def f(items=[])` shares one list across all calls that use the default: `f().append(1)` and the next call already sees `[1]`. The fix is to use None as a sentinel: `def f(items=None): items = [] if items is None else items`. The same applies to dicts, sets and any mutable object used as a default.",
+        "vi": "Giá trị mặc định được tính một lần khi câu lệnh def chạy, không phải mỗi lần gọi. Nên `def f(items=[])` dùng chung một list cho mọi lần gọi dùng mặc định: gọi lần đầu append 1 thì lần sau đã thấy `[1]`. Cách sửa là dùng None làm giá trị canh: `def f(items=None): items = [] if items is None else items`. Điều này đúng với dict, set và mọi object thay đổi được dùng làm mặc định."
+      },
+      "sources": [
+        "https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects",
+        "https://docs.python.org/3/reference/compound_stmts.html#function-definitions"
+      ]
+    },
+    {
+      "id": "py-004",
+      "topic": "Data types",
+      "difficulty": 1,
+      "en": "What is the difference between is and ==?",
+      "vi": "is và == khác nhau thế nào?",
+      "keyPoints": [
+        "== compares values through __eq__",
+        "is compares identity: the same object in memory",
+        "Use is for None (x is None)",
+        "Small-integer caching and string interning make is look right by accident"
+      ],
+      "answer": {
+        "en": "`==` compares values by calling `__eq__`; `is` compares identity, meaning both names point to the same object (same id). `[1] == [1]` is True but `[1] is [1]` is False. Use `is` only for singletons such as None, True/False and sentinel objects: `if x is None`. Do not use `is` for numbers or strings: small ints and some strings are cached by CPython, so `is` may seem to work and then fail for other values.",
+        "vi": "`==` so sánh giá trị bằng cách gọi `__eq__`; `is` so sánh danh tính, tức hai tên có trỏ cùng một object (cùng id) không. `[1] == [1]` là True nhưng `[1] is [1]` là False. Chỉ dùng `is` cho singleton như None, True/False và object canh: `if x is None`. Không dùng `is` để so số hay chuỗi: CPython cache số nguyên nhỏ và một số chuỗi nên `is` có vẻ đúng rồi lại sai với giá trị khác."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/expressions.html#is-not"
+      ]
+    },
+    {
+      "id": "py-005",
+      "topic": "Data types",
+      "difficulty": 2,
+      "en": "How does a Python dict work internally, and why must keys be hashable?",
+      "vi": "Dict trong Python hoạt động bên trong thế nào, và tại sao key phải hashable?",
+      "keyPoints": [
+        "A hash table with open addressing: the key's hash picks a slot, __eq__ resolves collisions",
+        "Keys need consistent __hash__ and __eq__, so they should be immutable",
+        "Average O(1) lookup, insert and delete",
+        "Insertion order is preserved since Python 3.7"
+      ],
+      "answer": {
+        "en": "A dict is a hash table. Python calls `hash(key)` to find a slot and uses `==` to confirm the key when hashes collide, giving average O(1) lookup, insert and delete. Keys must be hashable: their hash must not change while they are in the dict, and equal keys must have equal hashes, otherwise the entry could no longer be found. That is why lists and dicts cannot be keys but tuples of immutable values can. Since Python 3.7, dicts keep insertion order (CPython uses a compact array of entries plus an index table).",
+        "vi": "Dict là bảng băm. Python gọi `hash(key)` để tìm ô và dùng `==` để xác nhận key khi hash trùng nhau, nhờ đó tra cứu, thêm, xóa trung bình O(1). Key phải hashable: hash không được đổi khi đang nằm trong dict, và hai key bằng nhau phải có cùng hash, nếu không sẽ không tìm lại được entry. Vì vậy list và dict không làm key được, còn tuple chứa giá trị bất biến thì được. Từ Python 3.7 dict giữ thứ tự chèn (CPython dùng một mảng entry gọn cộng với bảng chỉ số)."
+      },
+      "sources": [
+        "https://docs.python.org/3/glossary.html#term-hashable",
+        "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict"
+      ]
+    },
+    {
+      "id": "py-006",
+      "topic": "Iteration",
+      "difficulty": 1,
+      "en": "What is the difference between a list comprehension and a generator expression?",
+      "vi": "List comprehension và generator expression khác nhau thế nào?",
+      "keyPoints": [
+        "A list comprehension builds the whole list in memory",
+        "A generator expression is lazy and produces one item at a time",
+        "A generator can be consumed only once",
+        "Use generators for large or streaming data"
+      ],
+      "answer": {
+        "en": "A list comprehension `[x * 2 for x in data]` builds the whole list in memory immediately. A generator expression `(x * 2 for x in data)` returns a lazy iterator that produces one value at a time when asked, so it uses constant memory and can work with huge or infinite inputs, but it can be consumed only once and has no len() or indexing. Use a list when you need the results several times; pass a generator straight to functions like `sum(x * 2 for x in data)`.",
+        "vi": "List comprehension `[x * 2 for x in data]` tạo ngay toàn bộ list trong bộ nhớ. Generator expression `(x * 2 for x in data)` trả về iterator lười, chỉ sinh từng giá trị khi được hỏi, nên tốn bộ nhớ cố định và dùng được với dữ liệu rất lớn hoặc vô hạn, nhưng chỉ duyệt được một lần, không có len() hay chỉ số. Cần dùng kết quả nhiều lần thì dùng list; đưa thẳng generator vào hàm như `sum(x * 2 for x in data)`."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/expressions.html#generator-expressions",
+        "https://docs.python.org/3/tutorial/classes.html#generator-expressions"
+      ]
+    },
+    {
+      "id": "py-007",
+      "topic": "Iteration",
+      "difficulty": 2,
+      "en": "How do generators work, and what does yield do?",
+      "vi": "Generator hoạt động thế nào, và yield làm gì?",
+      "keyPoints": [
+        "A function containing yield returns a generator object when called",
+        "Each next() runs until the next yield; the function's state is suspended in between",
+        "Returning (or reaching the end) raises StopIteration",
+        "Good for memory-efficient pipelines; yield from delegates to another generator"
+      ],
+      "answer": {
+        "en": "A function containing `yield` becomes a generator function: calling it returns a generator object without running the body. Each `next()` runs the body until the next `yield`, hands that value out and pauses, keeping local variables and position; the next call resumes right after it. When the function returns, StopIteration ends the iteration. This gives lazy sequences with little memory, for example reading a large file line by line. `yield from` delegates to another iterable, and `send()` can pass a value back in.",
+        "vi": "Hàm có `yield` trở thành generator function: gọi nó chỉ trả về object generator mà chưa chạy thân hàm. Mỗi lần `next()` chạy thân hàm tới `yield` kế tiếp, trả giá trị ra rồi tạm dừng, giữ nguyên biến cục bộ và vị trí; lần gọi sau chạy tiếp ngay sau đó. Khi hàm return thì StopIteration kết thúc vòng lặp. Nhờ vậy có dãy lười tốn ít bộ nhớ, ví dụ đọc file lớn từng dòng. `yield from` ủy quyền cho iterable khác, còn `send()` gửi giá trị ngược vào generator."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/expressions.html#yield-expressions",
+        "https://docs.python.org/3/glossary.html#term-generator"
+      ]
+    },
+    {
+      "id": "py-008",
+      "topic": "Iteration",
+      "difficulty": 2,
+      "en": "Explain the iterator protocol in Python.",
+      "vi": "Giải thích iterator protocol trong Python.",
+      "keyPoints": [
+        "An iterable has __iter__, which returns an iterator",
+        "An iterator has __next__, which raises StopIteration at the end, and __iter__ returning itself",
+        "A for loop calls iter() and then next() repeatedly",
+        "An iterator is exhausted after one pass; generators implement the protocol"
+      ],
+      "answer": {
+        "en": "An iterable is an object with `__iter__()` that returns an iterator. An iterator has `__next__()`, which returns the next value or raises StopIteration when done, and its own `__iter__()` returning itself. A for loop calls `iter(obj)` once and then `next()` until StopIteration. Lists are iterables but not iterators, which is why you can loop over a list many times but a generator or file object only once.",
+        "vi": "Iterable là object có `__iter__()` trả về một iterator. Iterator có `__next__()` trả giá trị kế tiếp hoặc ném StopIteration khi hết, và `__iter__()` trả về chính nó. Vòng for gọi `iter(obj)` một lần rồi gọi `next()` liên tục tới khi gặp StopIteration. List là iterable nhưng không phải iterator, vì thế duyệt list được nhiều lần còn generator hay object file chỉ duyệt được một lần."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/stdtypes.html#iterator-types",
+        "https://docs.python.org/3/glossary.html#term-iterator"
+      ]
+    },
+    {
+      "id": "py-009",
+      "topic": "Functions",
+      "difficulty": 2,
+      "en": "What is a decorator, and how would you write one that takes arguments?",
+      "vi": "Decorator là gì, và bạn viết một decorator nhận tham số như thế nào?",
+      "keyPoints": [
+        "A decorator takes a function and returns a new function, usually a wrapper",
+        "@deco is syntax sugar for f = deco(f)",
+        "Use functools.wraps to keep the name and docstring",
+        "With arguments there are three levels: a factory returns the decorator, which returns the wrapper",
+        "Common uses: logging, caching, retries, authorization"
+      ],
+      "answer": {
+        "en": "A decorator is a callable that takes a function and returns a replacement, usually a wrapper that adds behaviour before or after the call; `@log` above `def f` means `f = log(f)`. Use `functools.wraps` so the wrapper keeps the original name and docstring. A decorator with arguments needs one more level: a factory that receives the arguments and returns the real decorator. Example: `def retry(times): def deco(fn): @wraps(fn) def wrapper(*a, **kw): ... return wrapper; return deco`, then `@retry(3)`.",
+        "vi": "Decorator là một callable nhận vào một hàm và trả về hàm thay thế, thường là wrapper thêm hành vi trước hoặc sau lời gọi; `@log` đặt trên `def f` nghĩa là `f = log(f)`. Dùng `functools.wraps` để wrapper giữ tên và docstring của hàm gốc. Decorator có tham số cần thêm một tầng: một hàm factory nhận tham số rồi trả về decorator thật. Ví dụ `def retry(times): def deco(fn): @wraps(fn) def wrapper(*a, **kw): ... return wrapper; return deco`, rồi dùng `@retry(3)`."
+      },
+      "sources": [
+        "https://docs.python.org/3/glossary.html#term-decorator",
+        "https://docs.python.org/3/library/functools.html#functools.wraps"
+      ]
+    },
+    {
+      "id": "py-010",
+      "topic": "Functions",
+      "difficulty": 2,
+      "en": "What is a closure, and what is the late-binding pitfall?",
+      "vi": "Closure là gì, và lỗi late binding là gì?",
+      "keyPoints": [
+        "An inner function keeps access to variables of the enclosing scope after it returns",
+        "Closures look variables up when called, not when defined",
+        "Lambdas created in a loop all see the last loop value",
+        "Fix with a default argument or functools.partial; use nonlocal to rebind"
+      ],
+      "answer": {
+        "en": "A closure is an inner function that remembers variables from the enclosing scope even after the outer function has returned, for example a counter or a function factory (`def make_adder(n): return lambda x: x + n`). Closures capture variables, not values, and look them up when called (late binding). So `fs = [lambda: i for i in range(3)]` gives three functions that all return 2. Fix it by binding the value now: `lambda i=i: i` or `functools.partial`. Use `nonlocal` to reassign a captured variable.",
+        "vi": "Closure là hàm bên trong nhớ được biến của phạm vi bao ngoài ngay cả khi hàm ngoài đã return, ví dụ bộ đếm hoặc hàm sinh hàm (`def make_adder(n): return lambda x: x + n`). Closure bắt biến chứ không bắt giá trị, và tra giá trị lúc được gọi (late binding). Vì vậy `fs = [lambda: i for i in range(3)]` cho ba hàm đều trả về 2. Sửa bằng cách gắn giá trị ngay lúc tạo: `lambda i=i: i` hoặc `functools.partial`. Muốn gán lại biến đã bắt thì dùng `nonlocal`."
+      },
+      "sources": [
+        "https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result",
+        "https://docs.python.org/3/reference/executionmodel.html#resolution-of-names"
+      ]
+    },
+    {
+      "id": "py-011",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "What is the GIL, and how does it affect threads in Python?",
+      "vi": "GIL là gì, và nó ảnh hưởng thế nào đến thread trong Python?",
+      "keyPoints": [
+        "CPython's global interpreter lock lets only one thread run Python bytecode at a time",
+        "Threads still help for IO-bound work because the GIL is released while waiting",
+        "For CPU-bound work use multiprocessing or native code such as NumPy",
+        "Python 3.13 has an experimental free-threaded build without the GIL"
+      ],
+      "answer": {
+        "en": "The Global Interpreter Lock in CPython lets only one thread execute Python bytecode at a time, which keeps reference counting and the interpreter internals simple and safe. Threads still help for I/O-bound work, because the GIL is released while waiting on network or disk, and C extensions such as NumPy can release it during heavy computation. For CPU-bound pure Python code, threads give no speed-up; use multiprocessing or native code. Python 3.13 added an experimental free-threaded build without the GIL.",
+        "vi": "Global Interpreter Lock trong CPython chỉ cho một thread chạy bytecode Python tại một thời điểm, giúp cơ chế đếm tham chiếu và bên trong interpreter đơn giản và an toàn. Thread vẫn có ích cho việc chờ I/O, vì GIL được nhả ra khi chờ mạng hoặc đĩa, và extension viết bằng C như NumPy có thể nhả GIL khi tính toán nặng. Với code Python thuần nặng CPU, thread không nhanh hơn; hãy dùng multiprocessing hoặc code native. Python 3.13 có thêm bản build thử nghiệm không có GIL (free-threaded)."
+      },
+      "sources": [
+        "https://docs.python.org/3/glossary.html#term-global-interpreter-lock",
+        "https://docs.python.org/3/howto/free-threading-python.html"
+      ]
+    },
+    {
+      "id": "py-012",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "When do you use threading, multiprocessing or asyncio?",
+      "vi": "Khi nào dùng threading, multiprocessing hay asyncio?",
+      "keyPoints": [
+        "Threads: IO-bound work with shared memory, needs locks",
+        "Processes: CPU-bound work, separate memory, pickling overhead",
+        "asyncio: many concurrent IO tasks in one thread with cooperative scheduling",
+        "concurrent.futures offers a common executor interface"
+      ],
+      "answer": {
+        "en": "Use threading for I/O-bound work with a moderate number of concurrent tasks, especially with blocking libraries. Use multiprocessing (or ProcessPoolExecutor) for CPU-bound work, since each process has its own interpreter and GIL, at the cost of start-up time and pickling data between processes. Use asyncio for very many concurrent I/O tasks (thousands of sockets or HTTP calls) when your libraries are async-aware; it runs on one thread with an event loop. concurrent.futures gives the same simple API for threads and processes.",
+        "vi": "Dùng threading cho việc chờ I/O với số tác vụ đồng thời vừa phải, nhất là khi thư viện là loại chặn. Dùng multiprocessing (hoặc ProcessPoolExecutor) cho việc nặng CPU, vì mỗi process có interpreter và GIL riêng, đổi lại tốn thời gian khởi động và phải pickle dữ liệu giữa các process. Dùng asyncio khi có rất nhiều tác vụ I/O đồng thời (hàng nghìn socket hay lời gọi HTTP) và thư viện hỗ trợ async; nó chạy trên một thread với event loop. concurrent.futures cho cùng một API đơn giản cho cả thread và process."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/concurrency.html",
+        "https://docs.python.org/3/library/concurrent.futures.html"
+      ]
+    },
+    {
+      "id": "py-013",
+      "topic": "Concurrency",
+      "difficulty": 2,
+      "en": "How does asyncio work, and what happens if you call a blocking function inside a coroutine?",
+      "vi": "asyncio hoạt động thế nào, và điều gì xảy ra nếu bạn gọi một hàm blocking bên trong coroutine?",
+      "keyPoints": [
+        "An event loop schedules coroutines; await gives control back at IO points",
+        "Calling an async def function only creates a coroutine; it must be awaited or scheduled (create_task, gather)",
+        "A blocking call such as time.sleep or requests.get freezes the whole event loop",
+        "Use async libraries or run blocking code with asyncio.to_thread or run_in_executor"
+      ],
+      "answer": {
+        "en": "asyncio runs coroutines cooperatively on a single-threaded event loop. When a coroutine reaches `await` on something not ready (a socket, a sleep), it yields control and the loop runs other ready tasks; `asyncio.gather` or TaskGroup run many concurrently. If you call a blocking function such as `time.sleep` or `requests.get` inside a coroutine, it never yields, so the whole loop freezes and every other task waits. Use async libraries (aiohttp, asyncpg) or move blocking work off the loop with `await asyncio.to_thread(fn)` or `run_in_executor`.",
+        "vi": "asyncio chạy các coroutine theo kiểu hợp tác trên một event loop đơn luồng. Khi coroutine gặp `await` một thứ chưa sẵn sàng (socket, sleep), nó nhường quyền và loop chạy các task khác đã sẵn sàng; `asyncio.gather` hoặc TaskGroup chạy nhiều task đồng thời. Nếu gọi hàm chặn như `time.sleep` hay `requests.get` trong coroutine, nó không bao giờ nhường, nên cả loop đứng lại và mọi task khác phải chờ. Hãy dùng thư viện async (aiohttp, asyncpg) hoặc đẩy việc chặn ra ngoài loop bằng `await asyncio.to_thread(fn)` hay `run_in_executor`."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/asyncio-dev.html#running-blocking-code",
+        "https://docs.python.org/3/library/asyncio-task.html"
+      ]
+    },
+    {
+      "id": "py-014",
+      "topic": "Resources & errors",
+      "difficulty": 1,
+      "en": "What is a context manager, and how does the with statement work?",
+      "vi": "Context manager là gì, và câu lệnh with hoạt động thế nào?",
+      "keyPoints": [
+        "__enter__ runs at the start, __exit__ always runs at the end, even on exceptions",
+        "Used for files, locks, database transactions",
+        "contextlib.contextmanager builds one from a generator with yield",
+        "__exit__ returning True suppresses the exception"
+      ],
+      "answer": {
+        "en": "A context manager is an object with `__enter__` and `__exit__`. `with expr as x:` calls `__enter__` (its return value goes to x), runs the block, and always calls `__exit__`, even if an exception is raised; if `__exit__` returns True the exception is suppressed. It guarantees cleanup: closing files, releasing locks, committing or rolling back transactions. You can write one as a class or with `@contextlib.contextmanager` around a generator that yields once inside try/finally.",
+        "vi": "Context manager là object có `__enter__` và `__exit__`. `with expr as x:` gọi `__enter__` (giá trị trả về gán cho x), chạy khối lệnh, rồi luôn gọi `__exit__` kể cả khi có exception; nếu `__exit__` trả về True thì exception bị nuốt. Nó bảo đảm việc dọn dẹp: đóng file, nhả lock, commit hoặc rollback transaction. Có thể viết bằng class hoặc dùng `@contextlib.contextmanager` bọc một generator yield đúng một lần bên trong try/finally."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/datamodel.html#context-managers",
+        "https://docs.python.org/3/library/contextlib.html"
+      ]
+    },
+    {
+      "id": "py-015",
+      "topic": "Resources & errors",
+      "difficulty": 1,
+      "en": "How do try, except, else and finally work together?",
+      "vi": "try, except, else và finally phối hợp với nhau thế nào?",
+      "keyPoints": [
+        "except handles specific exceptions; avoid a bare except",
+        "else runs only when no exception happened",
+        "finally always runs, for cleanup",
+        "raise ... from ... keeps the original cause; custom exceptions subclass Exception"
+      ],
+      "answer": {
+        "en": "`try` holds code that may fail. `except` blocks handle matching exceptions, from most specific to most general. `else` runs only if the try block raised nothing, which keeps code that should not be protected out of the try. `finally` always runs, whether there was an exception, a return or a break, and is used for cleanup. Example: open a file in try, handle FileNotFoundError in except, process the data in else, close the file in finally (or simply use with).",
+        "vi": "`try` chứa code có thể lỗi. Các khối `except` bắt exception phù hợp, đặt từ cụ thể nhất tới chung nhất. `else` chỉ chạy khi khối try không ném lỗi nào, giúp tách phần code không cần bảo vệ ra khỏi try. `finally` luôn chạy, dù có exception, return hay break, dùng để dọn dẹp. Ví dụ: mở file trong try, xử lý FileNotFoundError trong except, xử lý dữ liệu trong else, đóng file trong finally (hoặc dùng luôn with)."
+      },
+      "sources": [
+        "https://docs.python.org/3/tutorial/errors.html#handling-exceptions",
+        "https://docs.python.org/3/reference/compound_stmts.html#the-try-statement"
+      ]
+    },
+    {
+      "id": "py-016",
+      "topic": "Functions",
+      "difficulty": 1,
+      "en": "What are *args and **kwargs?",
+      "vi": "*args và **kwargs là gì?",
+      "keyPoints": [
+        "*args collects extra positional arguments into a tuple",
+        "**kwargs collects extra keyword arguments into a dict",
+        "The same syntax unpacks sequences and dicts when calling",
+        "Parameters after * are keyword-only, before / positional-only; common in wrappers"
+      ],
+      "answer": {
+        "en": "In a function definition, `*args` collects extra positional arguments into a tuple and `**kwargs` collects extra keyword arguments into a dict: `def f(*args, **kwargs)`. In a call, `*` and `**` do the opposite and unpack a sequence or mapping into arguments: `f(*[1, 2], **{\"x\": 3})`. They are used for wrappers and decorators that forward any arguments, and for flexible APIs. A bare `*` in a signature makes the following parameters keyword-only, and `/` makes the preceding ones positional-only.",
+        "vi": "Trong định nghĩa hàm, `*args` gom các tham số vị trí thừa thành tuple và `**kwargs` gom tham số từ khóa thừa thành dict: `def f(*args, **kwargs)`. Khi gọi hàm, `*` và `**` làm ngược lại, bung một dãy hoặc mapping thành tham số: `f(*[1, 2], **{\"x\": 3})`. Chúng dùng cho wrapper và decorator cần chuyển tiếp mọi tham số, và cho API linh hoạt. Dấu `*` đứng riêng trong chữ ký khiến các tham số sau nó chỉ truyền bằng từ khóa, còn `/` khiến các tham số trước nó chỉ truyền theo vị trí."
+      },
+      "sources": [
+        "https://docs.python.org/3/tutorial/controlflow.html#arbitrary-argument-lists",
+        "https://docs.python.org/3/tutorial/controlflow.html#special-parameters"
+      ]
+    },
+    {
+      "id": "py-017",
+      "topic": "OOP",
+      "difficulty": 2,
+      "en": "How does multiple inheritance work in Python, and what is the MRO?",
+      "vi": "Đa kế thừa trong Python hoạt động thế nào, và MRO là gì?",
+      "keyPoints": [
+        "The method resolution order is computed with C3 linearization",
+        "See it with ClassName.__mro__",
+        "super() follows the MRO, not just the direct parent",
+        "Cooperative classes all call super(), which solves the diamond problem"
+      ],
+      "answer": {
+        "en": "A class can inherit from several bases. Python finds attributes using the Method Resolution Order, computed with the C3 linearization: the class itself, then its bases left to right, keeping every class before its parents and each class only once. You can see it with `Cls.__mro__`. `super()` follows the MRO, not just the direct parent, so in cooperative multiple inheritance every class should call `super().__init__(**kwargs)`. Mixins are the common practical use.",
+        "vi": "Một class có thể kế thừa nhiều lớp cha. Python tìm thuộc tính theo Method Resolution Order, tính bằng thuật toán C3: chính class đó, rồi các lớp cha từ trái sang phải, luôn đặt class con trước cha và mỗi class chỉ xuất hiện một lần. Xem bằng `Cls.__mro__`. `super()` đi theo MRO chứ không chỉ lớp cha trực tiếp, nên khi đa kế thừa hợp tác thì mọi class nên gọi `super().__init__(**kwargs)`. Mixin là cách dùng thực tế phổ biến nhất."
+      },
+      "sources": [
+        "https://docs.python.org/3/howto/mro.html",
+        "https://docs.python.org/3/library/functions.html#super"
+      ]
+    },
+    {
+      "id": "py-018",
+      "topic": "OOP",
+      "difficulty": 1,
+      "en": "What are dunder (magic) methods? Give some examples.",
+      "vi": "Dunder (magic) method là gì? Cho vài ví dụ.",
+      "keyPoints": [
+        "Special methods that define how objects behave with built-in syntax",
+        "Examples: __init__, __repr__, __str__, __eq__, __hash__, __len__, __iter__, __getitem__",
+        "They enable operator overloading",
+        "__repr__ is for developers and should be unambiguous, __str__ for users"
+      ],
+      "answer": {
+        "en": "Dunder methods (double underscore, such as `__init__`) are hooks Python calls to implement built-in syntax and functions for your classes. Examples: `__init__` initialises an instance, `__repr__`/`__str__` give text forms, `__eq__` and `__hash__` support == and use as dict keys, `__len__`, `__getitem__` and `__iter__` make a container, `__enter__`/`__exit__` support with, `__call__` makes an instance callable, and `__add__` overloads +. You define them; you rarely call them directly.",
+        "vi": "Dunder method (hai dấu gạch dưới, như `__init__`) là các hook Python gọi để class của bạn dùng được cú pháp và hàm có sẵn. Ví dụ: `__init__` khởi tạo instance, `__repr__`/`__str__` cho dạng chuỗi, `__eq__` và `__hash__` cho phép dùng == và làm key của dict, `__len__`, `__getitem__`, `__iter__` biến class thành container, `__enter__`/`__exit__` cho câu lệnh with, `__call__` cho phép gọi instance như hàm, `__add__` nạp chồng toán tử +. Bạn định nghĩa chúng chứ hiếm khi gọi trực tiếp."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/datamodel.html#special-method-names"
+      ]
+    },
+    {
+      "id": "py-019",
+      "topic": "OOP",
+      "difficulty": 2,
+      "en": "What is the difference between __new__ and __init__?",
+      "vi": "__new__ và __init__ khác nhau thế nào?",
+      "keyPoints": [
+        "__new__ creates and returns the instance; __init__ initializes it and returns None",
+        "__new__ is needed when subclassing immutable types such as int, str or tuple",
+        "It can also implement singletons or instance caching"
+      ],
+      "answer": {
+        "en": "`__new__` is a static method that creates and returns the new instance; it runs first and receives the class. `__init__` then initialises the already created instance and must return None. You almost always override only `__init__`. Override `__new__` when subclassing immutable types such as int, str or tuple (their value is fixed at creation), or to control instance creation, for example a singleton or returning cached objects.",
+        "vi": "`__new__` là static method tạo ra và trả về instance mới; nó chạy trước và nhận vào class. Sau đó `__init__` khởi tạo instance đã được tạo và phải trả về None. Gần như lúc nào cũng chỉ cần override `__init__`. Override `__new__` khi kế thừa kiểu bất biến như int, str, tuple (giá trị phải chốt lúc tạo), hoặc khi muốn kiểm soát việc tạo instance, ví dụ singleton hay trả về object đã cache."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/datamodel.html#object.__new__"
+      ]
+    },
+    {
+      "id": "py-020",
+      "topic": "OOP",
+      "difficulty": 2,
+      "en": "Explain classmethod, staticmethod and property.",
+      "vi": "Giải thích classmethod, staticmethod và property.",
+      "keyPoints": [
+        "classmethod receives the class (cls); used for alternative constructors that work with subclasses",
+        "staticmethod receives neither self nor cls; it is a plain function in the class namespace",
+        "property turns a method into a computed attribute with getter and setter",
+        "property keeps the public API stable when internals change"
+      ],
+      "answer": {
+        "en": "A normal method receives the instance as self. `@classmethod` receives the class as cls, so it works on the class and subclasses; it is typical for alternative constructors such as `Date.from_string(s)`. `@staticmethod` receives neither; it is a plain function placed in the class namespace for organisation. `@property` turns a method into a computed attribute read as `obj.area`, and with a setter you can validate assignments while keeping a simple attribute-style API.",
+        "vi": "Method thường nhận instance qua self. `@classmethod` nhận class qua cls, nên làm việc với class và cả lớp con; hay dùng cho constructor thay thế như `Date.from_string(s)`. `@staticmethod` không nhận gì cả; nó là hàm thường đặt trong class cho gọn. `@property` biến method thành thuộc tính tính toán, đọc như `obj.area`, và kèm setter để kiểm tra giá trị khi gán mà vẫn giữ cách dùng giống thuộc tính bình thường."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/functions.html#classmethod",
+        "https://docs.python.org/3/library/functions.html#property"
+      ]
+    },
+    {
+      "id": "py-021",
+      "topic": "Memory",
+      "difficulty": 2,
+      "en": "How does Python manage memory?",
+      "vi": "Python quản lý bộ nhớ như thế nào?",
+      "keyPoints": [
+        "Reference counting frees most objects as soon as their count reaches zero",
+        "A cyclic garbage collector (gc module, generations) cleans reference cycles",
+        "pymalloc pools small objects",
+        "weakref avoids keeping objects alive, for example in caches"
+      ],
+      "answer": {
+        "en": "In CPython every object has a reference count; when it drops to zero the object is freed immediately. A cyclic garbage collector (the gc module, generational) finds and frees groups of objects that reference each other but are unreachable. Small objects are allocated from a private allocator (pymalloc) that keeps memory pools, so freed memory is often reused rather than returned to the OS. Tools: `sys.getsizeof`, `tracemalloc` and `gc` to investigate usage and leaks.",
+        "vi": "Trong CPython mỗi object có bộ đếm tham chiếu; khi giảm về 0 thì object được giải phóng ngay. Một garbage collector cho vòng tham chiếu (module gc, chia thế hệ) tìm và giải phóng các nhóm object tham chiếu lẫn nhau nhưng không còn ai dùng tới. Object nhỏ được cấp phát từ bộ cấp phát riêng (pymalloc) giữ các pool bộ nhớ, nên bộ nhớ đã giải phóng thường được dùng lại chứ không trả về hệ điều hành. Công cụ: `sys.getsizeof`, `tracemalloc` và `gc` để điều tra mức dùng và rò rỉ."
+      },
+      "sources": [
+        "https://docs.python.org/3/c-api/memory.html",
+        "https://docs.python.org/3/library/gc.html"
+      ]
+    },
+    {
+      "id": "py-022",
+      "topic": "Memory",
+      "difficulty": 2,
+      "en": "What does __slots__ do?",
+      "vi": "__slots__ dùng để làm gì?",
+      "keyPoints": [
+        "Declares a fixed set of attributes so instances have no __dict__",
+        "Saves memory and makes attribute access a little faster",
+        "New attributes cannot be added at runtime",
+        "Inheritance needs care; dataclass(slots=True) generates it"
+      ],
+      "answer": {
+        "en": "Declaring `__slots__ = (\"x\", \"y\")` in a class tells Python to reserve fixed storage for those attributes instead of a per-instance `__dict__`. That saves memory and makes attribute access slightly faster, which matters when you create millions of instances. The cost: you cannot add attributes that are not listed, there is no `__weakref__` unless listed, and every class in the hierarchy must define slots to get the full benefit. `@dataclass(slots=True)` generates it for you.",
+        "vi": "Khai báo `__slots__ = (\"x\", \"y\")` trong class bảo Python dành chỗ cố định cho các thuộc tính đó thay vì tạo `__dict__` cho từng instance. Nhờ vậy tiết kiệm bộ nhớ và truy cập thuộc tính nhanh hơn một chút, đáng kể khi tạo hàng triệu instance. Đổi lại: không thêm được thuộc tính ngoài danh sách, không có `__weakref__` trừ khi khai báo, và mọi class trong cây kế thừa phải khai báo slots mới hưởng trọn lợi ích. `@dataclass(slots=True)` sinh sẵn cho bạn."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/datamodel.html#slots"
+      ]
+    },
+    {
+      "id": "py-023",
+      "topic": "Data types",
+      "difficulty": 1,
+      "en": "What is the difference between a shallow copy and a deep copy?",
+      "vi": "Shallow copy và deep copy khác nhau thế nào?",
+      "keyPoints": [
+        "Assignment only copies the reference",
+        "copy.copy (or slicing, list()) creates a new outer object that shares the inner objects",
+        "copy.deepcopy copies nested objects recursively",
+        "Nested mutable objects are the usual source of bugs"
+      ],
+      "answer": {
+        "en": "A shallow copy creates a new outer container but puts references to the same inner objects in it: `copy.copy(x)`, `list(x)`, `x[:]` or `dict.copy()`. Changing a nested list in the copy therefore also changes the original. A deep copy (`copy.deepcopy(x)`) recursively copies the inner objects too, handling cycles with a memo, so the two are fully independent. Example: `a = [[1]]; b = a[:]; b[0].append(2)` changes a as well; deepcopy would not.",
+        "vi": "Shallow copy tạo container ngoài mới nhưng bên trong vẫn chứa tham chiếu tới đúng các object con cũ: `copy.copy(x)`, `list(x)`, `x[:]`, `dict.copy()`. Vì vậy sửa list lồng bên trong bản sao cũng làm đổi bản gốc. Deep copy (`copy.deepcopy(x)`) sao chép đệ quy cả các object con, xử lý được vòng tham chiếu nhờ memo, nên hai bản hoàn toàn độc lập. Ví dụ `a = [[1]]; b = a[:]; b[0].append(2)` thì a cũng đổi; dùng deepcopy thì không."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/copy.html"
+      ]
+    },
+    {
+      "id": "py-024",
+      "topic": "Data modeling",
+      "difficulty": 2,
+      "en": "Compare dataclasses, namedtuple and Pydantic models.",
+      "vi": "So sánh dataclass, namedtuple và model của Pydantic.",
+      "keyPoints": [
+        "dataclass generates __init__, __repr__ and __eq__; mutable unless frozen=True",
+        "namedtuple is an immutable tuple with field names",
+        "Pydantic validates and converts data at runtime, which suits API input",
+        "dataclass does not enforce type hints"
+      ],
+      "answer": {
+        "en": "namedtuple creates an immutable tuple subclass with named fields: light and indexable, with optional defaults, but no validation. dataclasses generate `__init__`, `__repr__` and `__eq__` from annotated fields; they are mutable by default (`frozen=True` for immutable), support defaults and methods, but do not validate types at runtime. Pydantic models parse and validate data at runtime (type coercion, constraints, nested models, JSON serialization), which makes them the choice for API input and config, at some performance cost.",
+        "vi": "namedtuple tạo lớp con của tuple, bất biến, có tên trường: nhẹ, truy cập bằng chỉ số được, nhưng không kiểm tra dữ liệu. dataclass tự sinh `__init__`, `__repr__`, `__eq__` từ các trường có chú thích kiểu; mặc định thay đổi được (`frozen=True` để bất biến), hỗ trợ giá trị mặc định và method, nhưng không kiểm tra kiểu lúc chạy. Model của Pydantic phân tích và kiểm tra dữ liệu lúc chạy (ép kiểu, ràng buộc, model lồng nhau, xuất JSON), nên là lựa chọn cho dữ liệu đầu vào của API và cấu hình, đổi lại chậm hơn một chút."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/dataclasses.html",
+        "https://docs.python.org/3/library/collections.html#collections.namedtuple",
+        "https://docs.pydantic.dev/latest/concepts/models/"
+      ]
+    },
+    {
+      "id": "py-025",
+      "topic": "Typing",
+      "difficulty": 2,
+      "en": "Are type hints checked at runtime? How do you use them in a real project?",
+      "vi": "Type hint có được kiểm tra lúc runtime không? Bạn dùng chúng trong dự án thực tế thế nào?",
+      "keyPoints": [
+        "The interpreter does not enforce them at runtime",
+        "Run a static checker such as mypy or pyright in CI",
+        "Useful tools: X | None, generics, Protocol for structural typing, TypedDict",
+        "Runtime validation of external data needs a library such as Pydantic"
+      ],
+      "answer": {
+        "en": "No. Type hints are stored as annotations, but the interpreter ignores them at runtime: `def f(x: int)` accepts a string without error. They are checked statically by tools such as mypy or pyright, in the editor and in CI. In a real project you annotate public functions, run the type checker in CI (gradually raising strictness), and validate external data at runtime with a library such as Pydantic, which reads the hints to do so.",
+        "vi": "Không. Type hint được lưu làm annotation nhưng interpreter bỏ qua lúc chạy: `def f(x: int)` vẫn nhận chuỗi mà không báo lỗi. Chúng được kiểm tra tĩnh bằng công cụ như mypy hoặc pyright, trong editor và trong CI. Trong dự án thật, ta chú thích kiểu cho các hàm public, chạy type checker trong CI (tăng dần độ chặt), và kiểm tra dữ liệu từ bên ngoài lúc chạy bằng thư viện như Pydantic, thư viện này đọc type hint để kiểm tra."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/typing.html",
+        "https://peps.python.org/pep-0484/"
+      ]
+    },
+    {
+      "id": "py-026",
+      "topic": "Functions",
+      "difficulty": 1,
+      "en": "How does Python resolve variable names (the LEGB rule)?",
+      "vi": "Python tìm tên biến theo quy tắc LEGB như thế nào?",
+      "keyPoints": [
+        "Lookup order: Local, Enclosing, Global, Built-in",
+        "global and nonlocal let a function rebind outer names",
+        "Assigning to a name anywhere in a function makes it local, which causes UnboundLocalError if read first"
+      ],
+      "answer": {
+        "en": "Python looks up a name in four scopes in order: Local (the current function), Enclosing (outer functions, for closures), Global (the module), and Built-in (names such as len and print). The first match wins. Assigning to a name inside a function makes it local for the whole function, which is why reading it before the assignment raises UnboundLocalError. Use `global` or `nonlocal` to assign to a module-level or enclosing variable.",
+        "vi": "Python tìm một tên qua bốn phạm vi theo thứ tự: Local (hàm hiện tại), Enclosing (các hàm bao ngoài, cho closure), Global (module), và Built-in (tên có sẵn như len, print). Tìm thấy ở đâu trước thì dùng ở đó. Gán giá trị cho một tên trong hàm khiến tên đó là cục bộ cho cả hàm, vì vậy đọc nó trước lệnh gán sẽ ném UnboundLocalError. Dùng `global` hoặc `nonlocal` để gán cho biến cấp module hoặc biến của hàm bao ngoài."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/executionmodel.html#resolution-of-names",
+        "https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value"
+      ]
+    },
+    {
+      "id": "py-027",
+      "topic": "Advanced",
+      "difficulty": 3,
+      "en": "What are descriptors, and where does Python use them?",
+      "vi": "Descriptor là gì, và Python dùng chúng ở đâu?",
+      "keyPoints": [
+        "An object with __get__, __set__ or __delete__ stored on a class",
+        "property, classmethod, staticmethod and bound methods are built on descriptors",
+        "Data descriptors take precedence over the instance __dict__, non-data descriptors do not",
+        "ORMs use them for model fields"
+      ],
+      "answer": {
+        "en": "A descriptor is an object defined on a class that implements `__get__`, and optionally `__set__` or `__delete__`, to control attribute access on instances. Data descriptors (with `__set__`) take priority over the instance `__dict__`; non-data descriptors do not. Python uses them everywhere: functions are descriptors that create bound methods, and property, classmethod, staticmethod and `__slots__` are built on them. ORMs use them for fields, for example a column attribute that validates on assignment.",
+        "vi": "Descriptor là object đặt trên class, có `__get__` và có thể có `__set__` hoặc `__delete__`, để kiểm soát việc truy cập thuộc tính trên instance. Data descriptor (có `__set__`) được ưu tiên hơn `__dict__` của instance; non-data descriptor thì không. Python dùng chúng khắp nơi: hàm là descriptor tạo ra bound method, còn property, classmethod, staticmethod và `__slots__` đều xây trên descriptor. ORM dùng chúng cho các field, ví dụ thuộc tính cột kiểm tra giá trị khi gán."
+      },
+      "sources": [
+        "https://docs.python.org/3/howto/descriptor.html"
+      ]
+    },
+    {
+      "id": "py-028",
+      "topic": "Advanced",
+      "difficulty": 3,
+      "en": "What is a metaclass, and when would you use one?",
+      "vi": "Metaclass là gì, và khi nào bạn dùng nó?",
+      "keyPoints": [
+        "A metaclass is the class of a class; type is the default",
+        "It controls class creation, for example registering or validating classes",
+        "ORMs and frameworks use them",
+        "Prefer __init_subclass__ or class decorators when they are enough"
+      ],
+      "answer": {
+        "en": "A metaclass is the class of a class: just as an object is created by its class, a class is created by its metaclass, which is `type` by default. By defining `__new__` or `__init__` on a metaclass you can change a class when it is defined, for example registering subclasses, adding methods or enforcing rules. ORMs and frameworks use them. In most cases simpler tools are enough and preferred: class decorators or `__init_subclass__`.",
+        "vi": "Metaclass là class của class: giống như object được tạo bởi class, class được tạo bởi metaclass, mặc định là `type`. Định nghĩa `__new__` hoặc `__init__` trên metaclass cho phép thay đổi class ngay lúc nó được định nghĩa, ví dụ tự đăng ký lớp con, thêm method hay áp quy tắc. ORM và framework dùng cách này. Đa số trường hợp có công cụ đơn giản hơn và nên dùng hơn: class decorator hoặc `__init_subclass__`."
+      },
+      "sources": [
+        "https://docs.python.org/3/reference/datamodel.html#metaclasses",
+        "https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__"
+      ]
+    },
+    {
+      "id": "py-029",
+      "topic": "Tooling",
+      "difficulty": 2,
+      "en": "How do you manage dependencies and virtual environments in a Python project?",
+      "vi": "Bạn quản lý dependency và virtual environment trong một dự án Python như thế nào?",
+      "keyPoints": [
+        "A virtual environment (venv) isolates packages per project",
+        "Pin versions with a lock file (pip-tools, Poetry or uv)",
+        "Never install project packages into the system Python",
+        "Reproducible installs in CI and production"
+      ],
+      "answer": {
+        "en": "Create an isolated virtual environment per project (`python -m venv .venv`, or a tool such as uv, Poetry or pipenv) so packages do not clash between projects or with the system Python. Declare dependencies in `pyproject.toml` and pin exact versions in a lock file (uv.lock, poetry.lock, or requirements generated by pip-tools) for reproducible installs. Separate dev dependencies from runtime ones, and rebuild the environment in CI and Docker from the lock file.",
+        "vi": "Mỗi dự án tạo một virtual environment riêng (`python -m venv .venv`, hoặc công cụ như uv, Poetry, pipenv) để thư viện không xung đột giữa các dự án hay với Python của hệ thống. Khai báo phụ thuộc trong `pyproject.toml` và chốt phiên bản chính xác trong file lock (uv.lock, poetry.lock, hoặc requirements sinh bởi pip-tools) để cài lại giống hệt. Tách phụ thuộc cho phát triển khỏi phụ thuộc lúc chạy, và dựng lại môi trường trong CI và Docker từ file lock."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/venv.html",
+        "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"
+      ]
+    },
+    {
+      "id": "py-030",
+      "topic": "Performance",
+      "difficulty": 3,
+      "en": "How would you find and fix a slow piece of Python code?",
+      "vi": "Bạn sẽ tìm và sửa một đoạn code Python chạy chậm như thế nào?",
+      "keyPoints": [
+        "Measure first with cProfile, py-spy or timeit",
+        "Choose better algorithms and data structures, for example a set instead of a list for lookups",
+        "Built-ins and comprehensions beat manual loops; NumPy vectorizes numeric work",
+        "Cache with functools.lru_cache; move hot paths to native code or multiple processes"
+      ],
+      "answer": {
+        "en": "Measure before changing anything: profile with cProfile (or py-spy for a running process) to find the functions that take the time, then `timeit` for small pieces. Typical fixes: a better algorithm or data structure (a set or dict lookup instead of scanning a list), avoiding repeated work and caching (`functools.lru_cache`), moving loops into built-ins or NumPy, batching I/O and database queries, and only then concurrency or native code. Measure again after each change.",
+        "vi": "Đo trước khi sửa: profile bằng cProfile (hoặc py-spy với process đang chạy) để tìm hàm tốn thời gian, rồi dùng `timeit` cho đoạn nhỏ. Cách sửa thường gặp: đổi thuật toán hoặc cấu trúc dữ liệu tốt hơn (tra set hay dict thay vì quét list), tránh làm lại việc đã làm và cache (`functools.lru_cache`), đưa vòng lặp vào hàm có sẵn hoặc NumPy, gom I/O và truy vấn database, sau cùng mới tới concurrency hoặc code native. Đo lại sau mỗi thay đổi."
+      },
+      "sources": [
+        "https://docs.python.org/3/library/profile.html",
+        "https://docs.python.org/3/library/timeit.html"
+      ]
+    },
+    {
+      "id": "py-031",
+      "topic": "Data types",
+      "difficulty": 1,
+      "en": "Why is building a string with += in a loop slow, and what should you use?",
+      "vi": "Tại sao nối chuỗi bằng += trong vòng lặp lại chậm, và nên dùng cách nào?",
+      "keyPoints": [
+        "str is immutable, so each += may create a new string",
+        "This can become quadratic for many pieces",
+        "Collect parts in a list and use ''.join(parts)",
+        "Know the difference between str and bytes (encode/decode UTF-8)"
+      ],
+      "answer": {
+        "en": "Strings are immutable, so `s += piece` creates a new string and copies everything built so far, which can make a loop quadratic, O(n²). CPython sometimes optimises this in place, but you cannot rely on it. Collect the pieces in a list and join once at the end: `\"\".join(parts)`, which is linear. For writing many pieces you can also use `io.StringIO`.",
+        "vi": "String bất biến, nên `s += piece` tạo chuỗi mới và sao chép lại toàn bộ phần đã ghép, khiến vòng lặp có thể thành O(n²). CPython đôi khi tối ưu tại chỗ nhưng không được trông cậy vào điều đó. Hãy gom các mảnh vào list rồi nối một lần ở cuối: `\"\".join(parts)`, độ phức tạp tuyến tính. Khi ghi rất nhiều mảnh cũng có thể dùng `io.StringIO`."
+      },
+      "sources": [
+        "https://docs.python.org/3/faq/programming.html#what-is-the-most-efficient-way-to-concatenate-many-strings-together",
+        "https://docs.python.org/3/library/stdtypes.html#str.join"
+      ]
+    }
+  ]
+}

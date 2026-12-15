@@ -1,0 +1,533 @@
+{
+  "language": "QA",
+  "docs": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+  "topics": [
+    "Testing fundamentals",
+    "Test levels & types",
+    "Test design techniques",
+    "Defect management",
+    "Test process & planning",
+    "Test automation",
+    "API testing",
+    "Performance testing",
+    "Agile & CI"
+  ],
+  "questions": [
+    {
+      "id": "qa-001",
+      "topic": "Testing fundamentals",
+      "difficulty": 1,
+      "en": "What is the difference between verification and validation?",
+      "vi": "Verification và validation khác nhau thế nào?",
+      "keyPoints": [
+        "Verification: are we building the product right, checks against specifications",
+        "Validation: are we building the right product, checks against user needs",
+        "Verification includes reviews and static analysis; validation usually means running the product with users or realistic scenarios"
+      ],
+      "answer": {
+        "en": "Verification asks \"are we building the product right?\": it checks that a work product meets its specification, for example reviewing requirements, code reviews, static analysis or checking that a feature matches its design. Validation asks \"are we building the right product?\": it checks that the product meets the users' real needs in its intended environment, for example acceptance testing or usability testing. A feature can pass verification (built exactly as specified) and still fail validation if the specification was wrong.",
+        "vi": "Verification hỏi \"ta làm sản phẩm có đúng cách không?\": kiểm tra sản phẩm trung gian có khớp đặc tả không, ví dụ review yêu cầu, review code, phân tích tĩnh, hoặc kiểm tra tính năng có đúng thiết kế không. Validation hỏi \"ta có làm đúng sản phẩm người dùng cần không?\": kiểm tra sản phẩm có đáp ứng nhu cầu thật của người dùng trong môi trường thực tế không, ví dụ acceptance test hay usability test. Một tính năng có thể đạt verification (làm đúng đặc tả) nhưng vẫn trượt validation nếu bản đặc tả sai."
+      },
+      "sources": [
+        "https://glossary.istqb.org/en_US/search",
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-002",
+      "topic": "Testing fundamentals",
+      "difficulty": 1,
+      "en": "What is the difference between an error, a defect and a failure?",
+      "vi": "Error, defect và failure khác nhau thế nào?",
+      "keyPoints": [
+        "Error (mistake) is a human action that produces a wrong result",
+        "Defect (bug, fault) is the flaw in the code or document caused by the error",
+        "Failure is the visible wrong behaviour when the defect is executed",
+        "Not every defect causes a failure, and failures can also come from the environment"
+      ],
+      "answer": {
+        "en": "An error (mistake) is a human action that produces an incorrect result, for example a developer misreads a requirement. The error introduces a defect (also called a bug or fault) in the code, the requirements or another work product. When the defective code runs under certain conditions, it can cause a failure: the system behaves differently from what is expected, for example a wrong total on an invoice. A defect may never cause a failure if that code path is never executed, and failures can also come from environmental conditions such as hardware faults.",
+        "vi": "Error (sai lầm) là hành động của con người tạo ra kết quả sai, ví dụ developer hiểu nhầm yêu cầu. Sai lầm đó tạo ra một defect (còn gọi là bug hay fault) trong code, tài liệu yêu cầu hay sản phẩm khác. Khi đoạn code lỗi được chạy trong điều kiện nhất định, nó có thể gây ra failure: hệ thống hoạt động khác với mong đợi, ví dụ tổng tiền trên hóa đơn bị sai. Một defect có thể không bao giờ gây failure nếu đoạn code đó không được chạy tới, và failure cũng có thể do môi trường như lỗi phần cứng."
+      },
+      "sources": [
+        "https://glossary.istqb.org/en_US/search",
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-003",
+      "topic": "Testing fundamentals",
+      "difficulty": 1,
+      "en": "What are the seven principles of software testing?",
+      "vi": "Bảy nguyên tắc của kiểm thử phần mềm là gì?",
+      "keyPoints": [
+        "Testing shows the presence, not the absence, of defects",
+        "Exhaustive testing is impossible",
+        "Early testing saves time and money",
+        "Defects cluster together",
+        "Tests wear out (pesticide paradox)",
+        "Testing is context dependent",
+        "Absence-of-defects fallacy"
+      ],
+      "answer": {
+        "en": "The ISTQB lists seven principles. 1) Testing shows the presence of defects, not their absence. 2) Exhaustive testing is impossible, so we prioritise with risk and test techniques. 3) Early testing (shift left) saves time and money, because defects found in requirements are cheap to fix. 4) Defects cluster: a few modules usually contain most defects. 5) Tests wear out: repeating the same tests finds fewer new defects, so tests must be updated (pesticide paradox). 6) Testing is context dependent: a banking app and a game are tested differently. 7) Absence-of-defects fallacy: a bug-free system can still be useless if it does not meet user needs.",
+        "vi": "ISTQB nêu bảy nguyên tắc. 1) Kiểm thử cho thấy có lỗi, không chứng minh được là hết lỗi. 2) Không thể kiểm thử toàn bộ, nên phải ưu tiên theo rủi ro và dùng kỹ thuật thiết kế test. 3) Kiểm thử sớm (shift left) tiết kiệm thời gian và tiền, vì lỗi phát hiện ở giai đoạn yêu cầu rất rẻ để sửa. 4) Lỗi tập trung thành cụm: vài module thường chứa phần lớn lỗi. 5) Test bị \"lờn\": chạy lặp lại cùng bộ test sẽ ít tìm ra lỗi mới, nên phải cập nhật test (nghịch lý thuốc trừ sâu). 6) Kiểm thử phụ thuộc ngữ cảnh: app ngân hàng và game được kiểm thử khác nhau. 7) Ngộ nhận không có lỗi: hệ thống không lỗi vẫn vô dụng nếu không đáp ứng nhu cầu người dùng."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-004",
+      "topic": "Test levels & types",
+      "difficulty": 1,
+      "en": "What are the test levels, and what does each one focus on?",
+      "vi": "Có những cấp độ kiểm thử nào, mỗi cấp tập trung vào gì?",
+      "keyPoints": [
+        "Component (unit) testing: single units in isolation, usually by developers",
+        "Integration testing: interfaces and interactions between components or systems",
+        "System testing: the whole system against requirements, functional and non-functional",
+        "Acceptance testing: readiness for use by users or the business (UAT, alpha/beta)"
+      ],
+      "answer": {
+        "en": "Component (unit) testing checks individual units such as a function or class in isolation, usually written by developers and run automatically. Integration testing checks the interfaces and interactions between components (component integration) or between systems (system integration), for example the app and a payment API. System testing checks the complete, integrated system against its requirements, both functional and non-functional (performance, security), in an environment close to production. Acceptance testing checks whether the system is ready to be used by its users and the business, for example user acceptance testing, operational acceptance, alpha and beta tests.",
+        "vi": "Kiểm thử thành phần (unit test) kiểm tra từng đơn vị như một hàm hay class một cách độc lập, thường do developer viết và chạy tự động. Kiểm thử tích hợp kiểm tra giao tiếp và tương tác giữa các thành phần (tích hợp thành phần) hoặc giữa các hệ thống (tích hợp hệ thống), ví dụ app với API thanh toán. Kiểm thử hệ thống kiểm tra toàn bộ hệ thống đã tích hợp so với yêu cầu, cả chức năng lẫn phi chức năng (hiệu năng, bảo mật), trong môi trường gần với production. Kiểm thử chấp nhận kiểm tra hệ thống đã sẵn sàng cho người dùng và doanh nghiệp sử dụng chưa, ví dụ UAT, kiểm thử chấp nhận vận hành, alpha và beta test."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-005",
+      "topic": "Test levels & types",
+      "difficulty": 1,
+      "en": "What is the difference between functional and non-functional testing?",
+      "vi": "Kiểm thử chức năng và phi chức năng khác nhau thế nào?",
+      "keyPoints": [
+        "Functional testing checks what the system does against functional requirements",
+        "Non-functional testing checks how well it does it: performance, security, usability, reliability, compatibility",
+        "Both can be done at every test level",
+        "Non-functional requirements need measurable criteria"
+      ],
+      "answer": {
+        "en": "Functional testing checks what the system does: whether its features behave according to the functional requirements, for example that a user can reset their password and receives an email. Non-functional testing checks how well the system does it, using quality characteristics such as performance efficiency, security, usability, reliability, compatibility and maintainability, for example that the login page responds within 2 seconds for 500 concurrent users. Both types can be performed at every test level, and non-functional requirements should be measurable so they can be tested.",
+        "vi": "Kiểm thử chức năng kiểm tra hệ thống làm gì: các tính năng có hoạt động đúng yêu cầu chức năng không, ví dụ người dùng đặt lại được mật khẩu và nhận được email. Kiểm thử phi chức năng kiểm tra hệ thống làm tốt đến đâu, theo các đặc tính chất lượng như hiệu năng, bảo mật, khả năng sử dụng, độ tin cậy, khả năng tương thích và khả năng bảo trì, ví dụ trang đăng nhập phản hồi trong 2 giây với 500 người dùng đồng thời. Cả hai loại đều thực hiện được ở mọi cấp độ kiểm thử, và yêu cầu phi chức năng cần đo được thì mới kiểm thử được."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-006",
+      "topic": "Test levels & types",
+      "difficulty": 1,
+      "en": "What is the difference between smoke testing, sanity testing and regression testing?",
+      "vi": "Smoke test, sanity test và regression test khác nhau thế nào?",
+      "keyPoints": [
+        "Smoke test: a quick, broad check that the main functions of a new build work, deciding if it is testable",
+        "Sanity test: a quick, narrow check of a specific fix or change",
+        "Regression test: re-running tests to make sure changes did not break existing functionality",
+        "Regression suites are the best candidates for automation"
+      ],
+      "answer": {
+        "en": "Smoke testing is a quick, broad and shallow check of the most important functions of a new build (the app starts, users can log in, the main flow works) to decide whether the build is stable enough for further testing. Sanity testing is a quick, narrow check focused on a specific change or bug fix, to confirm it works before deeper testing. Regression testing re-runs existing tests after a change (a fix, new feature or configuration change) to confirm that nothing that used to work is now broken. Regression suites grow over time and run often, so they are the best candidates for automation in CI.",
+        "vi": "Smoke test là kiểm tra nhanh, rộng và nông các chức năng quan trọng nhất của một bản build mới (app khởi động, đăng nhập được, luồng chính chạy) để quyết định bản build có đủ ổn định để test tiếp không. Sanity test là kiểm tra nhanh, hẹp, tập trung vào một thay đổi hoặc một bản sửa lỗi cụ thể, để xác nhận nó hoạt động trước khi test sâu hơn. Regression test là chạy lại các test có sẵn sau khi có thay đổi (sửa lỗi, tính năng mới, đổi cấu hình) để chắc rằng những gì trước đây chạy đúng không bị hỏng. Bộ regression lớn dần và chạy thường xuyên nên là ứng viên tốt nhất để tự động hóa trong CI."
+      },
+      "sources": [
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-007",
+      "topic": "Test levels & types",
+      "difficulty": 2,
+      "en": "What is the difference between black-box, white-box and experience-based testing?",
+      "vi": "Kiểm thử hộp đen, hộp trắng và dựa trên kinh nghiệm khác nhau thế nào?",
+      "keyPoints": [
+        "Black-box: tests derived from specifications and behaviour, without looking at the code",
+        "White-box: tests derived from the internal structure, measured with statement or branch coverage",
+        "Experience-based: error guessing, exploratory testing, checklists based on tester knowledge",
+        "They complement each other"
+      ],
+      "answer": {
+        "en": "Black-box (specification-based) techniques derive tests from the requirements and the expected behaviour without looking at the code: equivalence partitioning, boundary value analysis, decision tables, state transition testing. White-box (structure-based) techniques derive tests from the internal structure, such as the code or the architecture, and measure coverage like statement and branch coverage; for example adding a test so that both branches of an if are executed. Experience-based techniques use the tester's knowledge: error guessing, exploratory testing and checklists. They complement each other: black-box finds missing behaviour, white-box finds untested code, experience finds what the specs forgot.",
+        "vi": "Kỹ thuật hộp đen (dựa trên đặc tả) thiết kế test từ yêu cầu và hành vi mong đợi mà không nhìn vào code: phân vùng tương đương, phân tích giá trị biên, bảng quyết định, kiểm thử chuyển trạng thái. Kỹ thuật hộp trắng (dựa trên cấu trúc) thiết kế test từ cấu trúc bên trong như code hay kiến trúc, và đo độ bao phủ như statement coverage và branch coverage; ví dụ thêm test để cả hai nhánh của một câu if đều được chạy. Kỹ thuật dựa trên kinh nghiệm dùng hiểu biết của tester: đoán lỗi, kiểm thử thăm dò, checklist. Ba loại bổ sung cho nhau: hộp đen tìm hành vi bị thiếu, hộp trắng tìm code chưa được test, kinh nghiệm tìm những gì đặc tả bỏ sót."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-008",
+      "topic": "Test design techniques",
+      "difficulty": 1,
+      "en": "Explain equivalence partitioning with an example.",
+      "vi": "Giải thích phân vùng tương đương kèm ví dụ.",
+      "keyPoints": [
+        "Inputs are divided into partitions the system should treat the same way",
+        "One test per partition is assumed to represent the whole partition",
+        "Include both valid and invalid partitions",
+        "Reduces the number of tests while keeping coverage"
+      ],
+      "answer": {
+        "en": "Equivalence partitioning divides input (or output) data into partitions whose values the system is expected to process in the same way, then tests one representative value from each partition, because if one value works, the others in the same partition should too. Both valid and invalid partitions must be covered. Example: an age field accepts 18 to 60. Partitions are: less than 18 (invalid), 18 to 60 (valid), more than 60 (invalid), plus non-numeric input (invalid). Four tests, such as 10, 35, 70 and \"abc\", cover all partitions instead of testing every age.",
+        "vi": "Phân vùng tương đương chia dữ liệu đầu vào (hoặc đầu ra) thành các vùng mà hệ thống được kỳ vọng xử lý giống nhau, rồi chỉ test một giá trị đại diện cho mỗi vùng, vì nếu một giá trị chạy đúng thì các giá trị khác cùng vùng cũng sẽ đúng. Phải phủ cả vùng hợp lệ lẫn vùng không hợp lệ. Ví dụ ô tuổi chấp nhận từ 18 đến 60. Các vùng là: dưới 18 (không hợp lệ), từ 18 đến 60 (hợp lệ), trên 60 (không hợp lệ), và nhập chữ (không hợp lệ). Bốn test như 10, 35, 70 và \"abc\" phủ hết các vùng thay vì phải thử mọi số tuổi."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-009",
+      "topic": "Test design techniques",
+      "difficulty": 1,
+      "en": "Explain boundary value analysis with an example.",
+      "vi": "Giải thích phân tích giá trị biên kèm ví dụ.",
+      "keyPoints": [
+        "Defects often occur at the edges of partitions",
+        "Test the minimum and maximum of each ordered partition and the values just outside",
+        "2-value BVA: boundary and its closest neighbour in the next partition; 3-value BVA adds the value just inside",
+        "Builds on equivalence partitioning"
+      ],
+      "answer": {
+        "en": "Boundary value analysis is based on the fact that developers often make mistakes at the edges of ranges, for example writing < instead of <=. It extends equivalence partitioning for ordered data by testing the boundary values of each partition. For an age field that accepts 18 to 60, two-value BVA tests 17, 18, 60 and 61 (each boundary and its nearest neighbour in the adjacent partition). Three-value BVA also tests the value just inside each boundary: 17, 18, 19, 59, 60, 61.",
+        "vi": "Phân tích giá trị biên dựa trên thực tế là developer hay sai ở mép của khoảng giá trị, ví dụ viết < thay vì <=. Nó mở rộng phân vùng tương đương cho dữ liệu có thứ tự bằng cách test các giá trị biên của mỗi vùng. Với ô tuổi chấp nhận 18 đến 60, BVA hai giá trị test 17, 18, 60 và 61 (mỗi biên và giá trị gần nhất ở vùng bên cạnh). BVA ba giá trị test thêm giá trị nằm ngay bên trong mỗi biên: 17, 18, 19, 59, 60, 61."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-010",
+      "topic": "Test design techniques",
+      "difficulty": 2,
+      "en": "When do you use decision table testing and state transition testing?",
+      "vi": "Khi nào dùng kiểm thử bảng quyết định và kiểm thử chuyển trạng thái?",
+      "keyPoints": [
+        "Decision tables: business rules with combinations of conditions leading to different actions",
+        "Each column (rule) is a combination of conditions and the expected actions; can be minimised",
+        "State transition: behaviour depends on the current state and events (workflows, statuses)",
+        "Cover states, valid transitions and invalid transitions"
+      ],
+      "answer": {
+        "en": "Use decision table testing when behaviour depends on combinations of conditions, typical for business rules: each column is a rule combining condition values (for example member yes/no, order over 1 million yes/no) with the expected actions (discount, free shipping), so no combination is forgotten; the table can be collapsed when some conditions do not matter. Use state transition testing when the system's response depends on its current state and on events, such as an order going from Created to Paid, Shipped or Cancelled, or a login that locks after three failed attempts. Tests cover all states, all valid transitions and selected invalid transitions (for example shipping an unpaid order).",
+        "vi": "Dùng kiểm thử bảng quyết định khi hành vi phụ thuộc vào tổ hợp các điều kiện, thường gặp ở quy tắc nghiệp vụ: mỗi cột là một quy tắc kết hợp giá trị các điều kiện (ví dụ là thành viên có/không, đơn trên 1 triệu có/không) với hành động mong đợi (giảm giá, miễn phí vận chuyển), nhờ đó không bỏ sót tổ hợp nào; có thể gộp cột khi một số điều kiện không ảnh hưởng. Dùng kiểm thử chuyển trạng thái khi phản hồi của hệ thống phụ thuộc vào trạng thái hiện tại và sự kiện, như đơn hàng đi từ Created sang Paid, Shipped hoặc Cancelled, hay tài khoản bị khóa sau ba lần đăng nhập sai. Test phủ mọi trạng thái, mọi chuyển đổi hợp lệ và một số chuyển đổi không hợp lệ (ví dụ giao một đơn chưa thanh toán)."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-011",
+      "topic": "Test design techniques",
+      "difficulty": 2,
+      "en": "What is exploratory testing, and how do you make it effective?",
+      "vi": "Exploratory testing là gì, và làm sao để nó hiệu quả?",
+      "keyPoints": [
+        "Test design, execution and learning happen at the same time",
+        "Guided by a charter (mission) and time-boxed sessions (session-based testing)",
+        "Notes, findings and coverage are recorded",
+        "Complements scripted tests, good when specs are poor or time is short"
+      ],
+      "answer": {
+        "en": "Exploratory testing is an approach where the tester designs, executes and evaluates tests at the same time, using what they learn about the product to decide the next test. It is not random clicking: it is effective when guided by a charter (for example \"explore checkout with expired and invalid cards to find payment handling problems\") in time-boxed sessions, with notes on what was covered, questions and defects found, followed by a debrief (session-based test management). It complements scripted and automated tests and is especially useful when requirements are incomplete, time is short, or to find usability and edge-case problems.",
+        "vi": "Exploratory testing là cách kiểm thử trong đó tester thiết kế, thực hiện và đánh giá test cùng một lúc, dùng những gì vừa học được về sản phẩm để quyết định test tiếp theo. Đây không phải bấm lung tung: nó hiệu quả khi có charter định hướng (ví dụ \"khám phá bước thanh toán với thẻ hết hạn và thẻ không hợp lệ để tìm lỗi xử lý thanh toán\"), chia thành các phiên có giới hạn thời gian, ghi lại những gì đã phủ, câu hỏi và lỗi tìm được, rồi tổng kết sau mỗi phiên (session-based test management). Nó bổ sung cho test theo kịch bản và test tự động, đặc biệt có ích khi yêu cầu chưa đầy đủ, thời gian gấp, hoặc để tìm lỗi trải nghiệm và trường hợp biên."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-012",
+      "topic": "Defect management",
+      "difficulty": 1,
+      "en": "What makes a good bug report?",
+      "vi": "Thế nào là một bug report tốt?",
+      "keyPoints": [
+        "Clear, specific title and a unique ID",
+        "Environment: build, OS, browser, device, test data",
+        "Exact steps to reproduce, expected result and actual result",
+        "Severity and priority, plus evidence: screenshots, video, logs",
+        "One defect per report, neutral tone"
+      ],
+      "answer": {
+        "en": "A good bug report lets a developer reproduce and fix the problem without asking questions. It has a clear, specific title (\"Checkout total ignores discount code for orders over 1,000,000 VND\"), the environment (build version, OS, browser or device, test account and data), exact numbered steps to reproduce, the expected result and the actual result, how often it happens, severity and priority, and evidence such as screenshots, a video, logs or the API request and response. It reports one defect, uses neutral, factual language, and is checked for duplicates first.",
+        "vi": "Một bug report tốt giúp developer tái hiện và sửa lỗi mà không cần hỏi lại. Nó có tiêu đề rõ ràng, cụ thể (\"Tổng tiền ở bước thanh toán bỏ qua mã giảm giá với đơn trên 1.000.000đ\"), môi trường (phiên bản build, hệ điều hành, trình duyệt hoặc thiết bị, tài khoản và dữ liệu test), các bước tái hiện được đánh số chính xác, kết quả mong đợi và kết quả thực tế, tần suất xảy ra, mức độ nghiêm trọng và độ ưu tiên, và bằng chứng như ảnh chụp, video, log hoặc request và response của API. Mỗi report chỉ ghi một lỗi, dùng ngôn ngữ trung lập, đúng sự thật, và phải kiểm tra trùng lặp trước khi tạo."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-013",
+      "topic": "Defect management",
+      "difficulty": 1,
+      "en": "What is the difference between severity and priority? Give examples.",
+      "vi": "Severity và priority khác nhau thế nào? Cho ví dụ.",
+      "keyPoints": [
+        "Severity: the impact of the defect on the system (technical)",
+        "Priority: how urgently it must be fixed (business decision)",
+        "Severity is usually set by QA, priority by product owner or manager",
+        "High severity low priority and low severity high priority examples"
+      ],
+      "answer": {
+        "en": "Severity is the degree of impact a defect has on the system: for example a crash or data loss is critical, a wrong label is minor. Priority is how urgently the defect should be fixed, a business decision usually made by the product owner or project manager. They are independent. Low severity but high priority: the company logo is misspelled on the home page before a launch. High severity but low priority: the app crashes when exporting a report on an old browser version that almost nobody uses.",
+        "vi": "Severity là mức độ ảnh hưởng của lỗi tới hệ thống: ví dụ app bị crash hay mất dữ liệu là nghiêm trọng, sai một nhãn chữ là nhẹ. Priority là mức độ cần sửa gấp đến đâu, là quyết định về mặt kinh doanh, thường do product owner hoặc quản lý dự án đặt. Hai thứ này độc lập với nhau. Severity thấp nhưng priority cao: logo công ty bị sai chính tả trên trang chủ ngay trước ngày ra mắt. Severity cao nhưng priority thấp: app crash khi xuất báo cáo trên một phiên bản trình duyệt cũ gần như không ai dùng."
+      },
+      "sources": [
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-014",
+      "topic": "Defect management",
+      "difficulty": 1,
+      "en": "Describe the defect life cycle.",
+      "vi": "Mô tả vòng đời của một lỗi (defect life cycle).",
+      "keyPoints": [
+        "New, assigned or open, fixed, retest, closed",
+        "Alternative states: rejected or not a bug, duplicate, deferred, cannot reproduce",
+        "Reopened when the retest fails",
+        "States depend on the team's tool and workflow"
+      ],
+      "answer": {
+        "en": "A typical defect life cycle: the tester logs the defect as New; it is triaged and Assigned (Open) to a developer; the developer fixes it and marks it Fixed (Resolved); the tester retests the fix in a new build (confirmation testing) and runs related regression tests; if it works the defect is Closed, otherwise it is Reopened and goes back to the developer. Other outcomes of triage are Rejected (not a bug, works as designed), Duplicate, Deferred (fix in a later release) and Cannot reproduce. The exact states depend on the team's tool, such as Jira, and workflow.",
+        "vi": "Vòng đời lỗi điển hình: tester ghi lỗi với trạng thái New; lỗi được phân loại và Assigned (Open) cho một developer; developer sửa và đánh dấu Fixed (Resolved); tester kiểm tra lại bản sửa trên build mới (confirmation testing) và chạy các test hồi quy liên quan; nếu đúng thì lỗi được Closed, nếu chưa thì Reopened và quay lại developer. Các kết quả khác khi phân loại là Rejected (không phải lỗi, đúng thiết kế), Duplicate (trùng), Deferred (sửa ở bản sau) và Cannot reproduce (không tái hiện được). Trạng thái cụ thể tùy công cụ, như Jira, và quy trình của nhóm."
+      },
+      "sources": [
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-015",
+      "topic": "Test process & planning",
+      "difficulty": 2,
+      "en": "What goes into a test plan, and what are entry and exit criteria?",
+      "vi": "Test plan gồm những gì, và entry criteria, exit criteria là gì?",
+      "keyPoints": [
+        "Scope and out of scope, test objectives, approach and levels, environments, schedule, roles, risks",
+        "Entry criteria: conditions to start testing (build deployed, environment ready, test data, smoke test passed)",
+        "Exit criteria: conditions to stop (coverage reached, no open critical defects, pass rate)",
+        "The plan is a living document"
+      ],
+      "answer": {
+        "en": "A test plan describes the objectives, scope and out of scope, test approach (levels, types, techniques, automation), environments and test data, schedule and resources, roles and responsibilities, risks and mitigations, deliverables and metrics. Entry criteria (definition of ready) are the conditions that must be met before a test activity starts, for example the build is deployed to staging, the environment and test data are ready, and the smoke test passed. Exit criteria (definition of done) define when testing can stop, for example all planned tests executed, required coverage reached, no open critical or major defects, and remaining risks accepted by stakeholders. The plan is updated as the project changes.",
+        "vi": "Test plan mô tả mục tiêu, phạm vi và những gì không nằm trong phạm vi, cách tiếp cận (cấp độ, loại test, kỹ thuật, tự động hóa), môi trường và dữ liệu test, lịch trình và nguồn lực, vai trò và trách nhiệm, rủi ro và cách giảm thiểu, sản phẩm bàn giao và chỉ số đo. Entry criteria (definition of ready) là các điều kiện phải đạt trước khi bắt đầu một hoạt động test, ví dụ build đã deploy lên staging, môi trường và dữ liệu test sẵn sàng, smoke test đã qua. Exit criteria (definition of done) xác định khi nào được dừng test, ví dụ đã chạy hết test theo kế hoạch, đạt độ bao phủ yêu cầu, không còn lỗi critical hay major đang mở, và các bên liên quan chấp nhận rủi ro còn lại. Kế hoạch được cập nhật khi dự án thay đổi."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-016",
+      "topic": "Test process & planning",
+      "difficulty": 2,
+      "en": "What is risk-based testing?",
+      "vi": "Risk-based testing là gì?",
+      "keyPoints": [
+        "Risk = likelihood x impact",
+        "Identify product risks with stakeholders and rate them",
+        "Higher risk areas get more and earlier testing and stronger techniques",
+        "Used to prioritise when time is limited and to report remaining risk"
+      ],
+      "answer": {
+        "en": "Risk-based testing uses product risks to decide what to test, how much and in what order. A risk level is assessed from its likelihood (how probable a problem is, for example complex or frequently changed code) and its impact (how bad it would be for users or the business, for example payments or personal data). Risks are identified and rated together with stakeholders; high-risk areas get tested earlier, more thoroughly and with stronger techniques, low-risk areas lightly. When time is limited it gives a defensible way to prioritise, and test reports can state which risks remain.",
+        "vi": "Risk-based testing dùng rủi ro của sản phẩm để quyết định test cái gì, test bao nhiêu và theo thứ tự nào. Mức rủi ro được đánh giá từ khả năng xảy ra (vấn đề có dễ xuất hiện không, ví dụ code phức tạp hoặc thay đổi thường xuyên) và mức ảnh hưởng (tệ đến đâu với người dùng hay doanh nghiệp, ví dụ thanh toán hoặc dữ liệu cá nhân). Rủi ro được xác định và chấm điểm cùng các bên liên quan; vùng rủi ro cao được test sớm hơn, kỹ hơn và bằng kỹ thuật mạnh hơn, vùng rủi ro thấp test nhẹ. Khi thời gian có hạn, đây là cách ưu tiên có cơ sở, và báo cáo test nêu được rủi ro nào còn lại."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-017",
+      "topic": "Test process & planning",
+      "difficulty": 1,
+      "en": "What is the difference between a test scenario, a test case and a test script?",
+      "vi": "Test scenario, test case và test script khác nhau thế nào?",
+      "keyPoints": [
+        "Test scenario (condition): what to test, a high-level situation",
+        "Test case: preconditions, inputs or steps, expected results for one condition",
+        "Test script or procedure: the sequence of steps to execute, manual or automated code",
+        "Traceability to requirements"
+      ],
+      "answer": {
+        "en": "A test scenario (or test condition) is a high-level description of what to test, for example \"user resets a forgotten password\". A test case specifies how to test one aspect of it: an ID, preconditions, test data, steps and the expected result, for example \"reset with an unregistered email shows a neutral message and sends no email\". A test script (test procedure) is the ordered sequence of actions to execute one or more test cases, either written steps for manual testing or code for automated testing. Each should be traceable back to a requirement or user story.",
+        "vi": "Test scenario (hay test condition) là mô tả ở mức cao về cái cần test, ví dụ \"người dùng đặt lại mật khẩu đã quên\". Test case chỉ rõ cách test một khía cạnh của nó: mã số, điều kiện trước, dữ liệu test, các bước và kết quả mong đợi, ví dụ \"đặt lại bằng email chưa đăng ký thì hiện thông báo trung lập và không gửi email\". Test script (test procedure) là chuỗi hành động theo thứ tự để chạy một hay nhiều test case, có thể là các bước viết ra cho test thủ công hoặc code cho test tự động. Mỗi thứ nên truy vết được về một yêu cầu hoặc user story."
+      },
+      "sources": [
+        "https://glossary.istqb.org/en_US/search"
+      ]
+    },
+    {
+      "id": "qa-018",
+      "topic": "Test automation",
+      "difficulty": 2,
+      "en": "What should and should not be automated?",
+      "vi": "Nên và không nên tự động hóa những test nào?",
+      "keyPoints": [
+        "Automate: stable, repetitive, high-value tests run often (regression, smoke, API, data-driven)",
+        "Do not automate: one-off tests, unstable UI, usability and exploratory testing, features still changing",
+        "Consider cost of creation and maintenance versus benefit (ROI)",
+        "Prefer lower levels: unit and API over UI"
+      ],
+      "answer": {
+        "en": "Automate tests that are run often, are stable and give value each run: regression and smoke suites, API and integration tests, data-driven checks with many input combinations, and repetitive setup tasks. Do not automate one-off tests, features whose UI or requirements still change every sprint, usability and visual judgement, and exploratory testing, which needs human thinking. Weigh the cost of writing and maintaining the automation against the time it saves and the faster feedback. Prefer automating at lower levels (unit and API) because those tests are faster and less flaky than UI tests.",
+        "vi": "Nên tự động hóa các test chạy thường xuyên, ổn định và có giá trị mỗi lần chạy: bộ regression và smoke, test API và tích hợp, kiểm tra theo dữ liệu với nhiều tổ hợp đầu vào, và các việc chuẩn bị lặp đi lặp lại. Không nên tự động hóa test chỉ chạy một lần, tính năng mà giao diện hoặc yêu cầu còn đổi mỗi sprint, việc đánh giá trải nghiệm và giao diện bằng mắt, và exploratory testing vốn cần con người suy nghĩ. Cân nhắc chi phí viết và bảo trì automation so với thời gian tiết kiệm được và phản hồi nhanh hơn. Ưu tiên tự động hóa ở cấp thấp (unit và API) vì nhanh hơn và ít chập chờn hơn test UI."
+      },
+      "sources": [
+        "https://martinfowler.com/articles/practical-test-pyramid.html",
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"
+      ]
+    },
+    {
+      "id": "qa-019",
+      "topic": "Test automation",
+      "difficulty": 2,
+      "en": "Explain the test automation pyramid.",
+      "vi": "Giải thích kim tự tháp tự động hóa kiểm thử (test pyramid).",
+      "keyPoints": [
+        "Many fast unit tests at the bottom",
+        "Fewer integration or service (API) tests in the middle",
+        "Few end-to-end UI tests at the top: slow, brittle, expensive",
+        "Anti-pattern: ice-cream cone with mostly manual and UI tests"
+      ],
+      "answer": {
+        "en": "The test pyramid, popularised by Mike Cohn, says to have many small, fast unit tests at the base, a smaller number of integration or service (API) tests in the middle, and only a few end-to-end UI tests at the top. Higher tests cover more of the system but are slower, more expensive to maintain and more brittle, and a failure is harder to diagnose; lower tests give fast, precise feedback. The opposite shape, the \"ice-cream cone\" with mostly manual and UI tests, leads to slow and flaky pipelines. The exact layers vary, but the principle is to push each check as low as it can go.",
+        "vi": "Kim tự tháp kiểm thử, do Mike Cohn phổ biến, khuyên có thật nhiều unit test nhỏ, nhanh ở đáy, ít hơn test tích hợp hoặc test service (API) ở giữa, và chỉ vài test end-to-end qua giao diện ở đỉnh. Test càng ở cao càng phủ nhiều phần hệ thống nhưng chậm hơn, tốn công bảo trì hơn, dễ vỡ hơn, và khi lỗi thì khó tìm nguyên nhân hơn; test ở thấp cho phản hồi nhanh và chính xác. Hình ngược lại, \"cây kem ốc quế\" với phần lớn là test thủ công và test UI, khiến pipeline chậm và chập chờn. Các tầng cụ thể có thể khác nhau, nhưng nguyên tắc là đẩy mỗi kiểm tra xuống tầng thấp nhất có thể."
+      },
+      "sources": [
+        "https://martinfowler.com/articles/practical-test-pyramid.html"
+      ]
+    },
+    {
+      "id": "qa-020",
+      "topic": "Test automation",
+      "difficulty": 2,
+      "en": "What causes flaky automated tests, and how do you fix them?",
+      "vi": "Vì sao test tự động bị chập chờn (flaky), và sửa thế nào?",
+      "keyPoints": [
+        "Flaky: passes and fails on the same code",
+        "Causes: timing and fixed sleeps, shared or leftover test data, test order dependency, unstable locators, environment and network",
+        "Fixes: explicit or auto waits, isolated data per test, stable locators (test ids), mocking external services",
+        "Quarantine and track flaky tests instead of ignoring failures"
+      ],
+      "answer": {
+        "en": "A flaky test passes and fails on the same code, so the team stops trusting the suite. Common causes: timing problems (fixed sleeps, not waiting for an element or an API response), tests that share data or depend on execution order, leftover state from previous runs, brittle locators based on layout or text, and unstable environments or third-party services. Fixes: replace sleeps with explicit waits or the framework's auto-waiting (Playwright, Cypress), create independent test data per test and clean up, use stable locators such as data-testid, mock or stub external services, and run tests in random order to find dependencies. Quarantine and track flaky tests rather than just re-running them.",
+        "vi": "Test flaky là test lúc qua lúc trượt trên cùng một đoạn code, khiến cả nhóm mất niềm tin vào bộ test. Nguyên nhân hay gặp: vấn đề thời gian (dùng sleep cố định, không chờ phần tử hoặc response của API), các test dùng chung dữ liệu hoặc phụ thuộc thứ tự chạy, trạng thái sót lại từ lần chạy trước, locator dễ vỡ dựa trên bố cục hay chữ hiển thị, và môi trường hoặc dịch vụ bên thứ ba không ổn định. Cách sửa: thay sleep bằng explicit wait hoặc cơ chế tự chờ của framework (Playwright, Cypress), tạo dữ liệu test riêng cho từng test và dọn dẹp sau đó, dùng locator ổn định như data-testid, mock hoặc stub dịch vụ bên ngoài, và chạy test theo thứ tự ngẫu nhiên để phát hiện phụ thuộc. Cách ly và theo dõi test flaky thay vì chỉ chạy lại cho qua."
+      },
+      "sources": [
+        "https://playwright.dev/docs/actionability",
+        "https://playwright.dev/docs/locators"
+      ]
+    },
+    {
+      "id": "qa-021",
+      "topic": "Test automation",
+      "difficulty": 2,
+      "en": "What is the Page Object Model, and why use it?",
+      "vi": "Page Object Model là gì, và vì sao nên dùng?",
+      "keyPoints": [
+        "Each page or component is represented by a class with its locators and actions",
+        "Tests call meaningful methods instead of raw locators",
+        "Locator changes are fixed in one place, less duplication, more readable tests",
+        "Page objects should not contain assertions about business rules (keep them in tests)"
+      ],
+      "answer": {
+        "en": "The Page Object Model is a design pattern for UI automation in which each page or significant component is represented by a class that holds its locators and exposes user actions as methods, such as `loginPage.login(user, password)`. Tests then describe behaviour through these methods instead of raw selectors. When the UI changes, you update the locator in one page object instead of in every test, which reduces duplication and makes tests easier to read and maintain. Keep the business assertions in the tests and the page objects focused on interaction.",
+        "vi": "Page Object Model là mẫu thiết kế cho tự động hóa UI, trong đó mỗi trang hoặc thành phần quan trọng được biểu diễn bằng một class chứa các locator và cung cấp các thao tác của người dùng dưới dạng method, như `loginPage.login(user, password)`. Test sau đó mô tả hành vi qua các method này thay vì selector thô. Khi giao diện thay đổi, chỉ cần sửa locator ở một page object thay vì ở mọi test, giúp giảm lặp code và test dễ đọc, dễ bảo trì hơn. Giữ các khẳng định nghiệp vụ trong test, còn page object chỉ tập trung vào tương tác."
+      },
+      "sources": [
+        "https://playwright.dev/docs/pom",
+        "https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/"
+      ]
+    },
+    {
+      "id": "qa-022",
+      "topic": "API testing",
+      "difficulty": 1,
+      "en": "How do you test a REST API? What do you check?",
+      "vi": "Bạn kiểm thử một REST API thế nào? Kiểm tra những gì?",
+      "keyPoints": [
+        "Status codes, response body and schema, headers",
+        "Positive and negative cases: invalid input, missing fields, boundary values",
+        "Authentication and authorization: missing or expired token, other user's data",
+        "Idempotency of methods, error format, performance; tools such as Postman, REST Assured"
+      ],
+      "answer": {
+        "en": "For each endpoint check the status code (200, 201, 400, 401, 403, 404, 409, 500), the response body values and its schema (fields, types, required fields), and important headers such as Content-Type. Cover positive cases and negative cases: invalid or missing fields, wrong types, boundary values, very long strings and duplicate requests. Test authentication and authorization: no token, an expired token, and accessing another user's resource should give 401 or 403. Also check that data is really stored (follow up with a GET or a database query), that PUT and DELETE are idempotent, error messages are consistent, and response time is acceptable. Tools: Postman or Insomnia for exploration, REST Assured, Playwright or pytest for automated suites in CI.",
+        "vi": "Với mỗi endpoint, kiểm tra status code (200, 201, 400, 401, 403, 404, 409, 500), giá trị trong response body và schema của nó (trường, kiểu dữ liệu, trường bắt buộc), và các header quan trọng như Content-Type. Phủ cả trường hợp đúng lẫn sai: trường thiếu hoặc không hợp lệ, sai kiểu, giá trị biên, chuỗi rất dài, request gửi trùng. Kiểm tra xác thực và phân quyền: không có token, token hết hạn, truy cập tài nguyên của người khác phải trả 401 hoặc 403. Ngoài ra kiểm tra dữ liệu thật sự được lưu (gọi GET lại hoặc truy vấn database), PUT và DELETE có tính idempotent, thông báo lỗi nhất quán, và thời gian phản hồi chấp nhận được. Công cụ: Postman hoặc Insomnia để khám phá, REST Assured, Playwright hoặc pytest cho bộ test tự động trong CI."
+      },
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+        "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+      ]
+    },
+    {
+      "id": "qa-023",
+      "topic": "Performance testing",
+      "difficulty": 2,
+      "en": "What is the difference between load, stress, spike and soak testing?",
+      "vi": "Load test, stress test, spike test và soak test khác nhau thế nào?",
+      "keyPoints": [
+        "Load: expected and peak normal load, check response times and throughput meet goals",
+        "Stress: beyond the limit to find the breaking point and how the system fails and recovers",
+        "Spike: sudden large increase in users",
+        "Soak (endurance): normal load for a long time to find memory leaks and degradation",
+        "Metrics: response time percentiles, throughput, error rate, resource usage"
+      ],
+      "answer": {
+        "en": "Load testing applies the expected and peak normal load (for example 1,000 concurrent users) to check that response times, throughput and error rate meet the targets. Stress testing pushes beyond the expected maximum to find the breaking point and see how the system fails and recovers. Spike testing applies a sudden, sharp increase in load, such as a flash sale starting. Soak (endurance) testing runs a normal load for many hours to find problems that grow over time, such as memory leaks, connection pool exhaustion or slowly increasing response times. Measure response time percentiles (p95, p99), throughput, errors and server resources, using tools such as JMeter, k6 or Gatling.",
+        "vi": "Load test đặt tải bình thường và tải đỉnh dự kiến (ví dụ 1.000 người dùng đồng thời) để kiểm tra thời gian phản hồi, throughput và tỉ lệ lỗi có đạt mục tiêu không. Stress test đẩy tải vượt mức tối đa dự kiến để tìm điểm gãy và xem hệ thống hỏng ra sao, phục hồi thế nào. Spike test tạo tải tăng đột ngột và mạnh, như lúc bắt đầu flash sale. Soak test (endurance) chạy tải bình thường trong nhiều giờ để tìm vấn đề tích tụ theo thời gian như rò rỉ bộ nhớ, cạn connection pool hay thời gian phản hồi tăng dần. Đo các phân vị thời gian phản hồi (p95, p99), throughput, lỗi và tài nguyên server, bằng công cụ như JMeter, k6 hoặc Gatling."
+      },
+      "sources": [
+        "https://grafana.com/load-testing/types-of-load-testing/",
+        "https://grafana.com/docs/k6/latest/testing-guides/test-types/"
+      ]
+    },
+    {
+      "id": "qa-024",
+      "topic": "Agile & CI",
+      "difficulty": 2,
+      "en": "What is the role of QA in an Agile/Scrum team?",
+      "vi": "Vai trò của QA trong một nhóm Agile/Scrum là gì?",
+      "keyPoints": [
+        "Quality is a whole-team responsibility; QA is involved from refinement (shift left)",
+        "Help write acceptance criteria and examples (BDD, Given-When-Then)",
+        "Test within the sprint, automate regression, run tests in CI",
+        "Exploratory testing, defect prevention, feedback to the team"
+      ],
+      "answer": {
+        "en": "In an Agile team quality is a whole-team responsibility, and the tester works inside the team rather than at the end of the process. QA joins backlog refinement and planning to question requirements, identify risks and help write clear acceptance criteria and examples (for example Given-When-Then in BDD), so defects are prevented early. During the sprint they test stories as soon as they are ready, pair with developers, automate regression tests that run in the CI pipeline, and do exploratory testing. A story is done only when it meets the definition of done, including its tests. QA also gives feedback on quality trends in retrospectives.",
+        "vi": "Trong nhóm Agile, chất lượng là trách nhiệm của cả nhóm, và tester làm việc ngay trong nhóm chứ không đứng ở cuối quy trình. QA tham gia refinement và planning để đặt câu hỏi về yêu cầu, chỉ ra rủi ro và giúp viết acceptance criteria rõ ràng kèm ví dụ (như Given-When-Then trong BDD), nhờ đó ngăn lỗi từ sớm. Trong sprint, QA test story ngay khi sẵn sàng, làm cặp với developer, tự động hóa test hồi quy chạy trong pipeline CI, và làm exploratory testing. Một story chỉ được coi là xong khi đạt definition of done, bao gồm cả phần test. QA cũng phản hồi về xu hướng chất lượng trong buổi retrospective."
+      },
+      "sources": [
+        "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+        "https://cucumber.io/docs/bdd/"
+      ]
+    },
+    {
+      "id": "qa-025",
+      "topic": "Agile & CI",
+      "difficulty": 3,
+      "en": "How do you integrate automated tests into a CI/CD pipeline?",
+      "vi": "Bạn tích hợp test tự động vào pipeline CI/CD thế nào?",
+      "keyPoints": [
+        "Run fast tests on every commit or pull request (unit, lint, API), slower suites later or nightly",
+        "Fail the build on test failure (quality gate)",
+        "Isolated, reproducible environments and test data (containers)",
+        "Parallelise, publish reports and artifacts, track flaky tests"
+      ],
+      "answer": {
+        "en": "Order the pipeline by speed: on every push or pull request run static checks, unit tests and fast API tests, and block the merge if they fail (a quality gate). After deploying to a test environment, run integration and a small set of end-to-end smoke tests; run the full UI regression, performance or cross-browser suites nightly or before a release. Use reproducible environments (Docker or Testcontainers, seeded test data), run tests in parallel to keep feedback within minutes, and publish reports, screenshots, videos and traces as artifacts. Track flaky tests and fix or quarantine them so a red build always means a real problem.",
+        "vi": "Sắp xếp pipeline theo tốc độ: mỗi lần push hoặc pull request thì chạy kiểm tra tĩnh, unit test và test API nhanh, và chặn merge nếu lỗi (quality gate). Sau khi deploy lên môi trường test, chạy test tích hợp và một bộ nhỏ smoke test end-to-end; chạy toàn bộ regression qua UI, test hiệu năng hoặc test đa trình duyệt hằng đêm hoặc trước khi phát hành. Dùng môi trường tái tạo được (Docker hoặc Testcontainers, dữ liệu test được seed sẵn), chạy test song song để có phản hồi trong vài phút, và xuất báo cáo, ảnh chụp, video và trace làm artifact. Theo dõi test flaky và sửa hoặc cách ly chúng, để build đỏ luôn có nghĩa là có vấn đề thật."
+      },
+      "sources": [
+        "https://playwright.dev/docs/ci",
+        "https://martinfowler.com/articles/practical-test-pyramid.html"
+      ]
+    }
+  ]
+}

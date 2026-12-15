@@ -1,0 +1,15 @@
+# Local PostgreSQL for the backend. Start: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: mock-interview-db
+    environment:
+      POSTGRES_DB: mock_interview
+      POSTGRES_USER: mock
+      POSTGRES_PASSWORD: mock
+    ports:
+      - "5432:5432"
+    volumes:
+      - mock-interview-data:/var/lib/postgresql/data
+volumes:
+  mock-interview-data:

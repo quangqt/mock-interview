@@ -1,0 +1,1 @@
+Pick one concrete item from the CV or experience notes that has not been discussed yet (a project, technology, responsibility or achievement) and ask a technical question that checks real hands-on depth: design decisions, trade-offs, problems solved, numbers. Match the difficulty to the seniority.

@@ -1,0 +1,22 @@
+Candidate background (CV or focus areas):
+"""
+{{background}}
+"""
+
+Extra experience notes from the candidate:
+"""
+{{experience}}
+"""
+
+Interview so far (Q = your question, A = candidate answer):
+"""
+{{transcript}}
+"""
+
+Now write question {{questionNumber}} of {{totalQuestions}}.
+Question type: {{stage}}.
+Guide for this type: {{stageGuide}}
+Technical track of this interview (a programming language, framework or discipline): {{languageFocus}}.
+If a track is given, every technical question is about it: theory questions about its core concepts, practical questions set in a real project that uses it.
+Do not repeat a question that was already asked.
+Translation language: {{translationLanguage}}
